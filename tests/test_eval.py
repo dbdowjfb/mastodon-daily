@@ -52,14 +52,20 @@ def _snapshot(n_signals=10, n_pool=12):
     return {"signals": signals, "pool": pool}
 
 
+def _unit(x, y):
+    """Normalised vectors: the scorer assumes unit length (as the models produce)."""
+    import numpy as np
+
+    v = np.array([x, y], dtype=np.float32)
+    return v / np.linalg.norm(v)
+
+
 def test_evaluate_rewards_matching_positives():
     np = pytest.importorskip("numpy")
     snap = _snapshot()
-    text_vecs = {}
-    for it in snap["signals"]:
-        text_vecs[it["id"]] = np.array([1.0, 0.0], dtype=np.float32)   # profile + positives match
-    for it in snap["pool"]:
-        text_vecs[it["id"]] = np.array([0.0, 1.0], dtype=np.float32)   # pool is unrelated
+    text_vecs = {it["id"]: _unit(1.0, 0.0) for it in snap["signals"]}   # profile + positives match
+    for i, it in enumerate(snap["pool"]):                              # pool unrelated, distinct scores
+        text_vecs[it["id"]] = _unit(0.1 * (i + 1), 1.0)
 
     cfg = {
         "reranker": {"model": "fake", "top_k": 1, "explore": 0.0, "text_weight": 1.0,
@@ -93,6 +99,32 @@ def test_evaluate_flags_a_constant_config_as_uninformative():
     m = ev.evaluate(cfg, snap, np, text_vecs, {}, seeds=(0, 1))
     # every candidate is identical -> z-scores collapse, AUC is a coin flip
     assert m["sep_auc"] == pytest.approx(0.5)
+
+
+def test_stability_compares_item_ids_not_positions():
+    """Same items in a different order must give overlap 1.0.
+
+    Regression: overlap used positional indices, so shuffling the candidate
+    sample made every configuration look unstable (0.33 in CI).
+    """
+    np = pytest.importorskip("numpy")
+    signals = [{"id": f"s{i}", "text": "x", "tags": [], "media": []} for i in range(9)]
+    pool = [{"id": f"c{i}", "text": "x", "tags": [], "media": []} for i in range(6)]
+    text_vecs = {s["id"]: _unit(1.0, 0.0) for s in signals}
+    # distinct pool vectors -> distinct scores, so the same top-k ids are picked
+    for i, it in enumerate(pool):
+        text_vecs[it["id"]] = _unit(1.0, 0.1 * (i + 1))
+
+    cfg = {
+        "reranker": {"model": "fake", "top_k": 1, "explore": 0.0, "text_weight": 1.0,
+                     "image": {"enabled": False}},
+        "rank": {"top_n": 3},
+        "candidates": {"max_candidates": 6},     # whole pool, only the order changes
+        "profile": {"max_items": 6},
+    }
+    m = ev.evaluate(cfg, {"signals": signals, "pool": pool}, np, text_vecs, {}, seeds=(0, 1, 2))
+    assert m["overlap"] == 1.0
+    assert [p["author"] for p in m["picked"]]  # report rows still resolved
 
 
 def test_report_renders(tmp_path):

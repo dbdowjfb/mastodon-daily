@@ -170,11 +170,15 @@ def top_k_indices(scores, k: int, np):
     return [int(i) for i in order[:k] if not np.isnan(scores[i])]
 
 
+def top_k_ids(items, scores, k: int, np):
+    """Post ids of the top-k scores (not positions: candidate order varies)."""
+    return [_key(items[i]) for i in top_k_indices(scores, k, np)]
+
+
 def overlap_at_k(a, b, k: int) -> float:
     if not a or not b:
         return float("nan")
     return len(set(a[:k]) & set(b[:k])) / float(k)
-
 
 # ---------------------------------------------------------------- evaluate
 
@@ -230,7 +234,7 @@ def evaluate(cfg: dict, snap: dict, np, text_vecs: dict, image_vecs: dict, seeds
     for s in seeds:
         c = sample(s)
         comp = _score(rer, signals[:prof_max], c, text_vecs, image_vecs, np)
-        tops.append(top_k_indices(comp["combined"], top_n, np))
+        tops.append(top_k_ids(c, comp["combined"], top_n, np))
     pairs = [overlap_at_k(a, b, top_n) for a, b in itertools.combinations(tops, 2)]
 
     # ---- coverage + the top-k list itself (for the HTML report)
