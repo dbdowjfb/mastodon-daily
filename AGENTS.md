@@ -27,10 +27,10 @@ This repo builds a daily Mastodon recommendation RSS feed: fetch favourites/book
 - `MASTODON_BASE_URL` (default `https://mas.to`)
 - `MASTODON_TOKEN` (Mastodon access token)
 - `MASTODON_ACCOUNT_ID` (optional; if empty uses `verify_credentials`)
-- `DEEPSEEK_API_KEY`
-- `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`)
-- `DEEPSEEK_MODEL` (default `deepseek-flash`)
 - `FEED_LINK` (e.g. Netlify site URL used in RSS channel; build script defaults it to Netlify's `$URL`)
+
+Optional (only when `translate.provider: api`; everything else runs key-free):
+- `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`), `DEEPSEEK_MODEL` (default `deepseek-flash`)
 
 ## Execution flow
 1. `collect_signals` pulls favourites (limit), bookmarks (limit), and this account's boosts (`/api/v1/accounts/:id/statuses?exclude_replies=true`) → dedupe by id → sort newest first → `profile = signals[:profile.max_items]`.
@@ -66,6 +66,7 @@ Chain: **hw VPS cron → GitHub Actions (compute) → push `public/` to `feed` b
 - **Gotchas**: (a) there is no `feed` → `main` PR any more, so the `deploy-preview-1` URL is dead/stale; the working URL is the `mstdndaily` alias. (b) Production deploys on `main` are skipped (credits) — pushes to `main` are only for code. (c) Don't re-add a `/feed.xml → /feed.xml` `force = true` redirect (404s).
 
 ## History
+- Translation is **free as of 2026-12**: `facebook/nllb-200-distilled-600M` runs on the CI CPU (~2.4GB, cached), replacing the paid DeepSeek calls. The whole pipeline is now key-free; the API path stays behind `translate.provider: api`. CI wall time went from ~5 to ~6 minutes.
 - Ranking got an **offline evaluation harness** (`mastodon_daily/eval.py`, 2026-12) so config changes are decided by numbers: separability (AUC/recall/MRR), leave-one-out hit@k, and sampling stability (overlap@k). Alongside it: per-source candidate quotas, deterministic sampling (`random_seed`), already-recommended filtering, and translation moved before ranking — all three were accuracy leaks rather than tuning problems.
 - Images were first captioned to text (BLIP / vision API) and folded into the text embedding, then replaced by **CLIP image-image similarity** (2026-12): the caption path, its config block, and its tests were removed. Rationale: a real image vector scores image-only posts, which the caption path could only describe in words.
 - GitHub cron (`schedule: cron '0 22 * * *'`) proved unreliable (3–5 h late, skipped slots) → replaced by the `hw` trigger.
