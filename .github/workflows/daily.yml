@@ -8,6 +8,11 @@ name: Mastodon Daily RSS
 
 on:
   workflow_dispatch:
+    inputs:
+      eval_grid:
+        description: 'Extra eval sweeps, e.g. "explore=0,0.2 image.weight=0,0.3" (empty = baseline only)'
+        required: false
+        default: ''
   schedule:
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 +08 (fallback if hw misses)
 
@@ -85,11 +90,17 @@ jobs:
       # so grid runs (`--grid explore=0,0.2,0.5`) happen on real data, not guesses.
       - name: Evaluate ranking
         continue-on-error: true
+        env:
+          EVAL_GRID: ${{ inputs.eval_grid }}
         run: |
+          extra=""
+          for spec in $EVAL_GRID; do extra="$extra --grid $spec"; done
+          echo "grid:$extra"
           python -m mastodon_daily.eval \
             --snapshot "eval/snapshots/$(date -u +%F).json" \
             --results eval/results.jsonl \
-            --report eval/report.html
+            --report eval/report.html \
+            $extra
 
       - name: Upload eval artifacts
         if: always()
