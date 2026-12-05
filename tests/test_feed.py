@@ -62,6 +62,7 @@ def test_index_has_interaction_hooks():
     assert f'data-guid="{BASE["id"]}"' in page
     assert f'data-id="{BASE["id"]}"' in page
     assert 'class="fav"' in page
-    assert 'src="app.js"' in page
+    assert 'src="app.js?v=' in page
     assert 'id="refresh"' in page
     assert 'id="login"' in page
+    assert 'src="local-refresh.js?v=' in page

@@ -111,6 +111,7 @@ def render_feed_xml(cfg: dict, items) -> str:
 
 def render_index_html(cfg: dict, items) -> str:
     feed = cfg["feed"]
+    ver = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     lis = []
     for it in items:
         lis.append(
@@ -143,7 +144,7 @@ def render_index_html(cfg: dict, items) -> str:
  button.fav.on{{color:#e0245e}}
 </style></head><body>
 <h1>{html.escape(feed['title'])}</h1>
-<p class="sub">RSS: <a href="feed.xml">feed.xml</a> · {html.escape(feed['description'])}</p>
+<p class="sub">RSS: <a href="feed.xml">feed.xml</a> · {html.escape(feed['description'])} · 页面生成于 {ver}</p>
 <div id="bar">
   <a id="login" class="btn" href="/api/auth/login">用 Mastodon 登录</a>
   <button id="refresh" hidden>本地刷新</button>
@@ -160,8 +161,8 @@ def render_index_html(cfg: dict, items) -> str:
 <ul>
 {chr(10).join(lis)}
 </ul>
-<script src="app.js" defer></script>
-<script type="module" src="local-refresh.js"></script>
+<script src="app.js?v={ver}" defer></script>
+<script type="module" src="local-refresh.js?v={ver}"></script>
 </body></html>
 """
 

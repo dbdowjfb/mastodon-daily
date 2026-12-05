@@ -13,3 +13,6 @@ public/media/
 
 # Offline evaluation artifacts (snapshots contain your favourites' text)
 eval/
+
+# vendored transformers.js + ONNX model (built at deploy time)
+public/vendor/
