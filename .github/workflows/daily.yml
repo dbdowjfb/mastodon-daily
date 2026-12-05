@@ -92,7 +92,7 @@ jobs:
           fi
 
       - name: Publish to feed branch (Netlify Deploy Preview)
-        if: inputs.dry_run != true
+        if: ${{ inputs.dry_run != true && inputs.dry_run != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -109,7 +109,7 @@ jobs:
       # numbers and the side-by-side report land in the `eval-snapshot` artifact,
       # so grid runs (`--grid explore=0,0.2,0.5`) happen on real data, not guesses.
       - name: Evaluate ranking
-        if: inputs.skip_eval != true
+        if: ${{ inputs.skip_eval != true && inputs.skip_eval != 'true' }}
         continue-on-error: true
         env:
           EVAL_GRID: ${{ inputs.eval_grid }}
