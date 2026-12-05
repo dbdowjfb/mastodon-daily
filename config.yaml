@@ -3,9 +3,9 @@ mastodon:
   access_token: ${MASTODON_TOKEN}
   account_id: ${MASTODON_ACCOUNT_ID,}      # 留空则自动用 verify_credentials 获取
 
-signals:                                    # 兴趣画像来源
-  favourites_limit: 40
-  bookmarks_limit: 40
+signals:                                    # 兴趣画像来源（_all 会翻页，>40 也能取到）
+  favourites_limit: 120
+  bookmarks_limit: 120
   boosts_limit: 40
 
 profile:
