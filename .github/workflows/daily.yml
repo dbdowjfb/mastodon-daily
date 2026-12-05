@@ -87,6 +87,15 @@ jobs:
           print("token scopes:", r.json().get("scopes") if r.ok else f"HTTP {r.status_code}")
           PY
 
+      - name: Cache browser model
+        uses: actions/cache@v4
+        with:
+          path: public/vendor
+          key: vendor-multilingual-minilm-l12-v1
+
+      - name: Vendor browser model
+        run: python scripts/vendor_model.py
+
       - name: Build feed
         env:
           DRY_RUN: ${{ inputs.dry_run }}
