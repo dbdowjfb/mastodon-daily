@@ -157,7 +157,7 @@ def render_index_html(cfg: dict, items) -> str:
   <ul id="local-list"></ul>
 </section>
 <h2>定时</h2>
-<ul>
+<ul id="feed-list">
 {chr(10).join(lis)}
 </ul>
 <script src="app.js?v={ver}" defer></script>

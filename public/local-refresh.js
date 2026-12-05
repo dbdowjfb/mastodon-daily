@@ -183,15 +183,16 @@ async function refresh() {
       return
     }
 
-    // never recycle what the static list already shows, nor the previous local batch
-    const staticIds = new Set(
-      [...document.querySelectorAll("ul li[data-guid]")].map((li) => li.dataset.guid),
+    // the scheduled list only: #local-list must not be counted as "already shown"
+    const feedIds = new Set(
+      [...document.querySelectorAll("#feed-list li[data-guid]")].map((li) => li.dataset.guid),
     )
-    let pool = data.candidates.filter((c) => !staticIds.has(c.id) && !shownBefore.has(c.id))
-    if (pool.length < TOP_N) pool = data.candidates.filter((c) => !staticIds.has(c.id))
+    // drop what the page already shows and what this session already refreshed to;
+    // when the pool runs out we say so instead of recycling old posts
+    const pool = data.candidates.filter((c) => !feedIds.has(c.id) && !shownBefore.has(c.id))
 
     if (!pool.length) {
-      setStatus("暂时没有新的候选")
+      setStatus("没有更多新候选")
       return
     }
 
