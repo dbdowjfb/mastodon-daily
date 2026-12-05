@@ -6,7 +6,9 @@
 // - post embeddings are cached in IndexedDB, so a refresh only embeds new posts
 // - the list is re-rendered in place (no page reload)
 
-const MODEL = "Xenova/all-MiniLM-L6-v2" // ~23MB quantized, cached after the first load
+// Multilingual so zh/ja/en posts are comparable; ~120MB quantized, downloaded
+// once and cached by transformers.js (Cache Storage) + our IndexedDB vectors.
+const MODEL = "Xenova/paraphrase-multilingual-MiniLM-L12-v2"
 const TOP_K = 3 // mean of the k most similar profile posts (mirrors the server)
 const TOP_N = 20
 const DB = "md-embed"
@@ -56,7 +58,7 @@ async function cacheSet(key, vec) {
 
 async function getExtractor() {
   if (extractor) return extractor
-  setStatus("首次加载本地模型（约 23MB，之后走浏览器缓存，不会重复下载）…")
+  setStatus("首次加载本地模型（约 120MB，之后走浏览器缓存，不会重复下载）…")
   const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2")
   env.allowLocalModels = false
   env.useBrowserCache = true
