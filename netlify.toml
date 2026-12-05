@@ -7,7 +7,15 @@
 [functions]
   node_bundler = "esbuild"
 
-# /api/login -> /.netlify/functions/login
+# OAuth endpoints are named `auth-login` / `auth-callback` but the public URLs
+# are /api/auth/…, so map the nested path explicitly (the generic rule below
+# would look for /.netlify/functions/auth/login and 404).
+[[redirects]]
+  from = "/api/auth/*"
+  to = "/.netlify/functions/auth-:splat"
+  status = 200
+
+# /api/status -> /.netlify/functions/status
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
