@@ -32,3 +32,20 @@ def test_link_points_at_feed_and_source_moved_to_text():
 def test_link_defaults_to_source_without_feed_link():
     it = make_item(dict(BASE, text="hi"), "r", 1)
     assert it["link"] == "https://original/post"
+
+
+def test_media_alt_comes_from_the_post_not_a_model():
+    it = make_item(
+        dict(BASE, text="", media=["https://x/1.jpg", "https://x/2.jpg"],
+             media_alt=["一只猫", "一只狗"]),
+        "r", 1,
+    )
+    assert 'alt="一只猫"' in it["description"]
+    assert 'alt="一只狗"' in it["description"]
+    assert "🖼 一只猫" in it["description"]
+
+
+def test_missing_media_alt_renders_no_alt_attribute():
+    it = make_item(dict(BASE, text="", media=["https://x/1.jpg"]), "r", 1)
+    assert "alt=" not in it["description"]
+    assert "🖼" not in it["description"]

@@ -9,8 +9,7 @@ signals:                                    # 兴趣画像来源
   boosts_limit: 40
 
 profile:
-  max_items: 30                             # 喂给 LLM 的兴趣样例条数
-  max_images: 12                            # 喂给 LLM 的兴趣样例图片数
+  max_items: 30                             # 兴趣样例条数（用于 embedding 画像）
 
 candidates:                                 # 候选来源：home + global public + global local
   home_limit: 40
@@ -26,18 +25,6 @@ llm:
   max_tokens: 6000
   temperature: 0.3
 
-caption:                                      # 图片→alt 文本，用文本侧排序替代 CLIP 图-图相似度
-  enabled: true
-  provider: local                             # 'api'（DeepSeek/OpenAI 兼容视觉接口）或 'local'（BLIP 本地模型）
-  base_url: ${CAPTION_BASE_URL,}              # provider=api 时生效；留空则复用 llm.base_url
-  api_key: ${CAPTION_API_KEY,}                # provider=api 时生效；留空则复用 llm.api_key
-  model: Salesforce/blip-image-captioning-base  # provider=local 为本地模型 id；provider=api 为接口模型名
-  max_tokens: 1500
-  per_post: 1                                 # 每条帖子取前几张图做 alt
-  max_images: 60                              # 本次最多 caption 的图片数
-  batch: 6                                    # provider=api 时每次请求发送的图片数
-  max_px: 512                                 # 图片缩放上限（省流量/费用）
-
 rank:
   top_n: 20                                 # 每日推荐条数
 
@@ -45,15 +32,20 @@ reranker:                                    # 本地 embedding 排序；不可�
   enabled: true
   model: jinaai/jina-embeddings-v5-text-nano # 多语言模型，日/中/英通用
   trust_remote_code: true
+  text_weight: 0.7                           # 文本分权重（与 image.weight 归一化后合并）
+  top_k: 3                                   # MaxSim 取最相似的 K 个画像样例
+  explore: 0.5                               # LinUCB 探索项系数（文本/图像同公式）
   encode_kwargs:
     task: retrieval                          # 该模型必须指定；不支持则整个 reranker 回退
     prompt_name: document
-  image:                                     # 图片侧：CLIP 图-图相似度；已由 caption(alt 文本) 替代
-    enabled: false
+  image:                                     # 图片侧：CLIP 图-图相似度（本地 CPU 计算）
+    enabled: true
     model: sentence-transformers/clip-ViT-B-32
-    weight: 0.5                              # 图分权重（文本 0.5）；单模态时该模态权重=1
-    max_images_per_post: 1
-    max_profile_images: 30
+    weight: 0.3                              # 首轮保守：文本 0.7；单模态时该模态权重=1
+    max_images_per_post: 1                   # 每条帖子取前几张图
+    max_profile_images: 30                   # 画像侧最多编码的图片数
+    max_images: 60                           # 候选侧本次最多下载/编码的图片数
+    timeout: 20                              # 单张图下载超时（秒）
 
 feed:
   title: Mastodon Daily 推荐

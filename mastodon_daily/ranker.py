@@ -165,206 +165,10 @@ def translate_to_zh(llm_cfg: dict, texts):
     return [out[i] if out[i] else texts[i] for i in range(len(texts))]
 
 
-def resolve_caption_cfg(cfg: dict) -> dict:
-    """Merge the `caption` block with `llm` so images can be captioned.
-
-    Supports two providers:
-      - "api": an OpenAI-compatible vision endpoint (e.g. DeepSeek), needs an api_key.
-      - "local": a local BLIP captioning model, no api_key needed.
-    Returns {"enabled": False} when captioning is off or unusable.
-    """
-    cap = dict((cfg or {}).get("caption") or {})
-    if not cap.get("enabled", True):
-        return {"enabled": False}
-    llm = (cfg or {}).get("llm") or {}
-    provider = (cap.get("provider") or "api").strip().lower()
-    if provider not in ("api", "local"):
-        provider = "api"
-    if provider == "local":
-        model = cap.get("model") or "Salesforce/blip-image-captioning-base"
-    else:
-        model = cap.get("model") or llm.get("model") or "deepseek-flash"
-    return {
-        "enabled": True,
-        "provider": provider,
-        "base_url": cap.get("base_url") or llm.get("base_url") or "https://api.deepseek.com",
-        "api_key": cap.get("api_key") or llm.get("api_key"),
-        "model": model,
-        "max_tokens": cap.get("max_tokens", 1500),
-        "per_post": int(cap.get("per_post", 1) or 1),
-        "batch": max(1, int(cap.get("batch", 6) or 6)),
-        "max_px": int(cap.get("max_px", 512) or 512),
-        "max_images": int(cap.get("max_images", 60) or 60),
-    }
-
-
-def _fetch_image(url: str, max_px: int = 512, timeout: int = 30):
-    """Download an image and return a (downscaled) RGB PIL Image."""
-    import io
-
-    from PIL import Image
-
-    r = requests.get(url, timeout=timeout)
-    r.raise_for_status()
-    im = Image.open(io.BytesIO(r.content)).convert("RGB")
-    if max_px:
-        im.thumbnail((max_px, max_px))
-    return im
-
-
-def _data_url(url: str, max_px: int = 512, timeout: int = 30) -> str:
-    """Download an image and return a (downscaled) base64 data URL for a vision model."""
-    import base64
-    import io
-
-    im = _fetch_image(url, max_px, timeout)
-    buf = io.BytesIO()
-    im.save(buf, format="JPEG", quality=85)
-    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-
-
-def _caption_call(vcfg: dict, data_urls):
-    n = len(data_urls)
-    prompt = (
-        f"下面有 {n} 张图片，编号 1..{n}。"
-        "请为每张图片写一句简短的中文描述（alt 文本，20 字以内）。"
-        f'只输出 JSON，格式 {{"captions":["第1张描述", ...]}}，共 {n} 条，顺序与图片一致。'
-    )
-    content: list = [{"type": "text", "text": prompt}]
-    for u in data_urls:
-        content.append({"type": "image_url", "image_url": {"url": u}})
-    payload = {
-        "model": vcfg.get("model") or "deepseek-flash",
-        "messages": [{"role": "user", "content": content}],
-        "temperature": 0.2,
-        "max_tokens": vcfg.get("max_tokens", 1500),
-    }
-    base = (vcfg.get("base_url") or "https://api.deepseek.com").rstrip("/")
-    r = requests.post(
-        f"{base}/chat/completions",
-        headers={
-            "Authorization": f"Bearer {vcfg.get('api_key')}",
-            "Content-Type": "application/json",
-        },
-        json=payload,
-        timeout=120,
-    )
-    r.raise_for_status()
-    msg = r.json()["choices"][0]["message"]
-    text = (msg.get("content") or msg.get("reasoning_content") or "").strip()
-    s, e = text.find("{"), text.rfind("}")
-    data = json.loads(text[s : e + 1]) if 0 <= s < e else {}
-    caps = data.get("captions")
-    caps = caps if isinstance(caps, list) else []
-    return [caps[i] if i < len(caps) and isinstance(caps[i], str) else "" for i in range(n)]
-
-
-_CAPTION_MODEL = None  # lazy singleton: (model, processor)
-
-
-def _load_caption_model(model_id: str):
-    """Lazy-load the local captioning model + processor (cached per process)."""
-    global _CAPTION_MODEL
-    if _CAPTION_MODEL is None:
-        from transformers import BlipForConditionalGeneration, BlipProcessor
-
-        _CAPTION_MODEL = (
-            BlipForConditionalGeneration.from_pretrained(model_id),
-            BlipProcessor.from_pretrained(model_id),
-        )
-    return _CAPTION_MODEL
-
-
-def _caption_image(model, processor, image) -> str:
-    """Caption a PIL image with the local captioning model (e.g. BLIP)."""
-    import torch
-
-    inputs = processor(images=image, return_tensors="pt")
-    with torch.no_grad():
-        generated_ids = model.generate(**inputs, max_new_tokens=64, do_sample=False)
-    return (processor.batch_decode(generated_ids, skip_special_tokens=True)[0] or "").strip()
-
-
-def _caption_local(vcfg: dict, targets) -> int:
-    """Caption images with a local model (BLIP); returns number of items captioned."""
-    model_id = vcfg.get("model") or "Salesforce/blip-image-captioning-base"
-    max_px = int(vcfg.get("max_px", 512) or 512)
-    try:
-        model, processor = _load_caption_model(model_id)
-    except Exception as e:
-        _log(f"caption model load failed: {e}")
-        return 0
-    done = 0
-    for _it, u in targets:
-        try:
-            img = _fetch_image(u, max_px)
-            cap = _caption_image(model, processor, img)
-        except Exception:
-            continue
-        cap = (cap or "").strip()
-        if not cap:
-            continue
-        _it["_alt"] = (_it.get("_alt", "") + " " + cap).strip()
-        done += 1
-    return done
-
-
-def caption_items(vcfg: dict, items) -> int:
-    """Attach alt text for each item's first image(s) under `_alt`.
-
-    Supports an OpenAI-compatible vision API (provider="api") or a local
-    BLIP model (provider="local"). Captions are folded into the text used
-    for ranking, so only the text embedding model is needed. Every failure is
-    swallowed (returns what succeeded) so ranking still works on text alone.
-    """
-    if not vcfg or not vcfg.get("enabled", True):
-        return 0
-    per = int(vcfg.get("per_post", 1) or 1)
-    batch = max(1, int(vcfg.get("batch", 6) or 6))
-    max_px = int(vcfg.get("max_px", 512) or 512)
-    targets = []
-    for it in items:
-        for u in (it.get("media") or [])[:per]:
-            if u:
-                targets.append((it, u))
-    targets = targets[: int(vcfg.get("max_images", 60) or 60)]
-
-    if vcfg.get("provider") == "local":
-        return _caption_local(vcfg, targets)
-
-    if not vcfg.get("api_key"):
-        return 0
-
-    done = 0
-    for i in range(0, len(targets), batch):
-        chunk = targets[i : i + batch]
-        fetched = []
-        for idx, (_it, u) in enumerate(chunk):
-            try:
-                fetched.append((idx, _data_url(u, max_px)))
-            except Exception:
-                continue
-        if not fetched:
-            continue
-        try:
-            caps = _caption_call(vcfg, [d for _, d in fetched])
-        except Exception:
-            continue
-        for (idx, _), cap in zip(fetched, caps):
-            cap = (cap or "").strip()
-            if not cap:
-                continue
-            it = chunk[idx][0]
-            it["_alt"] = (it.get("_alt", "") + " " + cap).strip()
-            done += 1
-    return done
-
-
 def _candidate_text(c: dict) -> str:
     t = (c.get("text") or "").strip() or (c.get("translation") or "").strip()
     tags = " ".join(c.get("tags") or [])
-    alt = (c.get("_alt") or "").strip()
-    return " ".join(x for x in (t, tags, alt) if x).strip()
+    return " ".join(x for x in (t, tags) if x).strip()
 
 
 def _rank_heuristic(candidates, top_n: int):
@@ -391,11 +195,6 @@ def _encode(model, texts, cfg):
     return model.encode(texts, **kw)
 
 
-def _recency_weights(n, np):
-    w = np.array([1.0 / (i + 1) for i in range(n)], dtype=float)
-    return w / w.sum() if n and w.sum() else w
-
-
 def _zscore(vals, np):
     if not np.any(~np.isnan(vals)):
         return np.zeros_like(vals)
@@ -405,43 +204,115 @@ def _zscore(vals, np):
     return (vals - m) / s
 
 
-def _image_scores(candidates, prof_imgs, model, np):
-    """Recency-weighted image-image cosine of each candidate's first image vs profile images."""
+def _encode_images(model, paths, np):
+    """Encode image files, skipping any that fail to load.
+
+    Returns (vectors, positions) where positions indexes into `paths` for the
+    images that made it through, so callers can map scores back even when the
+    same local file is shared by several posts. Returns (None, []) when nothing
+    could be read: one corrupt file must not kill the whole image modality.
+    """
     from PIL import Image
 
-    def enc(paths):
-        imgs = [Image.open(p).convert("RGB") for p in paths]
-        return np.asarray(model.encode(imgs, normalize_embeddings=True, show_progress_bar=False, batch_size=16))
+    imgs, kept = [], []
+    for i, p in enumerate(paths):
+        try:
+            imgs.append(Image.open(p).convert("RGB"))
+            kept.append(i)
+        except Exception:
+            continue
+    if not imgs:
+        return None, []
+    vecs = np.asarray(
+        model.encode(imgs, normalize_embeddings=True, show_progress_bar=False, batch_size=16)
+    )
+    return vecs, kept
 
-    pv = enc([p for p, _ in prof_imgs])
-    pw = np.array([w for _, w in prof_imgs], dtype=float)
-    pw = pw / pw.sum() if pw.sum() else pw
 
-    cand_idx, cand_paths = [], []
-    for i, c in enumerate(candidates):
-        ip = c.get("_image_paths") or []
-        if ip:
-            cand_idx.append(i)
-            cand_paths.append(ip[0])
+def _num_opt(cfg, key, default, cast=float):
+    """Read a numeric option, treating a missing/blank value as `default`.
 
-    scores = np.full(len(candidates), np.nan)
-    if not cand_idx:
-        return scores
-    sims = enc(cand_paths) @ pv.T               # [n_cand, n_prof_img]
-    s = sims @ pw
-    for j, i in enumerate(cand_idx):
-        scores[i] = float(s[j])
-    return scores
+    Explicit 0/0.0 is honoured (so `explore: 0` or `weight: 0` really disables).
+    """
+    v = cfg.get(key, default)
+    if v is None or v == "":
+        return cast(default)
+    try:
+        return cast(v)
+    except (TypeError, ValueError):
+        return cast(default)
+
+
+def _int_opt(cfg, key, default):
+    return _num_opt(cfg, key, default, int)
+
+
+def prepare_images(profile, candidates, img_cfg) -> dict:
+    """Download the images used by the image modality; returns {url: local_path}.
+
+    Profile items contribute their first `max_images_per_post` images (capped by
+    `max_profile_images`). Candidates are capped by `max_images`, and posts with
+    no text are served first: text-heavy posts already rank on text, so the
+    scarce image budget goes where it adds information. Paths land in each
+    item's `_image_paths`; failures simply leave an item text-only.
+    """
+    from .masto import cache_media
+
+    per = max(1, _int_opt(img_cfg, "max_images_per_post", 1))
+    timeout = _int_opt(img_cfg, "timeout", 20)
+    prof_cap = _int_opt(img_cfg, "max_profile_images", 30)
+    cand_cap = _int_opt(img_cfg, "max_images", 60)
+
+    def _urls(items, cap):
+        if cap <= 0:
+            return []
+        out, seen = [], set()
+        for it in items:
+            for u in (it.get("media") or [])[:per]:
+                if u and u not in seen:
+                    seen.add(u)
+                    out.append(u)
+                    if len(out) >= cap:
+                        return out
+        return out
+
+    no_text = [c for c in candidates if not (c.get("text") or "").strip()]
+    with_text = [c for c in candidates if (c.get("text") or "").strip()]
+    urls = _urls(profile, prof_cap) + _urls(no_text + with_text, cand_cap)
+
+    paths = cache_media(urls, timeout=timeout)
+    for it in list(profile) + list(candidates):
+        it["_image_paths"] = [
+            paths[u] for u in (it.get("media") or [])[:per] if u in paths
+        ]
+    return paths
+
+
+def _maxsim_scores(prof_vecs, cand_vecs, np, k: int = 3, explore: float = 0.5):
+    """Top-k MaxSim over profile documents + a LinUCB-style exploration bonus.
+
+    Used identically for the text and the image modality so their z-scores mean
+    the same thing: relevance to the closest k interest samples, plus a bonus
+    for candidates that sit in sparsely covered directions (novelty).
+    """
+    sim = cand_vecs @ prof_vecs.T                       # [N, M]
+    kk = min(max(1, int(k)), sim.shape[1])
+    sim_score = np.mean(np.sort(sim, axis=1)[:, -kk:], axis=1)
+    d = prof_vecs.shape[1]
+    a_inv = np.linalg.inv(prof_vecs.T @ prof_vecs + np.eye(d))
+    bonus = np.sqrt(np.maximum(np.sum((cand_vecs @ a_inv) * cand_vecs, axis=1), 0.0))
+    return sim_score + float(explore) * bonus
 
 
 def _rank_embeddings(profile, candidates, top_n: int, cfg):
     """Rank candidates by text and (optionally) image similarity to the profile.
 
-    Text and image similarities are computed independently, standardised within each
-    modality (z-score) so they become comparable, then combined with per-modality weights
-    (default 0.5/0.5). Posts with only one modality use that modality alone; posts with
-    neither are left for the diversity fill. Returns None so the caller can fall back to
-    the heuristic when embeddings are unavailable.
+    Both modalities use the same scorer (`_maxsim_scores`: Top-k MaxSim + a
+    LinUCB exploration bonus) and are z-scored within the modality, so the
+    configured weights compare like with like. Posts with only one modality use
+    that modality alone; posts with neither are left for the diversity fill.
+    Returns None so the caller can fall back to the heuristic when embeddings
+    are unavailable (missing deps, model download failure, ...).
     """
     if not cfg or not cfg.get("enabled", True) or not candidates:
         return None
@@ -450,22 +321,24 @@ def _rank_embeddings(profile, candidates, top_n: int, cfg):
     prof_texts = [t for t in prof_texts if t]
 
     img_cfg = cfg.get("image") or {}
-    prof_imgs = []
-    if img_cfg.get("enabled", False):
-        per = int(img_cfg.get("max_images_per_post", 1) or 1)
-        for i, p in enumerate(profile):
-            w = 1.0 / (i + 1)
-            for path in (p.get("_image_paths") or [])[:per]:
-                prof_imgs.append((path, w))
-        prof_imgs = prof_imgs[: int(img_cfg.get("max_profile_images", 30) or 30)]
+    img_on = bool(img_cfg.get("enabled", False))
+    per = max(1, _int_opt(img_cfg, "max_images_per_post", 1))
+    prof_paths = []
+    if img_on:
+        for p in profile:
+            prof_paths.extend((p.get("_image_paths") or [])[:per])
+        prof_paths = prof_paths[: _int_opt(img_cfg, "max_profile_images", 30)]
 
-    if not prof_texts and not prof_imgs:
+    if not prof_texts and not prof_paths:
         return None
     try:
         import numpy as np
         from sentence_transformers import SentenceTransformer
     except Exception:
         return None
+
+    top_k = _int_opt(cfg, "top_k", 3)
+    explore = _num_opt(cfg, "explore", 0.5)
 
     ts = np.full(len(candidates), np.nan)
     if prof_texts:
@@ -476,44 +349,46 @@ def _rank_embeddings(profile, candidates, top_n: int, cfg):
             idx = [i for i, t in enumerate(cand_texts) if t]
             if idx:
                 cv = np.asarray(_encode(tm, [cand_texts[i] for i in idx], cfg))
-
-                sim_matrix = cv @ pv.T          # [N, M]
-                # 对每行排序，取最相似的前 3 个历史样例求平均（如果历史不足3条则取全部）
-                k = min(3, sim_matrix.shape[1])
-
-                # 1. 相似度：Top-3 MaxSim
-                sim_score = np.mean(np.sort(sim_matrix, axis=1)[:, -k:], axis=1)
-                # 2. LinUCB 探索项 (加正则化单位阵并求逆)
-                lambda_reg = 1.0
-                D = pv.shape[1]
-                A = pv.T @ pv + lambda_reg * np.eye(D)
-                A_inv = np.linalg.inv(A)
-                # 向量化计算每条候选的不确定度 (探索项)：sqrt(cv_i^T @ A_inv @ cv_i)
-                explore_bonus = np.sqrt(np.maximum(np.sum((cv @ A_inv) * cv, axis=1), 0))
-                # 3. 综合打分（相关性 + 探索加成）
-                s = sim_score + 0.5 * explore_bonus
+                s = _maxsim_scores(pv, cv, np, top_k, explore)
                 for j, i in enumerate(idx):
                     ts[i] = float(s[j])
         except Exception:
             pass
 
     is_ = np.full(len(candidates), np.nan)
-    if prof_imgs:
+    if img_on and prof_paths:
         try:
-            is_ = _image_scores(candidates, prof_imgs, SentenceTransformer(img_cfg["model"]), np)
-        except Exception:
+            im = SentenceTransformer(img_cfg["model"])
+            pv_img, _ = _encode_images(im, prof_paths, np)
+            cand_idx, cand_paths = [], []
+            for i, c in enumerate(candidates):
+                ip = (c.get("_image_paths") or [])[:per]
+                if ip:
+                    cand_idx.append(i)
+                    cand_paths.append(ip[0])
+            cv_img, kept = _encode_images(im, cand_paths, np) if cand_paths else (None, [])
+            if pv_img is not None and cv_img is not None:
+                s = _maxsim_scores(pv_img, cv_img, np, top_k, explore)
+                for r, j in enumerate(kept):
+                    is_[cand_idx[j]] = float(s[r])
+        except Exception as e:
+            _log(f"image scoring skipped: {e}")
             is_ = np.full(len(candidates), np.nan)
 
     has_t, has_i = ~np.isnan(ts), ~np.isnan(is_)
+    _log(f"score coverage: text {int(has_t.sum())}/{len(candidates)}, image {int(has_i.sum())}/{len(candidates)}")
     if not has_t.any() and not has_i.any():
         return None
 
-    alpha = 0.5
-    beta = float(img_cfg.get("weight", 0.5)) if has_i.any() else 0.0
+    alpha = _num_opt(cfg, "text_weight", 0.5) if has_t.any() else 0.0
+    beta = _num_opt(img_cfg, "weight", 0.3) if has_i.any() else 0.0
+    total = alpha + beta
+    if total <= 0:
+        return None
     zt, zi = _zscore(ts, np), _zscore(is_, np)
     combined = np.full(len(candidates), np.nan)
     both = has_t & has_i
-    combined[both] = (alpha * zt[both] + beta * zi[both]) / (alpha + beta)
+    combined[both] = (alpha * zt[both] + beta * zi[both]) / total
     combined[has_t & ~has_i] = zt[has_t & ~has_i]
     combined[~has_t & has_i] = zi[~has_t & has_i]
 

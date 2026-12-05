@@ -17,12 +17,16 @@ def make_item(c: dict, reason: str, score, feed_link=None) -> dict:
     if tr and tr != (c.get("text") or "").strip():
         desc += f"<p>（译）{html.escape(tr)}</p>"
     media = c.get("media") or []
-    alt = (c.get("_alt") or "").strip()
+    alts = c.get("media_alt") or []
+    first_alt = ""
     for i, u in enumerate(media[:4]):
-        a = f' alt="{html.escape(alt)}"' if (i == 0 and alt) else ""
+        alt = (alts[i] if i < len(alts) else "").strip()
+        a = f' alt="{html.escape(alt)}"' if alt else ""
         desc += f'<p><img src="{html.escape(u)}"{a} /></p>'
-        if i == 0 and alt:
-            desc += f'<p class="img-alt">🖼 {html.escape(alt)}</p>'
+        if alt and not first_alt:
+            first_alt = alt
+    if first_alt:
+        desc += f'<p class="img-alt">🖼 {html.escape(first_alt)}</p>'
     if c.get("url"):
         src = html.escape(c["url"])
         desc += f'<p>原文：<a href="{src}">{src}</a></p>'

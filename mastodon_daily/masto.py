@@ -3,6 +3,7 @@ import hashlib
 import html
 import os
 import re
+import shutil
 from urllib.parse import urlparse
 
 import requests
@@ -48,48 +49,63 @@ def _media_name(u: str) -> str:
     return hashlib.sha1(u.encode()).hexdigest()[:16] + ext
 
 
-def _ensure(u: str, out_dir: str) -> str:
+def _ensure(u: str, out_dir: str, timeout: int = 30) -> str:
     path = os.path.join(out_dir, _media_name(u))
     if not os.path.exists(path):
-        r = requests.get(u, timeout=30)
+        r = requests.get(u, timeout=timeout)
         r.raise_for_status()
         with open(path, "wb") as f:
             f.write(r.content)
     return path
 
 
-def mirror_media(urls, out_dir: str, base_url: str):
-    """Download media into out_dir/media and return self-hosted absolute URLs.
+def mirror_media(urls, out_dir: str, base_url: str, cached=None):
+    """Mirror media into out_dir and return self-hosted absolute URLs.
 
     Falls back to the original URL on any failure; skips files already present.
+    `cached` maps original URLs to files already downloaded by `cache_media`, so
+    images used for ranking are copied instead of being fetched twice.
     """
     os.makedirs(out_dir, exist_ok=True)
     base = base_url.rstrip("/")
+    cached = cached or {}
     out = []
     for u in urls or []:
+        dst = os.path.join(out_dir, _media_name(u))
         try:
-            _ensure(u, out_dir)
+            src = cached.get(u)
+            if src and os.path.exists(src):
+                if not os.path.exists(dst):
+                    shutil.copyfile(src, dst)
+            else:
+                _ensure(u, out_dir)
             out.append(f"{base}/media/{_media_name(u)}")
         except Exception:
             out.append(u)
     return out
 
 
-def cache_media(urls, limit=None):
-    """Download media to a temp cache and return local file paths (for image embedding)."""
+def cache_media(urls, limit=None, timeout: int = 20, out_dir: str = None):
+    """Download media for image embedding and return {url: local_path}.
+
+    Failures are skipped (a dead remote image must not break the run), and
+    duplicate URLs are only downloaded once.
+    """
     import tempfile
 
-    out_dir = os.path.join(tempfile.gettempdir(), "masto_media_cache")
+    out_dir = out_dir or os.path.join(tempfile.gettempdir(), "masto_media_cache")
     os.makedirs(out_dir, exist_ok=True)
-    paths = []
+    got = {}
     for u in urls or []:
-        if limit is not None and len(paths) >= limit:
+        if not u or u in got:
+            continue
+        if limit is not None and len(got) >= limit:
             break
         try:
-            paths.append(_ensure(u, out_dir))
+            got[u] = _ensure(u, out_dir, timeout)
         except Exception:
-            pass
-    return paths
+            continue
+    return got
 
 
 def normalize(status: dict, source: str) -> dict:
@@ -111,6 +127,11 @@ def normalize(status: dict, source: str) -> dict:
         "reblogs": s.get("reblogs_count", 0),
         "favourites": s.get("favourites_count", 0),
         "media": media_urls(s),
+        "media_alt": [
+            (m.get("description") or "").strip()
+            for m in (s.get("media_attachments") or [])
+            if (m.get("preview_url") or m.get("url"))
+        ],
     }
 
 

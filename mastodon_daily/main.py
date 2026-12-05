@@ -120,11 +120,18 @@ def main():
 
     top_n = min(cfg["rank"]["top_n"], len(candidates))
 
-    cap_cfg = ranker.resolve_caption_cfg(cfg)
-    if cap_cfg.get("enabled"):
-        log("captioning images (alt text) for text-aware ranking...")
-        n_caps = ranker.caption_items(cap_cfg, profile + candidates)
-        log(f"  captioned {n_caps} images")
+    img_cfg = (cfg.get("reranker") or {}).get("image") or {}
+    image_cache = {}
+    if img_cfg.get("enabled"):
+        log("preparing images for the image modality (CLIP)...")
+        try:
+            image_cache = ranker.prepare_images(profile, candidates, img_cfg)
+            n_p = sum(1 for p in profile if p.get("_image_paths"))
+            n_c = sum(1 for c in candidates if c.get("_image_paths"))
+            log(f"  images: {len(image_cache)} downloaded, profile {n_p}/{len(profile)}, candidates {n_c}/{len(candidates)}")
+        except Exception as e:
+            image_cache = {}
+            log(f"  image prep failed, ranking on text only: {e}")
 
     log(f"ranking {len(candidates)} candidates, asking for top {top_n}...")
     try:
@@ -147,7 +154,7 @@ def main():
     base = cfg["feed"]["link"]
     for c, _, _ in ordered:
         if c.get("media"):
-            c["media"] = mirror_media(c["media"][:4], media_dir, base)
+            c["media"] = mirror_media(c["media"][:4], media_dir, base, cached=image_cache)
 
     targets = [(c, c["text"]) for c, _, _ in ordered if c.get("text") and needs_translation(c)]
     if targets:
