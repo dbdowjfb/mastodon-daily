@@ -34,6 +34,18 @@ def test_set_nested_key():
     assert cfg == {"a": {"b": {"c": 2}, "d": 3}}
 
 
+def test_grid_keys_are_reranker_relative_by_default():
+    assert ev._grid_key("explore") == "reranker.explore"
+    assert ev._grid_key("image.weight") == "reranker.image.weight"
+    assert ev._grid_key("candidates.max_candidates") == "candidates.max_candidates"
+
+    cfg = {"reranker": {"explore": 0.5, "image": {"weight": 0.3}}, "candidates": {"max_candidates": 60}}
+    ev._set(cfg, ev._grid_key("image.weight"), 0)
+    assert cfg["reranker"]["image"]["weight"] == 0
+    assert cfg["reranker"]["explore"] == 0.5        # untouched
+    assert "image" not in cfg                       # never lands at the root
+
+
 def _snapshot(n_signals=10, n_pool=12):
     signals = [{"id": f"s{i}", "text": "cat", "tags": [], "media": []} for i in range(n_signals)]
     pool = [{"id": f"c{i}", "text": "dog", "tags": [], "media": []} for i in range(n_pool)]

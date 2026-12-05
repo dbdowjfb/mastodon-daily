@@ -55,6 +55,15 @@ def _set(cfg: dict, dotted: str, value) -> None:
     d[parts[-1]] = value
 
 
+# grid keys are relative to `reranker` unless they name a top-level config section
+_SECTIONS = {"reranker", "rank", "candidates", "profile", "feed", "signals", "llm", "mastodon"}
+
+
+def _grid_key(key: str) -> str:
+    """`explore=0.2` means `reranker.explore`; `candidates.max_candidates=90` stays as-is."""
+    return key if key.split(".")[0] in _SECTIONS else f"reranker.{key}"
+
+
 def _coerce(v: str):
     for cast in (int, float):
         try:
@@ -356,7 +365,7 @@ def main(argv=None) -> int:
         override = dict(zip([k for k, _ in axes], combo))
         vcfg = copy.deepcopy(cfg)
         for k, v in override.items():
-            _set(vcfg, k, v)
+            _set(vcfg, _grid_key(k), v)
         label = variant_label(cfg, override)
         _log(f"evaluating {label} ...")
         metrics = evaluate(vcfg, snap, np, text_vecs, image_vecs, seeds=seeds)
