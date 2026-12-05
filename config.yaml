@@ -12,9 +12,14 @@ profile:
   max_items: 30                             # 兴趣样例条数（用于 embedding 画像）
 
 candidates:                                 # 候选来源：home + global public + global local
-  home_limit: 40
+  home_limit: 80
   local_limit: 40
-  global_limit: 4
+  global_limit: 10
+  source_quota:                             # 每个来源最多保留多少条（home 才是你的兴趣所在）
+    home: 70
+    local: 20
+    global: 5
+  random_seed: 1729                         # 固定采样种子，保证同日重跑结果一致（留空则随机）
   window_hours: 48
   max_candidates: 60
 
@@ -34,7 +39,7 @@ reranker:                                    # 本地 embedding 排序；不可�
   trust_remote_code: true
   text_weight: 0.7                           # 文本分权重（与 image.weight 归一化后合并）
   top_k: 3                                   # MaxSim 取最相似的 K 个画像样例
-  explore: 0.5                               # LinUCB 探索项系数（文本/图像同公式）
+  explore: 0.2                               # LinUCB 探索项系数（文本/图像同公式，由 eval 网格定）
   encode_kwargs:
     task: retrieval                          # 该模型必须指定；不支持则整个 reranker 回退
     prompt_name: document

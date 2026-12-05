@@ -166,9 +166,18 @@ def translate_to_zh(llm_cfg: dict, texts):
 
 
 def _candidate_text(c: dict) -> str:
-    t = (c.get("text") or "").strip() or (c.get("translation") or "").strip()
+    """Text used for embedding: original + (optional) pre-ranking Chinese translation + tags."""
+    parts = []
+    t = (c.get("text") or "").strip()
+    if t:
+        parts.append(t)
+    zh = (c.get("text_zh") or "").strip()
+    if zh and zh != t:
+        parts.append(zh)
     tags = " ".join(c.get("tags") or [])
-    return " ".join(x for x in (t, tags) if x).strip()
+    if tags:
+        parts.append(tags)
+    return " ".join(parts).strip()
 
 
 def _rank_heuristic(candidates, top_n: int):
@@ -304,7 +313,85 @@ def _maxsim_scores(prof_vecs, cand_vecs, np, k: int = 3, explore: float = 0.5):
     return sim_score + float(explore) * bonus
 
 
-def _rank_embeddings(profile, candidates, top_n: int, cfg):
+def _modality_scores(prof_vecs, cand_vecs, np, k: int, explore: float):
+    """Score one modality; rows of `cand_vecs` that are all-NaN score as NaN.
+
+    `prof_vecs` is [M, D] or None. `cand_vecs` is [N, D] with NaN rows marking
+    items that have no text/image, so callers do not need index bookkeeping.
+    """
+    out = np.full(cand_vecs.shape[0], np.nan)
+    if prof_vecs is None or prof_vecs.shape[0] == 0 or not cand_vecs.size:
+        return out
+    has = ~np.isnan(cand_vecs).all(axis=1)
+    if not has.any():
+        return out
+    out[has] = _maxsim_scores(prof_vecs, cand_vecs[has], np, k, explore)
+    return out
+
+
+def score_vectors(prof_t, cand_t, prof_i, cand_i, cfg, np):
+    """Combine the text and image modalities into one score per candidate.
+
+    Shared by production ranking and by `mastodon_daily.eval`, so an offline
+    number always describes the code that actually ships. Returns raw scores,
+    z-scores and the combined score (NaN where no modality applied), plus the
+    weights that were used. A modality is skipped when its candidate matrix is
+    None; otherwise rows that are all-NaN mean "this item lacks that modality".
+    """
+    top_k = _int_opt(cfg, "top_k", 3)
+    explore = _num_opt(cfg, "explore", 0.2)
+    img_cfg = cfg.get("image") or {}
+
+    n = cand_t.shape[0] if cand_t is not None else (cand_i.shape[0] if cand_i is not None else 0)
+    empty_t = cand_t if cand_t is not None else np.full((n, 1), np.nan)
+    empty_i = cand_i if cand_i is not None else np.full((n, 1), np.nan)
+
+    ts = _modality_scores(prof_t, empty_t, np, top_k, explore)
+    is_ = _modality_scores(prof_i, empty_i, np, top_k, explore)
+    has_t, has_i = ~np.isnan(ts), ~np.isnan(is_)
+
+    alpha = _num_opt(cfg, "text_weight", 0.7) if has_t.any() else 0.0
+    beta = _num_opt(img_cfg, "weight", 0.3) if has_i.any() else 0.0
+    zt, zi = _zscore(ts, np), _zscore(is_, np)
+    combined = np.full(len(ts), np.nan)
+    total = alpha + beta
+    if total > 0:
+        both = has_t & has_i
+        combined[both] = (alpha * zt[both] + beta * zi[both]) / total
+        combined[has_t & ~has_i] = zt[has_t & ~has_i]
+        combined[~has_t & has_i] = zi[~has_t & has_i]
+
+    return {
+        "text": ts,
+        "image": is_,
+        "text_z": zt,
+        "image_z": zi,
+        "combined": combined,
+        "alpha": alpha,
+        "beta": beta,
+        "has_text": has_t,
+        "has_image": has_i,
+    }
+
+
+def _text_matrix(model, texts, cfg, np, rows):
+    """Embed `texts` with an already-loaded model, optionally scattered into [rows, D].
+
+    Without `rows` the raw [len(texts), D] matrix is returned. With it, missing
+    texts (empty strings) become all-NaN rows so downstream scoring can skip them.
+    """
+    idx = [i for i, t in enumerate(texts) if t]
+    if not idx:
+        return None
+    vecs = np.asarray(_encode(model, [texts[i] for i in idx], cfg))
+    if rows is None:
+        return vecs
+    out = np.full((rows, vecs.shape[1]), np.nan, dtype=vecs.dtype)
+    out[idx] = vecs
+    return out
+
+
+def _rank_embeddings(profile, candidates, top_n: int, cfg, debug=None):
     """Rank candidates by text and (optionally) image similarity to the profile.
 
     Both modalities use the same scorer (`_maxsim_scores`: Top-k MaxSim + a
@@ -312,13 +399,13 @@ def _rank_embeddings(profile, candidates, top_n: int, cfg):
     configured weights compare like with like. Posts with only one modality use
     that modality alone; posts with neither are left for the diversity fill.
     Returns None so the caller can fall back to the heuristic when embeddings
-    are unavailable (missing deps, model download failure, ...).
+    are unavailable (missing deps, model download failure, ...). When `debug`
+    is a dict it is filled in-place with per-component scores for logging.
     """
     if not cfg or not cfg.get("enabled", True) or not candidates:
         return None
 
-    prof_texts = [_candidate_text(p) for p in profile]
-    prof_texts = [t for t in prof_texts if t]
+    prof_texts = [t for t in (_candidate_text(p) for p in profile) if t]
 
     img_cfg = cfg.get("image") or {}
     img_on = bool(img_cfg.get("enabled", False))
@@ -337,25 +424,17 @@ def _rank_embeddings(profile, candidates, top_n: int, cfg):
     except Exception:
         return None
 
-    top_k = _int_opt(cfg, "top_k", 3)
-    explore = _num_opt(cfg, "explore", 0.5)
-
-    ts = np.full(len(candidates), np.nan)
+    pv = cv = None
     if prof_texts:
         try:
             tm = SentenceTransformer(cfg["model"], trust_remote_code=bool(cfg.get("trust_remote_code", True)))
-            pv = np.asarray(_encode(tm, prof_texts, cfg))
+            pv = _text_matrix(tm, prof_texts, cfg, np, None)
             cand_texts = [_candidate_text(c) for c in candidates]
-            idx = [i for i, t in enumerate(cand_texts) if t]
-            if idx:
-                cv = np.asarray(_encode(tm, [cand_texts[i] for i in idx], cfg))
-                s = _maxsim_scores(pv, cv, np, top_k, explore)
-                for j, i in enumerate(idx):
-                    ts[i] = float(s[j])
+            cv = _text_matrix(tm, cand_texts, cfg, np, len(candidates))
         except Exception:
-            pass
+            pv = cv = None
 
-    is_ = np.full(len(candidates), np.nan)
+    pv_img = cv_img = None
     if img_on and prof_paths:
         try:
             im = SentenceTransformer(img_cfg["model"])
@@ -366,32 +445,27 @@ def _rank_embeddings(profile, candidates, top_n: int, cfg):
                 if ip:
                     cand_idx.append(i)
                     cand_paths.append(ip[0])
-            cv_img, kept = _encode_images(im, cand_paths, np) if cand_paths else (None, [])
-            if pv_img is not None and cv_img is not None:
-                s = _maxsim_scores(pv_img, cv_img, np, top_k, explore)
-                for r, j in enumerate(kept):
-                    is_[cand_idx[j]] = float(s[r])
+            if pv_img is not None and cand_paths:
+                vecs, kept = _encode_images(im, cand_paths, np)
+                if vecs is not None:
+                    cv_img = np.full((len(candidates), pv_img.shape[1]), np.nan, dtype=vecs.dtype)
+                    for r, j in enumerate(kept):
+                        cv_img[cand_idx[j]] = vecs[r]
         except Exception as e:
             _log(f"image scoring skipped: {e}")
-            is_ = np.full(len(candidates), np.nan)
+            pv_img = cv_img = None
 
-    has_t, has_i = ~np.isnan(ts), ~np.isnan(is_)
+    comp = score_vectors(pv, cv, pv_img, cv_img, cfg, np)
+    combined, ts = comp["combined"], comp["text"]
+    has_t, has_i = comp["has_text"], comp["has_image"]
     _log(f"score coverage: text {int(has_t.sum())}/{len(candidates)}, image {int(has_i.sum())}/{len(candidates)}")
+    if debug is not None:
+        debug.update(comp)
+        debug["n"] = len(candidates)
     if not has_t.any() and not has_i.any():
         return None
 
-    alpha = _num_opt(cfg, "text_weight", 0.5) if has_t.any() else 0.0
-    beta = _num_opt(img_cfg, "weight", 0.3) if has_i.any() else 0.0
-    total = alpha + beta
-    if total <= 0:
-        return None
-    zt, zi = _zscore(ts, np), _zscore(is_, np)
-    combined = np.full(len(candidates), np.nan)
-    both = has_t & has_i
-    combined[both] = (alpha * zt[both] + beta * zi[both]) / total
-    combined[has_t & ~has_i] = zt[has_t & ~has_i]
-    combined[~has_t & has_i] = zi[~has_t & has_i]
-
+    beta = comp["beta"]
     order = np.argsort(np.where(np.isnan(combined), -np.inf, combined))[::-1]
     picks = []
     for i in order:
@@ -413,8 +487,8 @@ def _rank_embeddings(profile, candidates, top_n: int, cfg):
     return picks
 
 
-def rank(llm_cfg: dict, profile, candidates, top_n: int, reranker_cfg=None):
-    picks = _rank_embeddings(profile, candidates, top_n, reranker_cfg)
+def rank(llm_cfg: dict, profile, candidates, top_n: int, reranker_cfg=None, debug=None):
+    picks = _rank_embeddings(profile, candidates, top_n, reranker_cfg, debug=debug)
     if picks is None:
         picks = _rank_heuristic(candidates, top_n)
     return picks

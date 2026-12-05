@@ -1,4 +1,5 @@
-"""Entry point: fetch signals + candidates, rank with LLM, emit RSS."""
+"""Entry point: fetch signals + candidates, rank with local embeddings, emit RSS."""
+import argparse
 import json
 import os
 import random
@@ -72,9 +73,11 @@ def collect_signals(m, cfg):
     return items, seen
 
 
-def collect_candidates(m, cfg, engaged):
+def collect_candidates(m, cfg, engaged, seen_recommended=None):
     c = cfg["candidates"]
     cutoff = datetime.now(timezone.utc) - timedelta(hours=c["window_hours"])
+    seen_recommended = seen_recommended or set()
+    quota = c.get("source_quota") or {}
     log("fetching candidate timelines (home/local/global)...")
     sources = [
         ("home", m.home(c["home_limit"])),
@@ -83,10 +86,13 @@ def collect_candidates(m, cfg, engaged):
     ]
     out, seen = [], set()
     for src, lst in sources:
+        cap = int(quota.get(src, c.get("max_candidates", 60)) or 0)
         kept = 0
         for st in lst:
+            if kept >= cap:
+                break
             n = normalize(st, src)
-            if not n["id"] or n["id"] in seen or n["id"] in engaged:
+            if not n["id"] or n["id"] in seen or n["id"] in engaged or n["id"] in seen_recommended:
                 continue
             try:
                 if datetime.fromisoformat(n["created_at"].replace("Z", "+00:00")) < cutoff:
@@ -98,27 +104,111 @@ def collect_candidates(m, cfg, engaged):
             seen.add(n["id"])
             out.append(n)
             kept += 1
-        log(f"  {src}: {len(lst)} raw -> {kept} kept")
-    random.shuffle(out)
-    out = out[: c["max_candidates"]]
-    log(f"  total candidates: {len(out)}")
-    return out
+        log(f"  {src}: {len(lst)} raw -> {kept} kept (quota {cap})")
+
+    seed = c.get("random_seed")
+    if seed not in (None, ""):
+        random.Random(int(seed)).shuffle(out)
+    else:
+        random.shuffle(out)
+    pool = out
+    out = pool[: c["max_candidates"]]
+    log(f"  total candidates: {len(out)} (pool {len(pool)})")
+    return out, pool
 
 
-def main():
+def _strip(it: dict) -> dict:
+    """Drop run-local fields (cached image paths) before serialising."""
+    return {k: v for k, v in it.items() if not k.startswith("_")}
+
+
+def write_snapshot(path: str, cfg: dict, signals, pool) -> None:
+    """Persist a run's inputs so `mastodon_daily.eval` can replay them offline."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+    snap = {
+        "created": datetime.now(timezone.utc).isoformat(),
+        "signals": [_strip(s) for s in signals],
+        "pool": [_strip(c) for c in pool],
+        "settings": {
+            "profile": cfg.get("profile") or {},
+            "candidates": cfg.get("candidates") or {},
+            "reranker": cfg.get("reranker") or {},
+            "rank": cfg.get("rank") or {},
+        },
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+    log(f"wrote snapshot: {path} ({len(snap['signals'])} signals, {len(snap['pool'])} pool)")
+
+
+def write_debug(scores: dict, candidates, picked: set, out_dir: str = "eval/debug") -> str:
+    """Log every candidate's score components, so a pick can be explained."""
+    if not scores or scores.get("combined") is None:
+        return ""
+    import numpy as np
+
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"rank-{datetime.now(timezone.utc):%Y%m%d}.jsonl")
+
+    def num(a, i):
+        v = float(a[i])
+        return None if np.isnan(v) else round(v, 4)
+
+    with open(path, "w", encoding="utf-8") as f:
+        for i, c in enumerate(candidates):
+            f.write(json.dumps({
+                "guid": c.get("id"),
+                "source": c.get("source"),
+                "author": c.get("author_acct"),
+                "lang": c.get("language"),
+                "picked": i in picked,
+                "text": num(scores["text_z"], i),
+                "image": num(scores["image_z"], i),
+                "combined": num(scores["combined"], i),
+                "text_raw": num(scores["text"], i),
+                "image_raw": num(scores["image"], i),
+            }, ensure_ascii=False) + "\n")
+    log(f"wrote debug scores: {path}")
+    return path
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="mastodon_daily.main", description="Build the daily Mastodon recommendation feed.")
+    ap.add_argument("--dry-run", action="store_true", help="rank and print, but do not write feed/items.json")
+    ap.add_argument("--dump", metavar="PATH", help="write an eval snapshot (signals + full candidate pool) to PATH")
+    args = ap.parse_args(argv)
+
     cfg = load_config(CONFIG_PATH)
     m = Mastodon(cfg["mastodon"]["base_url"], cfg["mastodon"]["access_token"])
+
+    old_items = feed.load_items(ITEMS_PATH)
+    seen_recommended = {it.get("guid") for it in old_items if it.get("guid")}
 
     signals, engaged = collect_signals(m, cfg)
     profile = signals[: cfg["profile"]["max_items"]]
     log(f"profile items: {len(profile)}")
 
-    candidates = collect_candidates(m, cfg, engaged)
+    candidates, pool = collect_candidates(m, cfg, engaged, seen_recommended)
     if not candidates:
         log("no candidates; nothing to do")
-        return
+        return 0
+    if args.dump:
+        try:
+            write_snapshot(args.dump, cfg, signals, pool)
+        except Exception as e:
+            log(f"snapshot failed: {e}")
 
     top_n = min(cfg["rank"]["top_n"], len(candidates))
+
+    tr_targets = [c for c in candidates if c.get("text") and needs_translation(c)]
+    if tr_targets:
+        log(f"pre-translating {len(tr_targets)} non-Chinese candidates for ranking...")
+        try:
+            for c, zh in zip(tr_targets, ranker.translate_to_zh(cfg["llm"], [c["text"] for c in tr_targets])):
+                if zh and zh != c["text"]:
+                    c["text_zh"] = zh
+        except Exception as e:
+            log(f"  pre-translation failed, ranking on original text: {e}")
 
     img_cfg = (cfg.get("reranker") or {}).get("image") or {}
     image_cache = {}
@@ -134,10 +224,11 @@ def main():
             log(f"  image prep failed, ranking on text only: {e}")
 
     log(f"ranking {len(candidates)} candidates, asking for top {top_n}...")
+    debug = {}
     try:
-        picks = ranker.rank(cfg["llm"], profile, candidates, top_n, cfg.get("reranker"))
+        picks = ranker.rank(cfg["llm"], profile, candidates, top_n, cfg.get("reranker"), debug=debug)
     except Exception as e:
-        log(f"LLM ranking failed: {e}")
+        log(f"embedding ranking failed: {e}")
         picks = [{"index": i, "score": None, "reason": ""} for i in range(top_n)]
 
     ordered = []
@@ -148,29 +239,42 @@ def main():
             continue
         used.add(idx)
         ordered.append((candidates[idx], p.get("reason", ""), p.get("score")))
-    log(f"LLM returned {len(ordered)} usable picks")
+    log(f"selected {len(ordered)} items")
+
+    if debug:
+        try:
+            write_debug(debug, candidates, used)
+        except Exception as e:
+            log(f"debug scores failed: {e}")
+
+    for c, reason, score in ordered[:5]:
+        log(f"  [{score}] @{c['author_acct']}: {(c['text'] or '(图)')[:40]} — {reason}")
+
+    if args.dry_run:
+        log("dry run: not writing feed/items.json")
+        return 0
 
     media_dir = os.path.join(cfg["feed"]["output_dir"], "media")
     base = cfg["feed"]["link"]
     for c, _, _ in ordered:
         if c.get("media"):
             c["media"] = mirror_media(c["media"][:4], media_dir, base, cached=image_cache)
+        if c.get("text_zh"):
+            c["translation"] = c["text_zh"]
 
-    targets = [(c, c["text"]) for c, _, _ in ordered if c.get("text") and needs_translation(c)]
+    targets = [(c, c["text"]) for c, _, _ in ordered if c.get("text") and needs_translation(c) and not c.get("translation")]
     if targets:
-        log(f"translating {len(targets)} non-Chinese posts...")
+        log(f"translating {len(targets)} more posts for display...")
         for c, tr in zip((t[0] for t in targets), ranker.translate_to_zh(cfg["llm"], [t[1] for t in targets])):
             c["translation"] = tr
 
     new_items = [feed.make_item(c, reason, score, cfg["feed"]["link"]) for c, reason, score in ordered]
-    old_items = feed.load_items(ITEMS_PATH)
     merged = feed.merge_items(old_items, new_items, cfg["feed"]["max_items_kept"])
     feed.write_outputs(cfg, merged)
     with open(ITEMS_PATH, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
     log(f"wrote {len(new_items)} new items; feed now has {len(merged)} total")
-    for c, reason, score in ordered[:5]:
-        log(f"  [{score}] @{c['author_acct']}: {(c['text'] or '(图)')[:40]} — {reason}")
+    return 0
 
 
 if __name__ == "__main__":

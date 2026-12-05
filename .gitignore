@@ -10,3 +10,6 @@ public/media/
 
 # Local Netlify folder
 .netlify
+
+# Offline evaluation artifacts (snapshots contain your favourites' text)
+eval/

@@ -55,9 +55,17 @@ jobs:
       - name: Build feed
         run: |
           mkdir -p public
-          # Fresh data each run (no persistence).
-          rm -f public/items.json public/feed.xml public/index.html
-          python -m mastodon_daily.main
+          rm -f public/feed.xml public/index.html
+          # Restore yesterday's history from the `feed` branch so already
+          # recommended posts are not recommended again (main does not track it).
+          if git fetch --depth=1 origin feed && git show FETCH_HEAD:public/items.json > public/items.json; then
+            echo "history: $(python -c 'import json;print(len(json.load(open("public/items.json"))))') items"
+          else
+            echo "history: none (first run or fetch failed)"
+            rm -f public/items.json
+          fi
+          # Also keep the inputs for offline evaluation (`python -m mastodon_daily.eval`).
+          python -m mastodon_daily.main --dump "eval/snapshots/$(date -u +%F).json"
 
       - name: Publish to feed branch (Netlify Deploy Preview)
         run: |
@@ -71,3 +79,28 @@ jobs:
             git commit -m "chore: update mastodon daily RSS"
             git push -f origin feed
           fi
+
+      # Offline quality check on today's snapshot. Never blocks publishing; the
+      # numbers and the side-by-side report land in the `eval-snapshot` artifact,
+      # so grid runs (`--grid explore=0,0.2,0.5`) happen on real data, not guesses.
+      - name: Evaluate ranking
+        continue-on-error: true
+        run: |
+          python -m mastodon_daily.eval \
+            --snapshot "eval/snapshots/$(date -u +%F).json" \
+            --results eval/results.jsonl \
+            --report eval/report.html
+
+      - name: Upload eval artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-snapshot
+          path: |
+            eval/snapshots/*.json
+            eval/debug/*.jsonl
+            eval/results.jsonl
+            eval/report.html
+          retention-days: 14
+          if-no-files-found: ignore
+
