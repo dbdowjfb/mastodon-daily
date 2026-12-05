@@ -149,7 +149,7 @@ function render(picks, instance) {
     const title = el("a", { href: item.url, textContent: `@${item.author}: ${(item.text || "(图)").slice(0, 80)}` })
     const fav = el("button", { className: "fav", textContent: "♥" })
     fav.dataset.id = item.id
-    const inst = el("a", { href: `${instance}/web/statuses/${item.id}`, target: "_blank", rel: "noopener" })
+    const inst = el("a", { className: "inst", href: `${instance}/web/statuses/${item.id}`, target: "_blank", rel: "noopener" })
     inst.textContent = "在实例上打开"
     const meta = el("div", { className: "meta", textContent: `${item.created_at.slice(0, 16)} · ${item.source} · ` })
     meta.append(inst)
