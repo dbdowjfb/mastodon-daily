@@ -297,13 +297,20 @@ def prepare_images(profile, candidates, img_cfg) -> dict:
     return paths
 
 
-def _maxsim_scores(prof_vecs, cand_vecs, np, k: int = 3, explore: float = 0.5):
+def _maxsim_scores(prof_vecs, cand_vecs, np, k: int = 3, explore: float = 0.2):
     """Top-k MaxSim over profile documents + a LinUCB-style exploration bonus.
 
     Used identically for the text and the image modality so their z-scores mean
     the same thing: relevance to the closest k interest samples, plus a bonus
     for candidates that sit in sparsely covered directions (novelty).
+
+    Rows that are entirely NaN (an item without that modality) are dropped:
+    they would otherwise poison `prof.T @ prof` and silently blank the whole
+    modality — which is exactly how an evaluation can disagree with production.
     """
+    prof_vecs = prof_vecs[~np.isnan(prof_vecs).all(axis=1)]
+    if prof_vecs.shape[0] == 0:
+        return np.full(cand_vecs.shape[0], np.nan)
     sim = cand_vecs @ prof_vecs.T                       # [N, M]
     kk = min(max(1, int(k)), sim.shape[1])
     sim_score = np.mean(np.sort(sim, axis=1)[:, -kk:], axis=1)

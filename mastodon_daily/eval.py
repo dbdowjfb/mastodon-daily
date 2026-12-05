@@ -92,27 +92,24 @@ def build_vectors(reranker_cfg: dict, items, np) -> tuple:
     img_cfg = reranker_cfg.get("image") or {}
     if img_cfg.get("enabled"):
         per = max(1, ranker._int_opt(img_cfg, "max_images_per_post", 1))
-        urls, owner = [], {}
-        for it in items:
-            for u in (it.get("media") or [])[:per]:
-                if u and u not in owner:
-                    owner[u] = _key(it)
-                    urls.append(u)
+        urls = list(dict.fromkeys(
+            u for it in items for u in (it.get("media") or [])[:per] if u
+        ))
         if urls:
             try:
                 paths = cache_media(urls, timeout=ranker._int_opt(img_cfg, "timeout", 20))
-                by_key = {}
-                for u, p in paths.items():
-                    by_key[owner[u]] = p
-                uniq = list(dict.fromkeys(by_key.values()))
+                uniq = list(dict.fromkeys(paths.values()))
                 model = SentenceTransformer(img_cfg["model"])
                 vecs, kept = ranker._encode_images(model, uniq, np)
                 if vecs is not None:
                     path_vec = {uniq[j]: vecs[r] for r, j in enumerate(kept)}
-                    for k, p in by_key.items():
-                        v = path_vec.get(p)
-                        if v is not None:
-                            image_vecs[k] = np.asarray(v, dtype=np.float32)
+                    # one image may be shared by several posts: map it to every owner
+                    for it in items:
+                        for u in (it.get("media") or [])[:per]:
+                            v = path_vec.get(paths.get(u))
+                            if v is not None:
+                                image_vecs[_key(it)] = np.asarray(v, dtype=np.float32)
+                                break
             except Exception as e:
                 _log(f"image vectors unavailable: {e}")
 

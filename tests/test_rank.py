@@ -240,3 +240,20 @@ def test_num_opt_honours_explicit_zero():
     assert ranker._num_opt({"weight": ""}, "weight", 0.3) == 0.3
     assert ranker._num_opt({}, "weight", 0.3) == 0.3
     assert ranker._int_opt({"max_images": None}, "max_images", 60) == 60
+
+
+def test_nan_profile_rows_do_not_blank_a_modality():
+    """A profile matrix with missing-modality rows must not poison the modality.
+
+    Regression: `prof.T @ prof` turned the whole image score into NaN when the
+    profile contained "no image" placeholder rows, so eval silently scored
+    text-only while production used images.
+    """
+    np = pytest.importorskip("numpy")
+    prof_i = np.array([[1.0, 0.0], [np.nan, np.nan], [0.0, 1.0]], dtype=np.float32)
+    cand_i = np.array([[1.0, 0.0], [np.nan, np.nan], [0.0, 1.0]], dtype=np.float32)
+    cfg = {"top_k": 2, "explore": 0.0, "text_weight": 0.7,
+           "image": {"enabled": True, "weight": 0.3}}
+    comp = ranker.score_vectors(None, None, prof_i, cand_i, cfg, np)
+    assert int(comp["has_image"].sum()) == 2
+    assert not np.isnan(comp["image"][0]) and not np.isnan(comp["image"][2])
