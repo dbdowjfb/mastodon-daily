@@ -121,6 +121,24 @@ jobs:
       # Offline quality check on today's snapshot. Never blocks publishing; the
       # numbers and the side-by-side report land in the `eval-snapshot` artifact,
       # so grid runs (`--grid explore=0,0.2,0.5`) happen on real data, not guesses.
+      - name: Deploy to Netlify
+        if: ${{ inputs.dry_run != true && inputs.dry_run != 'true' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          # The site's own git build is misconfigured (base=public, cmd=ls), so a
+          # push to `feed` does not reliably publish. Deploy the built files
+          # directly; skip quietly when the secrets are absent.
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "NETLIFY_* secrets not set; relying on the feed branch push"
+            exit 0
+          fi
+          npx --yes netlify-cli@27 deploy --prod \
+            --site "$NETLIFY_SITE_ID" \
+            --dir public --functions netlify/functions \
+            --message "ci ${GITHUB_SHA::8}"
+
       - name: Evaluate ranking
         if: ${{ inputs.skip_eval != true && inputs.skip_eval != 'true' }}
         continue-on-error: true
