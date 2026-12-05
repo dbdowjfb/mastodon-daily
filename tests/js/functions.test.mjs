@@ -16,7 +16,7 @@ const auth = await import("../../netlify/functions/_auth.mjs")
 const login = (await import("../../netlify/functions/auth-login.mjs")).default
 const callback = (await import("../../netlify/functions/auth-callback.mjs")).default
 const logout = (await import("../../netlify/functions/logout.mjs")).default
-const refresh = (await import("../../netlify/functions/refresh.mjs")).default
+const feedData = (await import("../../netlify/functions/feed-data.mjs")).default
 const favourite = (await import("../../netlify/functions/favourite.mjs")).default
 
 const req = (path, { method = "GET", body, cookie, headers = {} } = {}) =>
@@ -123,33 +123,64 @@ test("logout clears the cookie", async () => {
   assert.match(res.headers.get("set-cookie"), /Max-Age=0/)
 })
 
-test("refresh needs a session", async () => {
-  assert.equal((await refresh(req("refresh", { method: "POST" }))).status, 401)
+test("feed-data needs a session", async () => {
+  assert.equal((await feedData(req("feed-data"))).status, 401)
 })
 
-test("refresh refuses to stack runs", async () => {
-  const calls = mockFetch(async () =>
-    new Response(JSON.stringify({ workflow_runs: [{ id: 7, status: "in_progress" }] }), { status: 200 }),
-  )
-  const res = await refresh(req("refresh", { method: "POST", cookie: sessionOf() }))
-  assert.equal((await res.json()).running, true)
-  assert.equal(calls.filter((c) => c.url.includes("/dispatches")).length, 0)
-})
-
-test("refresh dispatches with skip_eval when idle", async () => {
-  const calls = mockFetch(async (url) => {
-    if (url.includes("/runs")) {
-      return new Response(JSON.stringify({ workflow_runs: [{ id: 1, status: "completed" }] }), { status: 200 })
-    }
-    return new Response(null, { status: 204 })
+test("feed-data normalizes, filters and never leaks the token", async () => {
+  const now = new Date().toISOString()
+  const old = new Date(Date.now() - 72 * 3600 * 1000).toISOString()
+  const status = (id, content, extra = {}) => ({
+    id: String(id),
+    url: `https://mas.to/@u/${id}`,
+    created_at: extra.created_at || now,
+    account: { acct: `u${id}`, display_name: `U${id}` },
+    content,
+    tags: extra.tags || [],
+    language: "en",
+    media_attachments: extra.media || [],
+    favourites_count: 1,
+    reblogs_count: 0,
+    ...(extra.reblog ? { reblog: extra.reblog } : {}),
   })
-  const res = await refresh(req("refresh", { method: "POST", cookie: sessionOf() }))
+
+  const calls = mockFetch(async (url) => {
+    const body = (data) => new Response(JSON.stringify(data), { status: 200 })
+    if (url.includes("/verify_credentials")) return body({ id: "1" })
+    if (url.includes("/favourites")) return body([status(10, "<p>cats &amp; dogs</p>")])
+    if (url.includes("/bookmarks")) return body([status(11, "<p>bookmarked</p>")])
+    if (url.includes("/accounts/1/statuses")) return body([status(12, "boosted", { reblog: status(13, "original") })])
+    if (url.includes("/timelines/home")) return body([
+      status(13, "already engaged"),
+      status(14, "<p>fresh home post</p>", { media: [{ preview_url: "https://x/1.jpg" }] }),
+      status(15, "too old", { created_at: old }),
+    ])
+    if (url.includes("/timelines/public")) return body([status(16, "<p>local post</p>", { media: [{ url: "https://x/2.jpg" }] })])
+    throw new Error(`unexpected ${url}`)
+  })
+
+  const res = await feedData(req("feed-data", { cookie: sessionOf() }))
   assert.equal(res.status, 200)
-  const dispatch = calls.find((c) => c.url.includes("/dispatches"))
-  assert.ok(dispatch)
-  const payload = JSON.parse(dispatch.init.body)
-  assert.equal(payload.ref, "main")
-  assert.equal(payload.inputs.skip_eval, "true")
+  const data = await res.json()
+
+  assert.ok(!JSON.stringify(data).includes("masto-token"), "token must not reach the browser")
+
+  const ids = data.candidates.map((c) => c.id)
+  assert.ok(ids.includes("14") && ids.includes("16"), "fresh posts kept")
+  assert.ok(!ids.includes("13"), "engaged post excluded")
+  assert.ok(!ids.includes("15"), "post outside the window excluded")
+
+  const home = data.candidates.find((c) => c.id === "14")
+  assert.equal(home.text, "fresh home post")
+  assert.deepEqual(home.media, ["https://x/1.jpg"])
+  assert.equal(home.source, "home")
+
+  const fav = data.profile.find((p) => p.id === "10")
+  assert.equal(fav.text, "cats & dogs")
+  // boosts are unwrapped to the original post, which then counts as engaged
+  assert.ok(data.profile.find((p) => p.id === "13"), "boost unwrapped to the original")
+
+  assert.ok(calls.length >= 5, "proxied the expected Mastodon reads")
 })
 
 test("favourite needs a session and validates the id", async () => {

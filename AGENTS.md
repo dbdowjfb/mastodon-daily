@@ -15,11 +15,12 @@ This repo builds a daily Mastodon recommendation RSS feed: fetch favourites/book
   - `_auth.mjs`: HMAC-signed `state` cookie + **AES-256-GCM sealed session cookie** holding the Mastodon token (no server-side store), `session()`, `tokenOf()`, GitHub helpers.
   - `auth-login.mjs` / `auth-callback.mjs`: Mastodon OAuth (authorization code). Only `OWNER_ACCT` may log in; the token lands encrypted in the cookie and is never exposed to JS.
   - `logout.mjs`: clears the cookie.
-  - `status.mjs`: latest `daily.yml` run (via `GITHUB_TOKEN`) + whether the caller is logged in.
-  - `refresh.mjs`: dispatches `daily.yml` on `main` with `skip_eval=true`; refuses to stack runs if one is queued/in progress.
+  - `status.mjs`: latest `daily.yml` run (via `GITHUB_TOKEN`) + whether the caller is logged in. Read-only; the site never triggers Actions.
+  - `feed-data.mjs`: `GET /api/feed-data` proxies the Mastodon reads (favourites/bookmarks/boosts + home/local timelines) with the session token and returns `{profile, candidates}`. The browser ranks locally — no GitHub run, no publish.
   - `favourite.mjs`: `POST /api/favourite {id}` → Mastodon `POST /api/v1/statuses/:id/favourite` **with the session's OAuth token** (no shared token on the site; missing scope → 403 with a hint).
   - Tests: `node --test tests/js/*.test.mjs` (offline; `fetch` is mocked).
-- `public/app.js` — progressive enhancement only: login form, refresh + polling, ♥ buttons. No framework, no build step; the page works without it.
+- `public/app.js` — progressive enhancement: login state, last scheduled run, delegated ♥ handler (works for dynamically added buttons).
+- `public/local-refresh.js` — the refresh button. Fetches `/api/feed-data`, embeds with `Xenova/all-MiniLM-L6-v2` via transformers.js (loaded from CDN, files cached by the library in Cache Storage, post vectors cached in IndexedDB), scores `mean(top-3 cosine)` like the server, and re-renders `#local-list` in place. Nothing leaves the browser, RSS is untouched.
 - `scripts/netlify_build.sh` — alternative build (venv → CPU torch → pytest → fresh data → main) used by the earlier "build on Netlify" path; not used by the current GH-Action path. Kept for local/Netlify builds.
 - `netlify/functions/daily-cron.mjs` — legacy Netlify scheduled function that POSTs `BUILD_HOOK_URL`. Not part of the current chain (it only triggers skipped production builds while the team is credit-paused); remove when redeploying to Netlify.
 - `tests/` — offline pytest suite: translation (chunk/retry/parse-failure), ranking (fake embeddings + fake image encoder + heuristic fallback), image prep caps (`prepare_images`), feed item link/translation/`media_alt`, config `${VAR,default}` substitution (empty env → default).

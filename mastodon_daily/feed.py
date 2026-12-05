@@ -143,15 +143,22 @@ def render_index_html(cfg: dict, items) -> str:
 <h1>{html.escape(feed['title'])}</h1>
 <p class="sub">RSS: <a href="feed.xml">feed.xml</a> · {html.escape(feed['description'])}</p>
 <div id="bar">
-  <button id="refresh" hidden>刷新推荐</button>
+  <button id="refresh" hidden>本地刷新</button>
   <button id="logout" hidden>退出</button>
   <a id="login" class="btn" href="/api/auth/login" hidden>用 Mastodon 登录</a>
   <span id="status"></span>
 </div>
+<section id="local" hidden>
+  <h2>本地刷新 · 仅本页</h2>
+  <p class="sub">在浏览器里用轻量模型重排，不发布到 RSS，也不触发 GitHub Actions。</p>
+  <ul id="local-list"></ul>
+</section>
+<h2>定时推荐</h2>
 <ul>
 {chr(10).join(lis)}
 </ul>
 <script src="app.js" defer></script>
+<script type="module" src="local-refresh.js"></script>
 </body></html>
 """
 
