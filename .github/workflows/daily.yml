@@ -46,8 +46,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          # bump v1 -> v2 whenever reranker.model / reranker.image.model changes
-          key: hf-${{ runner.os }}-jina-v5-text-nano-clip-vit-b32-v1
+          # bump v1 -> v2 whenever reranker.model / reranker.image.model / translate.model changes
+          key: hf-${{ runner.os }}-jina-v5-text-nano-clip-vit-b32-nllb600-v1
 
       - name: Install deps
         run: |

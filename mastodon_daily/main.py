@@ -192,11 +192,6 @@ def main(argv=None):
     if not candidates:
         log("no candidates; nothing to do")
         return 0
-    if args.dump:
-        try:
-            write_snapshot(args.dump, cfg, signals, pool)
-        except Exception as e:
-            log(f"snapshot failed: {e}")
 
     top_n = min(cfg["rank"]["top_n"], len(candidates))
 
@@ -204,11 +199,21 @@ def main(argv=None):
     if tr_targets:
         log(f"pre-translating {len(tr_targets)} non-Chinese candidates for ranking...")
         try:
-            for c, zh in zip(tr_targets, ranker.translate_to_zh(cfg["llm"], [c["text"] for c in tr_targets])):
+            for c, zh in zip(
+                tr_targets,
+                ranker.translate(cfg, [c["text"] for c in tr_targets], [c.get("language") for c in tr_targets]),
+            ):
                 if zh and zh != c["text"]:
                     c["text_zh"] = zh
         except Exception as e:
             log(f"  pre-translation failed, ranking on original text: {e}")
+
+    # after translation so the snapshot matches what production actually ranks
+    if args.dump:
+        try:
+            write_snapshot(args.dump, cfg, signals, pool)
+        except Exception as e:
+            log(f"snapshot failed: {e}")
 
     img_cfg = (cfg.get("reranker") or {}).get("image") or {}
     image_cache = {}
@@ -265,7 +270,10 @@ def main(argv=None):
     targets = [(c, c["text"]) for c, _, _ in ordered if c.get("text") and needs_translation(c) and not c.get("translation")]
     if targets:
         log(f"translating {len(targets)} more posts for display...")
-        for c, tr in zip((t[0] for t in targets), ranker.translate_to_zh(cfg["llm"], [t[1] for t in targets])):
+        for c, tr in zip(
+            (t[0] for t in targets),
+            ranker.translate(cfg, [t[1] for t in targets], [t[0].get("language") for t in targets]),
+        ):
             c["translation"] = tr
 
     new_items = [feed.make_item(c, reason, score, cfg["feed"]["link"]) for c, reason, score in ordered]

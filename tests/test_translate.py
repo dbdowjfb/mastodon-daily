@@ -75,3 +75,76 @@ def test_chunks_large_batches(monkeypatch):
     out = ranker.translate_to_zh({"api_key": "k"}, texts)
     assert out == texts
     assert calls["n"] >= 2  # 16 + 4 chunks (plus retry pass)
+
+
+# ---------------------------------------------------------------- local (free) path
+
+class _FakeTok:
+    def __init__(self):
+        self.src_lang = ""
+        self.batches = []
+
+    def convert_tokens_to_ids(self, tok):
+        self.target = tok
+        return 42
+
+    def __call__(self, src, **kw):
+        self.batches.append((self.src_lang, list(src)))
+        return {"texts": list(src), "src_lang": self.src_lang}
+
+    def batch_decode(self, gen, skip_special_tokens=True):
+        return [f"中文-{gen['src_lang']}-{i}" for i in range(len(gen["texts"]))]
+
+
+class _FakeModel:
+    def eval(self):
+        return self
+
+    def generate(self, **kw):
+        assert kw["forced_bos_token_id"] == 42
+        return {"texts": kw["texts"], "src_lang": kw["src_lang"]}
+
+
+def test_nllb_language_codes():
+    assert ranker._nllb_lang("ja") == "jpn_Jpan"
+    assert ranker._nllb_lang("JA-JP") == "jpn_Jpan"
+    assert ranker._nllb_lang("en") == "eng_Latn"
+    assert ranker._nllb_lang("") == ""
+    assert ranker._nllb_lang("und") == ""      # unknown: skip, never force through English
+
+
+def test_translate_local_groups_by_language(monkeypatch):
+    tok, model = _FakeTok(), _FakeModel()
+    monkeypatch.setattr(ranker, "_load_nllb", lambda mid: (tok, model))
+
+    texts = ["hello", "こんにちは", "????"]
+    langs = ["en", "ja", "xx"]
+    out = ranker.translate_local({"model": "fake", "batch": 4}, texts, langs)
+
+    assert out[0].startswith("中文-eng_Latn")
+    assert out[1].startswith("中文-jpn_Jpan")
+    assert out[2] == "????"                    # unsupported language: untouched
+    assert [c[0] for c in tok.batches] == ["eng_Latn", "jpn_Jpan"]  # one group per language
+
+
+def test_translate_prefers_local_and_never_calls_the_api(monkeypatch):
+    monkeypatch.setattr(ranker, "translate_local", lambda tcfg, texts, langs=None: [f"L:{t}" for t in texts])
+
+    def boom(*a, **k):
+        raise AssertionError("API must not be used when local translation works")
+
+    monkeypatch.setattr(ranker, "translate_to_zh", boom)
+    out = ranker.translate({"translate": {"provider": "local"}}, ["a", "b"], ["en", "en"])
+    assert out == ["L:a", "L:b"]
+
+
+def test_translate_falls_back_to_api_when_local_model_missing(monkeypatch):
+    monkeypatch.setattr(ranker, "translate_local", lambda tcfg, texts, langs=None: None)
+    monkeypatch.setattr(ranker, "translate_to_zh", lambda llm, texts: [f"API:{t}" for t in texts])
+    out = ranker.translate({"translate": {"provider": "local"}, "llm": {}}, ["a"])
+    assert out == ["API:a"]
+
+
+def test_translate_api_provider(monkeypatch):
+    monkeypatch.setattr(ranker, "translate_to_zh", lambda llm, texts: ["A"])
+    assert ranker.translate({"translate": {"provider": "api"}}, ["x"]) == ["A"]

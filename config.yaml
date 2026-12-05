@@ -30,6 +30,13 @@ llm:
   max_tokens: 6000
   temperature: 0.3
 
+translate:                                    # 翻译（默认本地模型，免费、离线、无需 key）
+  provider: local                             # local（NLLB 本地）| api（走 llm.*，需 api_key）
+  model: facebook/nllb-200-distilled-600M     # 200 语言 → 中文；约 2.4GB，CI 里 HF 缓存
+  target: zho_Hans                            # 简体中文
+  batch: 8                                    # 一次生成多少条
+  max_chars: 800                              # 超长正文截断（省时间）
+
 rank:
   top_n: 20                                 # 每日推荐条数
 

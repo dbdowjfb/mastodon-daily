@@ -165,6 +165,116 @@ def translate_to_zh(llm_cfg: dict, texts):
     return [out[i] if out[i] else texts[i] for i in range(len(texts))]
 
 
+# NLLB wants FLORES-200 codes, while Mastodon reports ISO-639-1 (often just the
+# language). Unknown codes are skipped instead of being forced through English,
+# which would produce garbage.
+_NLLB_LANG = {
+    "en": "eng_Latn", "ja": "jpn_Jpan", "ko": "kor_Hang", "zh": "zho_Hans",
+    "de": "deu_Latn", "fr": "fra_Latn", "es": "spa_Latn", "ru": "rus_Cyrl",
+    "pt": "por_Latn", "it": "ita_Latn", "id": "ind_Latn", "th": "tha_Thai",
+    "vi": "vie_Latn", "ar": "arb_Arab", "nl": "nld_Latn", "pl": "pol_Latn",
+    "tr": "tur_Latn", "uk": "ukr_Cyrl", "sv": "swe_Latn", "fi": "fin_Latn",
+    "cs": "ces_Latn", "el": "ell_Grek", "he": "heb_Hebr", "fa": "pes_Arab",
+    "hi": "hin_Deva", "ms": "zsm_Latn", "fil": "tgl_Latn", "tl": "tgl_Latn",
+    "no": "nob_Latn", "nb": "nob_Latn", "da": "dan_Latn", "hu": "hun_Latn",
+    "ro": "ron_Latn", "ca": "cat_Latn", "et": "est_Latn", "lt": "lit_Latn",
+    "lv": "lvs_Latn", "sk": "slk_Latn", "sl": "slv_Latn", "hr": "hrv_Latn",
+    "sr": "srp_Cyrl", "bg": "bul_Cyrl", "is": "isl_Latn", "ga": "gle_Latn",
+    "af": "afr_Latn", "sw": "swh_Latn", "ur": "urd_Arab", "bn": "ben_Beng",
+}
+
+_NLLB_TARGET = "zho_Hans"
+_NLLB = {}  # model_id -> (tokenizer, model)
+
+
+def _nllb_lang(code) -> str:
+    """ISO-639-1 (or 'ja-JP') -> FLORES-200 code, or '' when unsupported."""
+    key = (code or "").strip().lower().replace("_", "-").split("-")[0]
+    return _NLLB_LANG.get(key, "")
+
+
+def _load_nllb(model_id: str):
+    """Lazy-load a local seq2seq translation model (cached per process)."""
+    if model_id not in _NLLB:
+        from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+        tok = AutoTokenizer.from_pretrained(model_id)
+        model = AutoModelForSeq2SeqLM.from_pretrained(model_id)
+        model.eval()
+        _NLLB[model_id] = (tok, model)
+    return _NLLB[model_id]
+
+
+def translate_local(tcfg: dict, texts, langs=None):
+    """Translate into Chinese with a local NLLB model: free, offline, no API key.
+
+    Groups texts by source language (NLLB enforces one `src_lang` per call) and
+    decodes greedily (beam 1) because these are short posts. Returns None when
+    the model cannot be loaded, so `translate()` can fall back to the API.
+    """
+    texts = list(texts or [])
+    if not texts:
+        return []
+    langs = list(langs or [])
+    model_id = tcfg.get("model") or "facebook/nllb-200-distilled-600M"
+    target = tcfg.get("target") or _NLLB_TARGET
+    batch = max(1, _int_opt(tcfg, "batch", 8))
+    max_chars = _int_opt(tcfg, "max_chars", 800)
+    try:
+        tok, model = _load_nllb(model_id)
+        import torch
+    except Exception as e:
+        _log(f"translate: local model unavailable ({e})")
+        return None
+
+    out = [""] * len(texts)
+    groups = {}
+    for i, t in enumerate(texts):
+        code = _nllb_lang(langs[i] if i < len(langs) else "")
+        if code and (t or "").strip():
+            groups.setdefault(code, []).append(i)
+
+    forced = tok.convert_tokens_to_ids(target)
+    for code, idxs in groups.items():
+        tok.src_lang = code
+        for k in range(0, len(idxs), batch):
+            chunk = idxs[k : k + batch]
+            src = [(texts[i] or "")[:max_chars] for i in chunk]
+            try:
+                enc = tok(src, return_tensors="pt", padding=True, truncation=True, max_length=512)
+                with torch.no_grad():
+                    gen = model.generate(
+                        **enc, forced_bos_token_id=forced, max_new_tokens=256, num_beams=1
+                    )
+                dec = tok.batch_decode(gen, skip_special_tokens=True)
+            except Exception as e:
+                _log(f"translate: local batch ({code}) failed: {e}")
+                continue
+            for i, tr in zip(chunk, dec):
+                out[i] = (tr or "").strip()
+
+    n_ok = sum(1 for i, t in enumerate(texts) if out[i] and not _same(out[i], t))
+    _log(f"translate: {n_ok}/{len(texts)} succeeded (local {model_id.split('/')[-1]})")
+    return [out[i] if out[i] else texts[i] for i in range(len(texts))]
+
+
+def translate(cfg: dict, texts, langs=None):
+    """Translate to Simplified Chinese using the free local model by default.
+
+    `translate.provider: local` (default) needs no API key; if the model cannot
+    be loaded it falls back to the OpenAI-compatible `llm.*` endpoint when one is
+    configured, otherwise the text comes back unchanged.
+    """
+    tcfg = (cfg or {}).get("translate") or {}
+    provider = (tcfg.get("provider") or "local").strip().lower()
+    if provider == "local":
+        out = translate_local(tcfg, texts, langs)
+        if out is not None:
+            return out
+        _log("translate: falling back to the configured API")
+    return translate_to_zh((cfg or {}).get("llm") or {}, texts)
+
+
 def _candidate_text(c: dict) -> str:
     """Text used for embedding: original + (optional) pre-ranking Chinese translation + tags."""
     parts = []
