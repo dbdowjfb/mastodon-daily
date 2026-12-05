@@ -2,6 +2,7 @@
 import html
 import json
 import os
+import re
 from datetime import datetime, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 
@@ -167,6 +168,25 @@ def render_index_html(cfg: dict, items) -> str:
 """
 
 
+def prune_media(media_dir: str, items) -> int:
+    """Delete mirrored files no longer referenced by any kept item (history grows otherwise)."""
+    if not os.path.isdir(media_dir):
+        return 0
+    used = set()
+    for it in items:
+        for name in re.findall(r"/media/([A-Za-z0-9._-]+)", it.get("description") or ""):
+            used.add(name)
+    removed = 0
+    for name in os.listdir(media_dir):
+        if name not in used:
+            try:
+                os.remove(os.path.join(media_dir, name))
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
 def write_outputs(cfg: dict, items):
     out_dir = cfg["feed"]["output_dir"]
     os.makedirs(out_dir, exist_ok=True)
@@ -174,3 +194,4 @@ def write_outputs(cfg: dict, items):
         f.write(render_feed_xml(cfg, items))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_index_html(cfg, items))
+    prune_media(os.path.join(out_dir, "media"), items)

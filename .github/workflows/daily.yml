@@ -97,6 +97,8 @@ jobs:
           # recommended posts are not recommended again (main does not track it).
           if git fetch --depth=1 origin feed && git show FETCH_HEAD:public/items.json > public/items.json; then
             echo "history: $(python -c 'import json;print(len(json.load(open("public/items.json"))))') items"
+            # keep yesterday's mirrored images: items.json still references them
+            git archive FETCH_HEAD public/media 2>/dev/null | tar -x -C . 2>/dev/null || true
           else
             echo "history: none (first run or fetch failed)"
             rm -f public/items.json

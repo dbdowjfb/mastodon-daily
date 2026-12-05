@@ -22,6 +22,7 @@
   function render(state) {
     if (loginLink) loginLink.hidden = state.authed
     if (logoutBtn) logoutBtn.hidden = !state.authed
+    if (refreshBtn) refreshBtn.hidden = !state.authed
 
     const run = state.run
     if (!run) {
