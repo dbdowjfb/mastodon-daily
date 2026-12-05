@@ -1,20 +1,22 @@
 // Local refresh: rank the timeline in the browser with a small embedding model
-// that is served from this site and cached by the browser (no CDN, no GitHub).
+// served from this site. Nothing goes to GitHub and the published feed is not
+// touched; results replace the local list in place.
 //
-// - data comes from /api/feed-data (the session's OAuth token stays server-side)
-// - the model is vendored under /vendor (see scripts/vendor_model.py) and
-//   cached by the HTTP cache + Cache Storage; it is downloaded only once
-// - post vectors are cached in IndexedDB, so a refresh only embeds new posts
-// - the list is re-rendered in place (no page reload)
+// - data: /api/feed-data (the OAuth token stays server-side)
+// - model: /vendor/... (downloaded once, cached by the browser)
+// - vectors: IndexedDB, so a refresh only embeds posts it has not seen
+// - the model is only loaded after a successful login (see app.js)
 
 const MODEL_DIR = "paraphrase-multilingual-MiniLM-L12-v2"
-const TOP_K = 3 // mean of the k most similar profile posts (mirrors the server)
+const TOP_K = 3
 const TOP_N = 20
+const BATCH = 8
 const DB = "md-embed"
 const STORE = "vec"
 
 let extractor = null
-const mem = new Map() // text key -> Float32Array (this tab)
+const mem = new Map() // text key -> Float32Array
+const shownBefore = new Set() // ids already rendered by a local refresh
 
 function setStatus(text) {
   const el = document.getElementById("status")
@@ -32,31 +34,45 @@ function db() {
   })
 }
 
-async function cacheGet(key) {
-  if (mem.has(key)) return mem.get(key)
-  const idb = await db()
-  if (!idb) return null
-  const value = await new Promise((resolve) => {
-    const tx = idb.transaction(STORE, "readonly").objectStore(STORE).get(key)
-    tx.onsuccess = () => resolve(tx.result || null)
-    tx.onerror = () => resolve(null)
-  })
-  if (value) mem.set(key, value)
-  return value
+async function cacheGetMany(keys) {
+  const missing = keys.filter((k) => !mem.has(k))
+  if (missing.length) {
+    const idb = await db()
+    if (idb) {
+      const found = await new Promise((resolve) => {
+        const store = idb.transaction(STORE, "readonly").objectStore(STORE)
+        const out = {}
+        let left = missing.length
+        for (const k of missing) {
+          const req = store.get(k)
+          req.onsuccess = () => {
+            if (req.result) out[k] = req.result
+            if (--left === 0) resolve(out)
+          }
+          req.onerror = () => {
+            if (--left === 0) resolve(out)
+          }
+        }
+      })
+      for (const [k, v] of Object.entries(found)) mem.set(k, v)
+    }
+  }
+  return keys.map((k) => mem.get(k) || null)
 }
 
-async function cacheSet(key, vec) {
-  mem.set(key, vec)
+async function cacheSetMany(entries) {
   const idb = await db()
+  for (const [k, v] of entries) mem.set(k, v)
   if (!idb) return
-  idb.transaction(STORE, "readwrite").objectStore(STORE).put(vec, key)
+  const tx = idb.transaction(STORE, "readwrite")
+  const store = tx.objectStore(STORE)
+  for (const [k, v] of entries) store.put(v, k)
 }
 
 // ---------------------------------------------------------------- embeddings
 
 async function getExtractor() {
   if (extractor) return extractor
-  setStatus("加载本地模型（首次会下载一次，之后走浏览器缓存）…")
   const { pipeline, env } = await import("/vendor/transformers.js")
   env.allowRemoteModels = false
   env.allowLocalModels = true
@@ -67,50 +83,49 @@ async function getExtractor() {
   return extractor
 }
 
-function itemText(it) {
-  return [it.text, (it.tags || []).join(" ")].filter(Boolean).join(" ").slice(0, 1200)
+// warm the model in the background once the user is logged in
+window.mdPreloadModel = () => {
+  getExtractor().catch(() => {})
 }
 
-async function embed(text) {
-  if (!text) return null
-  const key = `${MODEL_DIR}|${text}`
-  const hit = await cacheGet(key)
-  if (hit) return hit
-  const ext = await getExtractor()
-  const out = await ext(text, { pooling: "mean", normalize: true })
-  const vec = Float32Array.from(out.data)
-  await cacheSet(key, vec)
-  return vec
+function itemText(it) {
+  return [it.text, (it.tags || []).join(" ")].filter(Boolean).join(" ").slice(0, 1000)
+}
+
+function keyOf(text) {
+  return `${MODEL_DIR}|${text}`
+}
+
+async function embedAll(texts, onProgress) {
+  const uniq = [...new Set(texts.filter(Boolean))]
+  const keys = uniq.map(keyOf)
+  const cached = await cacheGetMany(keys)
+  const missing = []
+  cached.forEach((v, i) => {
+    if (!v) missing.push(i)
+  })
+
+  for (let start = 0; start < missing.length; start += BATCH) {
+    const idx = missing.slice(start, start + BATCH)
+    const ext = await getExtractor()
+    const out = await ext(idx.map((i) => uniq[i]), { pooling: "mean", normalize: true })
+    const dim = out.dims[out.dims.length - 1]
+    const flat = out.data
+    const entries = idx.map((i, row) => [keys[i], Float32Array.from(flat.slice(row * dim, (row + 1) * dim))])
+    await cacheSetMany(entries)
+    if (onProgress) onProgress(Math.min(start + BATCH, missing.length), missing.length)
+  }
+
+  const vecs = await cacheGetMany(keys)
+  const byText = new Map()
+  uniq.forEach((t, i) => byText.set(t, vecs[i]))
+  return byText
 }
 
 function cosine(a, b) {
   let s = 0
   for (let i = 0; i < a.length; i++) s += a[i] * b[i]
   return s
-}
-
-async function rank(profile, candidates, onProgress) {
-  const profVecs = []
-  for (const p of profile) {
-    const v = await embed(itemText(p))
-    if (v) profVecs.push(v)
-  }
-  const scored = []
-  let done = 0
-  for (const c of candidates) {
-    const v = await embed(itemText(c))
-    if (!v) {
-      scored.push({ item: c, score: -1 })
-    } else {
-      const sims = profVecs.map((p) => cosine(v, p)).sort((a, b) => b - a)
-      const top = sims.slice(0, Math.min(TOP_K, sims.length))
-      scored.push({ item: c, score: top.length ? top.reduce((a, b) => a + b, 0) / top.length : -1 })
-    }
-    done += 1
-    if (onProgress && done % 5 === 0) onProgress(done, candidates.length)
-  }
-  scored.sort((a, b) => b.score - a.score)
-  return scored.slice(0, TOP_N)
 }
 
 // ---------------------------------------------------------------- rendering
@@ -126,7 +141,7 @@ function el(tag, props = {}, children = []) {
   return node
 }
 
-function render(picks) {
+function render(picks, instance) {
   const host = document.getElementById("local-list")
   if (!host) return
   host.replaceChildren()
@@ -134,14 +149,15 @@ function render(picks) {
     const title = el("a", { href: item.url, textContent: `@${item.author}: ${(item.text || "(图)").slice(0, 80)}` })
     const fav = el("button", { className: "fav", textContent: "♥" })
     fav.dataset.id = item.id
-    const meta = el("div", {
-      className: "meta",
-      textContent: `${item.created_at.slice(0, 16)} · ${item.source} · 本地排序 ${score.toFixed(3)}`,
-    })
+    const inst = el("a", { href: `${instance}/web/statuses/${item.id}`, target: "_blank", rel: "noopener" })
+    inst.textContent = "在实例上打开"
+    const meta = el("div", { className: "meta", textContent: `${item.created_at.slice(0, 16)} · ${item.source} · ` })
+    meta.append(inst)
     const desc = el("div", { className: "desc" })
     if (item.text) desc.append(el("p", { textContent: item.text }))
     for (const u of item.media.slice(0, 2)) desc.append(el("img", { src: u, loading: "lazy" }))
     host.append(el("li", { dataset: { guid: item.id } }, [title, fav, meta, desc]))
+    shownBefore.add(item.id)
   }
 }
 
@@ -153,10 +169,10 @@ async function refresh() {
   if (btn) btn.disabled = true
   if (box) box.hidden = false
   try {
-    setStatus("拉取候选…")
+    setStatus("拉取…")
     const res = await fetch("/api/feed-data", { credentials: "same-origin", cache: "no-store" })
     if (res.status === 401) {
-      setStatus("请先用 Mastodon 登录")
+      setStatus("请先登录")
       const login = document.getElementById("login")
       if (login) login.hidden = false
       return
@@ -166,23 +182,44 @@ async function refresh() {
       setStatus(data.detail || data.error || "拉取失败")
       return
     }
-    if (!data.candidates.length) {
-      setStatus("没有新候选（可以先浏览一会儿再来）")
+
+    // never recycle what the static list already shows, nor the previous local batch
+    const staticIds = new Set(
+      [...document.querySelectorAll("ul li[data-guid]")].map((li) => li.dataset.guid),
+    )
+    let pool = data.candidates.filter((c) => !staticIds.has(c.id) && !shownBefore.has(c.id))
+    if (pool.length < TOP_N) pool = data.candidates.filter((c) => !staticIds.has(c.id))
+
+    if (!pool.length) {
+      setStatus("暂时没有新的候选")
       return
     }
 
     const host = document.getElementById("local-list")
-    if (host) host.replaceChildren(el("li", { className: "meta", textContent: "准备模型…" }))
-    setStatus(`浏览器内排序 ${data.candidates.length} 条…`)
+    if (host) host.replaceChildren(el("li", { className: "meta", textContent: "排序中…" }))
+    setStatus("排序中…")
 
-    const picks = await rank(data.profile, data.candidates, (done, total) => {
-      setStatus(`浏览器内排序 ${done}/${total}…`)
+    const texts = [
+      ...data.profile.map(itemText),
+      ...pool.map(itemText),
+    ]
+    const vecs = await embedAll(texts, (done, total) => setStatus(`排序中 ${done}/${total}…`))
+
+    const profVecs = data.profile.map((p) => vecs.get(itemText(p))).filter(Boolean)
+    const scored = pool.map((item) => {
+      const v = vecs.get(itemText(item))
+      if (!v || !profVecs.length) return { item, score: -1 }
+      const sims = profVecs.map((p) => cosine(v, p)).sort((a, b) => b - a)
+      const top = sims.slice(0, Math.min(TOP_K, sims.length))
+      return { item, score: top.reduce((a, b) => a + b, 0) / top.length }
     })
-    render(picks)
+    scored.sort((a, b) => b.score - a.score)
+    render(scored.slice(0, TOP_N), data.instance || document.body.dataset.instance || "")
+
     const when = new Date(data.fetchedAt).toLocaleTimeString()
-    setStatus(`本地刷新 ${when} · ${picks.length} 条 · 仅本页，不影响 RSS`)
+    setStatus(`${when} · ${Math.min(TOP_N, scored.length)} 条`)
   } catch (e) {
-    setStatus(`本地刷新失败：${String(e.message || e).slice(0, 120)}`)
+    setStatus(`刷新失败：${String(e.message || e).slice(0, 80)}`)
   } finally {
     if (btn) btn.disabled = false
   }

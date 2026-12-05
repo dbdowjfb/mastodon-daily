@@ -113,14 +113,16 @@ def render_feed_xml(cfg: dict, items) -> str:
 def render_index_html(cfg: dict, items) -> str:
     feed = cfg["feed"]
     ver = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
+    base = ((cfg.get("mastodon") or {}).get("base_url") or "https://mas.to").rstrip("/")
     lis = []
     for it in items:
+        gid = html.escape(it["guid"])
         lis.append(
-            f'<li data-guid="{html.escape(it["guid"])}">'
+            f'<li data-guid="{gid}">'
             f'<a href="{html.escape(it["link"])}">{html.escape(it["title"])}</a>'
-            f'<button class="fav" data-id="{html.escape(it["guid"])}" title="favourite">♥</button>'
+            f'<button class="fav" data-id="{gid}" title="favourite">♥</button>'
             f'<div class="meta">{it["pubDate"][:16]} · {html.escape(it["source"])}'
-            f' · score {html.escape(str(it.get("score","")))}</div>'
+            f' · <a class="inst" href="{base}/web/statuses/{gid}" target="_blank" rel="noopener">在实例上打开</a></div>'
             f'<div class="desc">{it["description"]}</div></li>'
         )
     return f"""<!doctype html>
@@ -134,31 +136,27 @@ def render_index_html(cfg: dict, items) -> str:
  .meta{{color:#888;font-size:.8rem;margin:.2rem 0}} .desc img{{max-width:100%;border-radius:6px;margin-top:.4rem}}
  .img-alt{{color:#888;font-size:.85rem;margin:-.2rem 0 .6rem}}
  .sub a{{font-size:.9rem}}
- #bar{{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #eee;margin-bottom:1.2rem}}
+ #bar{{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #eee;margin-bottom:1rem}}
  #bar button,.btn{{font:inherit;padding:.2rem .7rem;border:1px solid #ccc;border-radius:6px;background:#fafafa;cursor:pointer;color:#222;text-decoration:none}}
  #bar button:disabled{{opacity:.5;cursor:default}}
  #status{{color:#888;font-size:.85rem}}
- h2{{font-size:1rem;margin:1.6rem 0 .2rem}}
- .tag{{font-weight:normal;font-size:.75rem;color:#fff;background:#666;border-radius:4px;padding:.05rem .4rem;vertical-align:middle}}
- .tag.gh{{background:#1f6feb}} .tag.local{{background:#0a7d4f}}
+ h2{{font-size:1rem;margin:1.4rem 0 .2rem;color:#555}}
  button.fav{{position:absolute;right:0;top:1rem;border:none;background:none;cursor:pointer;font-size:1.1rem;color:#ccc}}
  button.fav.on{{color:#e0245e}}
-</style></head><body>
+</style></head><body data-instance="{base}">
 <h1>{html.escape(feed['title'])}</h1>
-<p class="sub">RSS: <a href="feed.xml">feed.xml</a> · {html.escape(feed['description'])} · 页面生成于 {ver}</p>
+<p class="sub"><a href="feed.xml">RSS</a></p>
 <div id="bar">
   <a id="login" class="btn" href="/api/auth/login">用 Mastodon 登录</a>
-  <button id="refresh" hidden>本地刷新</button>
+  <button id="refresh" hidden>刷新</button>
   <button id="logout" hidden>退出</button>
   <span id="status"></span>
 </div>
 <section id="local" hidden>
-  <h2>本地刷新 <span class="tag local">浏览器内 · 仅本页</span></h2>
-  <p class="sub">在浏览器里用轻量嵌入模型重排，不写回静态页面、不发布到 RSS、不触发 GitHub Actions；模型首次加载后会缓存。</p>
+  <h2>本地</h2>
   <ul id="local-list"></ul>
 </section>
-<h2>定时推荐 <span class="tag gh">GitHub Actions · 已发布到 RSS</span></h2>
-<p class="sub">每天由 GitHub Actions 用完整模型栈（文本 + 图像 + 翻译）生成，并发布到 <a href="feed.xml">feed.xml</a>。</p>
+<h2>定时</h2>
 <ul>
 {chr(10).join(lis)}
 </ul>

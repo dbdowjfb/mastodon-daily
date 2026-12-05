@@ -103,6 +103,7 @@ export default async (req) => {
       .slice(0, MAX_CANDIDATES)
 
     return json({
+      instance: mastodonBase(),
       profile: signals.slice(0, PROFILE_LIMIT),
       candidates,
       fetchedAt: new Date().toISOString(),

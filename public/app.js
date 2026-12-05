@@ -1,12 +1,12 @@
-// Progressive enhancement for the generated page: Mastodon login state, the
-// last scheduled run, and favourite buttons (including ones added later by the
-// local refresh). No framework, no build step; the page works without it.
+// Progressive enhancement for the generated page: Mastodon login state and the
+// favourite buttons (including items rendered later by the local refresh).
 (() => {
   const bar = document.getElementById("bar")
   if (!bar) return
   const statusEl = document.getElementById("status")
   const loginLink = document.getElementById("login")
   const logoutBtn = document.getElementById("logout")
+  const refreshBtn = document.getElementById("refresh")
 
   const api = (path, opts = {}) =>
     fetch(`/api/${path}`, {
@@ -15,39 +15,47 @@
       ...opts,
     })
 
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
   function setStatus(text) {
     if (statusEl) statusEl.textContent = text
   }
 
   function render(state) {
-    if (loginLink) loginLink.hidden = state.authed
-    if (logoutBtn) logoutBtn.hidden = !state.authed
-    if (refreshBtn) refreshBtn.hidden = !state.authed
+    const authed = Boolean(state.authed)
+    if (loginLink) loginLink.hidden = authed
+    if (logoutBtn) logoutBtn.hidden = !authed
+    if (refreshBtn) refreshBtn.hidden = !authed
+
+    if (authed) {
+      // the model is only warmed up once we know the session is valid
+      window.mdPreloadModel?.()
+    }
 
     const run = state.run
     if (!run) {
-      if (state.configured === false) setStatus("")
+      setStatus("")
       return
     }
     const when = new Date(run.created_at).toLocaleString()
-    const label = ["in_progress", "queued"].includes(run.status)
-      ? "GitHub Actions 运行中…"
-      : `上次定时更新（GitHub Actions）${when}`
-    setStatus(label)
+    const running = ["in_progress", "queued"].includes(run.status)
+    setStatus(running ? "更新中…" : when)
   }
 
-  async function poll() {
+  async function poll(attempt = 0) {
     try {
       const res = await api("status")
-      const state = await res.json()
-      render(state)
-      if (state.authed && state.has_cookie === false) {
-        setStatus("已登录但会话 cookie 丢失，请重新登录")
-        if (loginLink) loginLink.hidden = false
-      }
+      if (!res.ok) throw new Error(String(res.status))
+      render(await res.json())
     } catch {
-      setStatus("状态查询失败（刷新页面重试）")
+      if (attempt < 1) {
+        await sleep(800)
+        return poll(attempt + 1)
+      }
+      // stay quiet: a flaky status call must not break login or refresh
+      setStatus("")
       if (loginLink) loginLink.hidden = false
+      if (refreshBtn) refreshBtn.hidden = true
     }
   }
 
@@ -56,7 +64,7 @@
     location.reload()
   })
 
-  // delegated: works for ♥ buttons rendered by local-refresh.js too
+  // delegated click, so it also works for locally rendered ♥ buttons
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest?.("button.fav")
     if (!btn) return
@@ -69,7 +77,7 @@
       if (!res.ok) {
         btn.classList.toggle("on", was)
         const data = await res.json().catch(() => ({}))
-        setStatus(res.status === 401 ? "请先用 Mastodon 登录" : data.error || "收藏失败")
+        setStatus(res.status === 401 ? "请先登录" : data.error || "收藏失败")
       }
     } catch {
       btn.classList.toggle("on", was)

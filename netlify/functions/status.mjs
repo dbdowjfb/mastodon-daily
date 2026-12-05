@@ -7,22 +7,29 @@ import { ghHeaders, ghRepo, json, session } from "./_auth.mjs"
 
 const WORKFLOW = "daily.yml"
 
+let cached = { at: 0, value: null }
+
 export async function latestRun() {
+  if (Date.now() - cached.at < 30000) return cached.value
   const res = await fetch(
     `https://api.github.com/repos/${ghRepo()}/actions/workflows/${WORKFLOW}/runs?per_page=1`,
-    { headers: ghHeaders() },
+    // never let the GitHub call make the function slow or time out
+    { headers: ghHeaders(), signal: AbortSignal.timeout(3000) },
   )
   if (!res.ok) return null
   const data = await res.json()
   const run = data.workflow_runs?.[0]
   if (!run) return null
-  return {
+  cached = { at: Date.now(), value: null }
+  const value = {
     id: run.id,
     status: run.status, // queued | in_progress | completed
     conclusion: run.conclusion,
     created_at: run.created_at,
     html_url: run.html_url,
   }
+  cached = { at: Date.now(), value }
+  return value
 }
 
 export default async (req) => {
