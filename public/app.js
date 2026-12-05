@@ -1,12 +1,12 @@
 // Tiny progressive-enhancement script for the generated index page.
-// No framework, no build step: the page works without it, this adds login,
-// refresh and favourite on top.
+// No framework, no build step: the page works without it, this adds Mastodon
+// login, refresh and favourite on top.
 (() => {
   const bar = document.getElementById("bar")
   if (!bar) return
   const statusEl = document.getElementById("status")
   const refreshBtn = document.getElementById("refresh")
-  const loginForm = document.getElementById("login")
+  const loginLink = document.getElementById("login")
   const logoutBtn = document.getElementById("logout")
 
   const api = (path, opts = {}) =>
@@ -24,7 +24,7 @@
 
   function render(state) {
     const authed = state.authed
-    if (loginForm) loginForm.hidden = authed
+    if (loginLink) loginLink.hidden = authed
     if (logoutBtn) logoutBtn.hidden = !authed
     if (refreshBtn) refreshBtn.hidden = !authed
 
@@ -73,7 +73,7 @@
       const res = await api("refresh", { method: "POST", body: "{}" })
       if (res.status === 401) {
         setStatus("请先登录")
-        if (loginForm) loginForm.hidden = false
+        if (loginLink) loginLink.hidden = false
         return
       }
       setStatus("运行中…（约 4 分钟）")
@@ -82,21 +82,6 @@
       setStatus("提交失败")
     } finally {
       refreshBtn.disabled = false
-    }
-  })
-
-  loginForm?.addEventListener("submit", async (e) => {
-    e.preventDefault()
-    const input = loginForm.querySelector("input")
-    const res = await api("login", {
-      method: "POST",
-      body: JSON.stringify({ password: input.value }),
-    })
-    if (res.ok) {
-      input.value = ""
-      poll()
-    } else {
-      setStatus(res.status === 401 ? "密码不对" : "登录失败")
     }
   })
 

@@ -1,13 +1,29 @@
-// Session helpers for the single-account site.
+// Auth helpers for the single-account site.
 //
-// There is exactly one user, so "auth" is: a shared password (env SITE_PASSWORD)
-// exchanged for an HMAC-signed, HttpOnly cookie. No OAuth, no user database,
-// no third-party login — nothing that needs a manual authorization flow.
+// Login is Mastodon OAuth (authorization code): the user approves the app on
+// their own instance and we keep the resulting access token **encrypted inside
+// the session cookie** (AES-256-GCM). There is no database and no server-side
+// session store, and no second account system.
 
 import crypto from "node:crypto"
 
-const COOKIE = "md_session"
-const MAX_AGE = 30 * 24 * 60 * 60 // 30 days
+const SESSION_COOKIE = "md_session"
+const STATE_COOKIE = "md_state"
+const MAX_AGE = 30 * 24 * 60 * 60
+
+export function mastodonBase() {
+  return (process.env.MASTODON_BASE_URL || "https://mas.to").replace(/\/+$/, "")
+}
+
+export function siteUrl() {
+  return (process.env.SITE_URL || "https://mstdndaily.netlify.app").replace(/\/+$/, "")
+}
+
+export function redirectUri() {
+  return `${siteUrl()}/api/auth/callback`
+}
+
+// ---------------------------------------------------------------- HMAC (state)
 
 export function sign(payload) {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url")
@@ -31,31 +47,89 @@ export function verify(token) {
   }
 }
 
-export function session(req) {
+// ---------------------------------------------------------------- AES (session)
+
+function key() {
+  return crypto.createHash("sha256").update(secret()).digest()
+}
+
+export function seal(obj) {
+  const iv = crypto.randomBytes(12)
+  const cipher = crypto.createCipheriv("aes-256-gcm", key(), iv)
+  const enc = Buffer.concat([cipher.update(JSON.stringify(obj), "utf8"), cipher.final()])
+  return Buffer.concat([iv, cipher.getAuthTag(), enc]).toString("base64url")
+}
+
+export function unseal(raw) {
+  try {
+    const buf = Buffer.from(raw, "base64url")
+    const iv = buf.subarray(0, 12)
+    const tag = buf.subarray(12, 28)
+    const enc = buf.subarray(28)
+    const decipher = crypto.createDecipheriv("aes-256-gcm", key(), iv)
+    decipher.setAuthTag(tag)
+    const plain = Buffer.concat([decipher.update(enc), decipher.final()]).toString()
+    return JSON.parse(plain)
+  } catch {
+    return null
+  }
+}
+
+// ---------------------------------------------------------------- cookies
+
+function cookieValue(req, name) {
   const raw = req.headers.get("cookie") || ""
-  const m = raw.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`))
-  return m ? verify(decodeURIComponent(m[1])) : null
+  const m = raw.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))
+  return m ? decodeURIComponent(m[1]) : null
+}
+
+export function session(req) {
+  const raw = cookieValue(req, SESSION_COOKIE)
+  if (!raw) return null
+  const payload = unseal(raw)
+  if (!payload || !payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return null
+  return payload
 }
 
 export function requireSession(req) {
   return session(req)
 }
 
-export function sessionCookie(token, maxAge = MAX_AGE) {
-  return `${COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`
+export function tokenOf(req) {
+  const s = session(req)
+  return s && s.token ? s.token : null
 }
 
-export function newSession() {
-  return sign({ exp: Math.floor(Date.now() / 1000) + MAX_AGE })
+export function newSession(acct, token) {
+  return seal({ acct, token, exp: Math.floor(Date.now() / 1000) + MAX_AGE })
 }
 
-export const clearedCookie = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`
+export function sessionCookie(value, maxAge = MAX_AGE) {
+  return `${SESSION_COOKIE}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`
+}
+
+export function stateCookie(state) {
+  return `${STATE_COOKIE}=${encodeURIComponent(sign({ state, exp: Math.floor(Date.now() / 1000) + 600 }))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`
+}
+
+export function readState(req) {
+  return verify(cookieValue(req, STATE_COOKIE))
+}
+
+export const clearedCookie = `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`
+export const clearedState = `${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`
+
+// ---------------------------------------------------------------- misc
 
 export function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { "content-type": "application/json", "cache-control": "no-store", ...headers },
   })
+}
+
+export function redirect(location, headers = {}) {
+  return new Response(null, { status: 302, headers: { location, "cache-control": "no-store", ...headers } })
 }
 
 export function ghHeaders() {

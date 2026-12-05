@@ -145,7 +145,7 @@ def render_index_html(cfg: dict, items) -> str:
 <div id="bar">
   <button id="refresh" hidden>刷新推荐</button>
   <button id="logout" hidden>退出</button>
-  <form id="login" hidden><input type="password" placeholder="密码" autocomplete="current-password"><button>登录</button></form>
+  <a id="login" class="btn" href="/api/auth/login" hidden>用 Mastodon 登录</a>
   <span id="status"></span>
 </div>
 <ul>

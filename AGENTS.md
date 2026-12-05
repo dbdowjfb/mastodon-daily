@@ -11,12 +11,13 @@ This repo builds a daily Mastodon recommendation RSS feed: fetch favourites/book
 - `config.yaml` — all tunables (limits, window_hours, max_candidates, `candidates.source_quota`, `random_seed`, rank.top_n, `reranker` block, `translate` block, LLM params). Defaults: DeepSeek `deepseek-flash` (`llm.*`, only used if `translate.provider: api`), reranker `jinaai/jina-embeddings-v5-text-nano` with `encode_kwargs: {task: retrieval, prompt_name: document}`, `top_k: 3`, `explore: 0.2`, `text_weight: 0.7`; `reranker.image` = CLIP ViT-B/32, `enabled: true`, `weight: 0.3`, `max_images_per_post: 1`, `max_profile_images: 30`, `max_images: 60`, `timeout: 20`; `translate` = local `facebook/nllb-200-distilled-600M` → `zho_Hans`, `batch: 8`, `max_chars: 800`; `candidates.source_quota` = home 70 / local 20 / global 5 (the local timeline is strangers, home is your taste).
 - `.github/workflows/daily.yml` — the build+publish path. `on: workflow_dispatch` only (no cron; GitHub's is unreliable — `hw` triggers it). Installs CPU-only torch + `.[embed,test]`, caches `~/.cache/huggingface` (key names both models — bump it when a model changes), runs pytest, restores yesterday's `public/items.json` from the `feed` branch (so already-recommended posts are skipped), builds with `--dump eval/snapshots/<date>.json`, force-pushes `public/` to the **`feed` branch**, then runs the baseline `mastodon_daily.eval` (non-blocking) and uploads the `eval-snapshot` artifact (snapshot, debug scores, results, HTML report). `FEED_LINK` is the Deploy Preview URL.
 - `netlify.toml` — `publish = "public"`, `functions = "netlify/functions"`, `/api/*` → `/.netlify/functions/:splat`. `public/_headers` sets the RSS content type and `no-store` for the API.
-- `netlify/functions/` — the only interactive surface (single account, no OAuth):
-  - `_auth.mjs`: HMAC-signed HttpOnly cookie (`SESSION_SECRET`), `session()`/`requireSession()`, GitHub/Mastodon helpers.
-  - `login.mjs` / `logout.mjs`: `SITE_PASSWORD` → cookie (30 days).
+- `netlify/functions/` — the only interactive surface (single account, Mastodon OAuth):
+  - `_auth.mjs`: HMAC-signed `state` cookie + **AES-256-GCM sealed session cookie** holding the Mastodon token (no server-side store), `session()`, `tokenOf()`, GitHub helpers.
+  - `auth-login.mjs` / `auth-callback.mjs`: Mastodon OAuth (authorization code). Only `OWNER_ACCT` may log in; the token lands encrypted in the cookie and is never exposed to JS.
+  - `logout.mjs`: clears the cookie.
   - `status.mjs`: latest `daily.yml` run (via `GITHUB_TOKEN`) + whether the caller is logged in.
   - `refresh.mjs`: dispatches `daily.yml` on `main` with `skip_eval=true`; refuses to stack runs if one is queued/in progress.
-  - `favourite.mjs`: `POST /api/favourite {id}` → Mastodon `POST /api/v1/statuses/:id/favourite` with `MASTODON_TOKEN` (needs `write:favourites`; a read-only token answers 403 with a hint).
+  - `favourite.mjs`: `POST /api/favourite {id}` → Mastodon `POST /api/v1/statuses/:id/favourite` **with the session's OAuth token** (no shared token on the site; missing scope → 403 with a hint).
   - Tests: `node --test tests/js/*.test.mjs` (offline; `fetch` is mocked).
 - `public/app.js` — progressive enhancement only: login form, refresh + polling, ♥ buttons. No framework, no build step; the page works without it.
 - `scripts/netlify_build.sh` — alternative build (venv → CPU torch → pytest → fresh data → main) used by the earlier "build on Netlify" path; not used by the current GH-Action path. Kept for local/Netlify builds.
@@ -41,10 +42,11 @@ Optional (only when `translate.provider: api`; everything else runs key-free):
 - `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`), `DEEPSEEK_MODEL` (default `deepseek-flash`)
 
 Site-only (Netlify environment, not used by the build):
-- `SITE_PASSWORD` (login), `SESSION_SECRET` (cookie signing; any long random string)
-- `GITHUB_TOKEN` (fine-grained PAT: Actions read + write on this repo, for `refresh`/`status`)
-- `GH_REPO` (optional, defaults to `dbdowjfb/mastodon-daily`)
-- `MASTODON_TOKEN` must additionally have `write:favourites` for the ♥ button (read-only → 403 with a hint)
+- `SESSION_SECRET` (seals the session cookie; any long random string)
+- `OAUTH_CLIENT_ID` / `OAUTH_CLIENT_SECRET` (from `POST https://mas.to/api/v1/apps`, redirect `https://mstdndaily.netlify.app/api/auth/callback`, scopes `read write:favourites`)
+- `OWNER_ACCT` (the only account allowed to log in, e.g. `dbdo@mas.to`), `SITE_URL`, `MASTODON_BASE_URL`
+- `GITHUB_TOKEN` (fine-grained PAT: Actions read + write, for `refresh`/`status`), `GH_REPO` (optional)
+- `NETLIFY_AUTH_TOKEN` / `NETLIFY_SITE_ID` (GitHub secrets) so CI can deploy directly — the site's own git build is broken (base=public), so the workflow deploys `public/` + `netlify/functions` with the Netlify CLI
 
 ## Execution flow
 1. `collect_signals` pulls favourites (limit), bookmarks (limit), and this account's boosts (`/api/v1/accounts/:id/statuses?exclude_replies=true`) → dedupe by id → sort newest first → `profile = signals[:profile.max_items]`.

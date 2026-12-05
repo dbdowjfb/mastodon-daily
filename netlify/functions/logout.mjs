@@ -1,4 +1,4 @@
-// POST /api/logout -> clears the session cookie.
+// POST /api/logout -> clear the session cookie.
 import { clearedCookie, json } from "./_auth.mjs"
 
 export default async (req) => {
