@@ -69,6 +69,19 @@ jobs:
           python -m pytest -q
           node --test tests/js/*.test.mjs
 
+      - name: Check Mastodon token scopes
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+          base = (os.environ.get("MASTODON_BASE_URL") or "https://mas.to").rstrip("/")
+          r = requests.get(f"{base}/api/v1/apps/verify_credentials",
+                           headers={"Authorization": f"Bearer {os.environ.get('MASTODON_TOKEN')}"},
+                           timeout=20)
+          print("token scopes:", r.json().get("scopes") if r.ok else f"HTTP {r.status_code}")
+          PY
+
       - name: Build feed
         env:
           DRY_RUN: ${{ inputs.dry_run }}
