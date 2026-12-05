@@ -114,7 +114,9 @@ def render_index_html(cfg: dict, items) -> str:
     lis = []
     for it in items:
         lis.append(
-            f'<li><a href="{html.escape(it["link"])}">{html.escape(it["title"])}</a>'
+            f'<li data-guid="{html.escape(it["guid"])}">'
+            f'<a href="{html.escape(it["link"])}">{html.escape(it["title"])}</a>'
+            f'<button class="fav" data-id="{html.escape(it["guid"])}" title="favourite">♥</button>'
             f'<div class="meta">{it["pubDate"][:16]} · {html.escape(it["source"])}'
             f' · score {html.escape(str(it.get("score","")))}</div>'
             f'<div class="desc">{it["description"]}</div></li>'
@@ -126,16 +128,31 @@ def render_index_html(cfg: dict, items) -> str:
 <style>
  body{{max-width:720px;margin:2rem auto;padding:0 1rem;font:15px/1.6 system-ui,sans-serif;color:#222}}
  h1{{font-size:1.3rem}} a{{color:#1a73e8;text-decoration:none}} a:hover{{text-decoration:underline}}
- ul{{list-style:none;padding:0}} li{{padding:1rem 0;border-bottom:1px solid #eee}}
+ ul{{list-style:none;padding:0}} li{{padding:1rem 0;border-bottom:1px solid #eee;position:relative}}
  .meta{{color:#888;font-size:.8rem;margin:.2rem 0}} .desc img{{max-width:100%;border-radius:6px;margin-top:.4rem}}
  .img-alt{{color:#888;font-size:.85rem;margin:-.2rem 0 .6rem}}
  .sub a{{font-size:.9rem}}
+ #bar{{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #eee;margin-bottom:.6rem}}
+ #bar button{{font:inherit;padding:.15rem .6rem;border:1px solid #ccc;border-radius:6px;background:#fafafa;cursor:pointer}}
+ #bar button:disabled{{opacity:.5;cursor:default}}
+ #bar form{{display:flex;gap:.4rem;margin:0}} #bar input{{font:inherit;padding:.15rem .4rem;border:1px solid #ccc;border-radius:6px;width:9rem}}
+ #status{{color:#888;font-size:.85rem}}
+ button.fav{{position:absolute;right:0;top:1rem;border:none;background:none;cursor:pointer;font-size:1.1rem;color:#ccc}}
+ button.fav.on{{color:#e0245e}}
 </style></head><body>
 <h1>{html.escape(feed['title'])}</h1>
 <p class="sub">RSS: <a href="feed.xml">feed.xml</a> · {html.escape(feed['description'])}</p>
+<div id="bar">
+  <button id="refresh" hidden>刷新推荐</button>
+  <button id="logout" hidden>退出</button>
+  <form id="login" hidden><input type="password" placeholder="密码" autocomplete="current-password"><button>登录</button></form>
+  <span id="status"></span>
+</div>
 <ul>
 {chr(10).join(lis)}
-</ul></body></html>
+</ul>
+<script src="app.js" defer></script>
+</body></html>
 """
 
 

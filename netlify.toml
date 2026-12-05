@@ -1,0 +1,14 @@
+[build]
+  # The feed branch already carries the built site; nothing to build there.
+  command = "echo 'prebuilt: public/ comes from the GitHub Action'"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# /api/login -> /.netlify/functions/login
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

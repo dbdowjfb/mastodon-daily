@@ -1,0 +1,37 @@
+// GET /api/status -> latest workflow run + whether the caller is logged in.
+//
+// Netlify functions have a 10s sync budget and no persistent disk, so the site
+// never runs the model stack: it only reports on the GitHub Actions run that
+// does. Models are cached there (actions/cache), never here.
+import { ghHeaders, ghRepo, json, session } from "./_auth.mjs"
+
+const WORKFLOW = "daily.yml"
+
+export async function latestRun() {
+  const res = await fetch(
+    `https://api.github.com/repos/${ghRepo()}/actions/workflows/${WORKFLOW}/runs?per_page=1`,
+    { headers: ghHeaders() },
+  )
+  if (!res.ok) return null
+  const data = await res.json()
+  const run = data.workflow_runs?.[0]
+  if (!run) return null
+  return {
+    id: run.id,
+    status: run.status, // queued | in_progress | completed
+    conclusion: run.conclusion,
+    created_at: run.created_at,
+    html_url: run.html_url,
+  }
+}
+
+export default async (req) => {
+  if (req.method !== "GET") return json({ error: "method not allowed" }, 405)
+
+  const run = await latestRun().catch(() => null)
+  return json({
+    authed: Boolean(session(req)),
+    configured: Boolean(process.env.GITHUB_TOKEN),
+    run,
+  })
+}

@@ -1,3 +1,9 @@
 /feed.xml
   Content-Type: text/xml; charset=utf-8
   Cache-Control: public, max-age=300
+
+/api/*
+  Cache-Control: no-store
+
+/app.js
+  Cache-Control: public, max-age=3600

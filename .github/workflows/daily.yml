@@ -13,6 +13,16 @@ on:
         description: 'Extra eval sweeps, e.g. "explore=0,0.2 image.weight=0,0.3" (empty = baseline only)'
         required: false
         default: ''
+      skip_eval:
+        description: 'Skip the offline eval step (faster manual refresh from the site)'
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: 'Fetch + rank only: no feed/items.json write, no push, no deploy'
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 +08 (fallback if hw misses)
 
@@ -55,7 +65,9 @@ jobs:
           pip install -e ".[embed,test]"
 
       - name: Run tests
-        run: python -m pytest -q
+        run: |
+          python -m pytest -q
+          node --test tests/js/*.test.mjs
 
       - name: Build feed
         run: |
@@ -89,6 +101,7 @@ jobs:
       # numbers and the side-by-side report land in the `eval-snapshot` artifact,
       # so grid runs (`--grid explore=0,0.2,0.5`) happen on real data, not guesses.
       - name: Evaluate ranking
+        if: inputs.skip_eval != true
         continue-on-error: true
         env:
           EVAL_GRID: ${{ inputs.eval_grid }}

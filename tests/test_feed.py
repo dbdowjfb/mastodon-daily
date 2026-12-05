@@ -49,3 +49,19 @@ def test_missing_media_alt_renders_no_alt_attribute():
     it = make_item(dict(BASE, text="", media=["https://x/1.jpg"]), "r", 1)
     assert "alt=" not in it["description"]
     assert "🖼" not in it["description"]
+
+
+def test_index_has_interaction_hooks():
+    """The page must expose the guid + favourite button + app.js, and keep RSS intact."""
+    from mastodon_daily.feed import render_index_html
+
+    cfg = {"feed": {"title": "t", "link": "https://x", "description": "d"}}
+    it = make_item(dict(BASE, text="hi"), "r", 1, feed_link="https://x")
+    page = render_index_html(cfg, [it])
+
+    assert f'data-guid="{BASE["id"]}"' in page
+    assert f'data-id="{BASE["id"]}"' in page
+    assert 'class="fav"' in page
+    assert 'src="app.js"' in page
+    assert 'id="refresh"' in page
+    assert 'id="login"' in page
