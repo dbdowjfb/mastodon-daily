@@ -1,0 +1,1321 @@
+- generic [active] [ref=f4e1]:
+  - heading "Mastodon Daily 推荐" [level=1] [ref=f4e2]
+  - paragraph [ref=f4e3]:
+    - text: "RSS:"
+    - link "feed.xml" [ref=f4e4] [cursor=pointer]:
+      - /url: feed.xml
+    - text: · 基于你的收藏 / 转嘟 / 书签自动生成的每日 Mastodon 推荐
+  - generic [ref=f4e5]:
+    - link "用 Mastodon 登录" [ref=f4e6] [cursor=pointer]:
+      - /url: /api/auth/login
+    - generic [ref=f4e7]: 上次定时更新（GitHub Actions）12/6/2026, 7:00:03 AM
+  - heading "定时推荐 GitHub Actions · 已发布到 RSS" [level=2] [ref=f4e8]
+  - paragraph [ref=f4e9]:
+    - text: 每天由 GitHub Actions 用完整模型栈（文本 + 图像 + 翻译）生成，并发布到
+    - link "feed.xml" [ref=f4e10] [cursor=pointer]:
+      - /url: feed.xml
+    - text: 。
+  - list [ref=f4e11]:
+    - listitem [ref=f4e12]:
+      - 'link "@Gee@m.otter.homes: 就本来看视频之前我觉得做得过了 看完视频我觉得 理解了 不过也很离谱 怎么一个有某种代表公司的工作身份的人居然可以公开这" [ref=f4e13] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e14] [cursor=pointer]
+      - generic [ref=f4e15]: Sat, 05 Dec 2026 · home · score 2.7363
+      - generic [ref=f4e16]:
+        - paragraph [ref=f4e17]: 就本来看视频之前我觉得做得过了 看完视频我觉得 理解了 不过也很离谱 怎么一个有某种代表公司的工作身份的人居然可以公开这么表达 居然现在才爆雷
+        - paragraph [ref=f4e18]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735045902526506" [ref=f4e19] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735045902526506
+        - paragraph [ref=f4e20]: 推荐理由：画像相似度 0.59 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e21]:
+      - 'link "@ShibaEveryHour: (图片)" [ref=f4e22] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e23] [cursor=pointer]
+      - generic [ref=f4e24]: Sat, 05 Dec 2026 · local · score 2.4308
+      - generic [ref=f4e25]:
+        - paragraph
+        - paragraph [ref=f4e26]:
+          - img "a random shiba from shibes.lol" [ref=f4e27]
+        - paragraph [ref=f4e28]: 🖼 a random shiba from shibes.lol
+        - paragraph [ref=f4e29]:
+          - text: 原文：
+          - link "https://mas.to/@ShibaEveryHour/117736186141513155" [ref=f4e30] [cursor=pointer]:
+            - /url: https://mas.to/@ShibaEveryHour/117736186141513155
+        - paragraph [ref=f4e31]: 推荐理由：画像相似度 2.43（图） · 来源 local · ♥1 ↻0
+    - listitem [ref=f4e32]:
+      - 'link "@Gee@m.otter.homes: 总感觉每次有什么想法搞了一圈下来就没想法了 有点类似于想吃饼干所以去做饼干 但是因为做的过程中已经感受够了饼干了烤的时候" [ref=f4e33] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e34] [cursor=pointer]
+      - generic [ref=f4e35]: Sat, 05 Dec 2026 · home · score 2.0181
+      - generic [ref=f4e36]:
+        - paragraph [ref=f4e37]: 总感觉每次有什么想法搞了一圈下来就没想法了 有点类似于想吃饼干所以去做饼干 但是因为做的过程中已经感受够了饼干了烤的时候也一直在闻到饼干味以至于不想吃饼干了 欲望的消退
+        - paragraph [ref=f4e38]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735767034633361" [ref=f4e39] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735767034633361
+        - paragraph [ref=f4e40]: 推荐理由：画像相似度 0.55 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e41]:
+      - 'link "@Alice_uwu@o3o.ca: 现在对自己的惩罚是考试之前再敢画画就不准画画了！ （才发现因为太困所以还把手画反了。。。不过今天有好多科目要复习所以我" [ref=f4e42] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e43] [cursor=pointer]
+      - generic [ref=f4e44]: Sat, 05 Dec 2026 · home · score 1.7858
+      - generic [ref=f4e45]:
+        - paragraph [ref=f4e46]: "现在对自己的惩罚是考试之前再敢画画就不准画画了！ （才发现因为太困所以还把手画反了。。。不过今天有好多科目要复习所以我选择无视 :ablobcatcry:"
+        - paragraph [ref=f4e47]
+        - paragraph [ref=f4e49]:
+          - text: 原文：
+          - link "https://o3o.ca/@Alice_uwu/117735628952009770" [ref=f4e50] [cursor=pointer]:
+            - /url: https://o3o.ca/@Alice_uwu/117735628952009770
+        - paragraph [ref=f4e51]: 推荐理由：画像相似度 1.79（文本+图） · 来源 home · ♥3 ↻0
+    - listitem [ref=f4e52]:
+      - 'link "@tiefraum@wxw.moe: 这爽文看着也不爽啊 :aru_0160: 不愧是下沉平台的爽文，赡养父母关心公婆，帮扶姐姐哥哥妹妹和哥哥妹妹对象的家庭，" [ref=f4e53] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e54] [cursor=pointer]
+      - generic [ref=f4e55]: Sat, 05 Dec 2026 · home · score 1.3662
+      - generic [ref=f4e56]:
+        - paragraph [ref=f4e57]: "这爽文看着也不爽啊 :aru_0160: 不愧是下沉平台的爽文，赡养父母关心公婆，帮扶姐姐哥哥妹妹和哥哥妹妹对象的家庭，点拨弟弟，还要助力老公事业，还有老公的哥哥和妯娌，还有朋友，未来可能还有孩子，活在世上的牵缚太多了！"
+        - paragraph [ref=f4e58]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735582315003414" [ref=f4e59] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735582315003414
+        - paragraph [ref=f4e60]: 推荐理由：画像相似度 0.51 · 来源 home · ♥3 ↻0
+    - listitem [ref=f4e61]:
+      - 'link "@eigenwijs@social.lol: I just completed \"Rhythmic Factory\" - Day 5 - Advent of Code" [ref=f4e62] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e63] [cursor=pointer]
+      - generic [ref=f4e64]: Sat, 05 Dec 2026 · global · score 1.3526
+      - generic [ref=f4e65]:
+        - paragraph [ref=f4e66]: "I just completed \"Rhythmic Factory\" - Day 5 - Advent of Code 2026 #AdventOfCode https://adventofcode.com/2026/day/5"
+        - paragraph [ref=f4e67]: （译）我刚刚完成"节奏工厂" - 第五天 - 代码2026#AdventOfCode的到来
+        - paragraph [ref=f4e68]:
+          - text: 原文：
+          - link "https://social.lol/@eigenwijs/117736201482849101" [ref=f4e69] [cursor=pointer]:
+            - /url: https://social.lol/@eigenwijs/117736201482849101
+        - paragraph [ref=f4e70]: 推荐理由：画像相似度 0.51 · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e71]:
+      - 'link "@theidentgallery: 🔴 Updated — GOLD : Christmas 2013 Ident https://theident.gal" [ref=f4e72] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e73] [cursor=pointer]
+      - generic [ref=f4e74]: Sat, 05 Dec 2026 · local · score 1.1629
+      - generic [ref=f4e75]:
+        - paragraph [ref=f4e76]: "🔴 Updated — GOLD : Christmas 2013 Ident https://theident.gallery/player.php/GOLD-VIDEO-2013-XMAS-ID-1-011213 For more updates visit https://tvpres.com #TVPresentation #TVPres #TV #idents #GOLD #ident"
+        - paragraph [ref=f4e77]: "（译）🔴更新 GOLD :圣诞节2013年身份 https://theident.gallery/player.php/GOLD-VIDEO-2013-XMAS-ID-1-011213 更多更新请访问 https://tvpres.com #TVPresentation #TVPres #TV #incidents #GOLD #ident"
+        - paragraph [ref=f4e78]:
+          - text: 原文：
+          - link "https://mas.to/@theidentgallery/117736188674639287" [ref=f4e79] [cursor=pointer]:
+            - /url: https://mas.to/@theidentgallery/117736188674639287
+        - paragraph [ref=f4e80]: 推荐理由：画像相似度 0.50 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e81]:
+      - 'link "@dxsrc: Rudy Faile on How WordPress Is Fighting Exploding AI-Driven" [ref=f4e82] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e83] [cursor=pointer]
+      - generic [ref=f4e84]: Sat, 05 Dec 2026 · local · score 0.992
+      - generic [ref=f4e85]:
+        - paragraph [ref=f4e86]: "Rudy Faile on How WordPress Is Fighting Exploding AI-Driven Vulnerabilities, by @nathanwrigley: https://wptavern.com/podcast/243-rudy-faile-on-how-wordpress-is-fighting-exploding-ai-driven-vulnerabilities/?ref=dxsrc.org #podcasts #interviews #wordpress #ai #vulnerabilities #security"
+        - paragraph [ref=f4e87]: "（译）拉迪·费尔在\"WordPress如何打击人工智能驱动的漏洞\"上,由 @nathanwrigley: https://wptavern.com/podcast/243-rudy-fail-on-how-wordpress-is-fighting-exploding-ai-driven-vulnerabilities/?ref=dxsrc.org #podcasts #interviews #wordpress #ai #vulnerabilities #security"
+        - paragraph [ref=f4e88]:
+          - text: 原文：
+          - link "https://mas.to/@dxsrc/117736186860326571" [ref=f4e89] [cursor=pointer]:
+            - /url: https://mas.to/@dxsrc/117736186860326571
+        - paragraph [ref=f4e90]: 推荐理由：画像相似度 0.49 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e91]:
+      - 'link "@dxsrc: JetBrains at 26: Our Priorities, by @jetbrains.com: https:/" [ref=f4e92] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e93] [cursor=pointer]
+      - generic [ref=f4e94]: Sat, 05 Dec 2026 · local · score 0.8691
+      - generic [ref=f4e95]:
+        - paragraph [ref=f4e96]: "JetBrains at 26: Our Priorities, by @jetbrains.com: https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/?ref=dxsrc.org #jetbrains"
+        - paragraph [ref=f4e97]: "（译）让我们在26个优先事项:我们的优先事项,由 @jetbrains.com: https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/?ref=dxsrc.org #jetbrains"
+        - paragraph [ref=f4e98]:
+          - text: 原文：
+          - link "https://mas.to/@dxsrc/117736186883778882" [ref=f4e99] [cursor=pointer]:
+            - /url: https://mas.to/@dxsrc/117736186883778882
+        - paragraph [ref=f4e100]: 推荐理由：画像相似度 0.48 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e101]:
+      - 'link "@grim_fandango: A new service has been recovered by angrylion2008: ORF1 (FS1" [ref=f4e102] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e103] [cursor=pointer]
+      - generic [ref=f4e104]: Sat, 05 Dec 2026 · local · score 0.8451
+      - generic [ref=f4e105]:
+        - paragraph [ref=f4e106]: "A new service has been recovered by angrylion2008: ORF1 (FS1) from 20 January 1984 10:21 https://www.teletextarchive.com/Pages/List/5681"
+        - paragraph [ref=f4e107]: （译）果电脑系统已恢复了一个新的服务:ORF1 (FS1) 从1984年1月20日10:21 https://www.teletextarchive.com/Pages/List/5681
+        - paragraph [ref=f4e108]
+        - paragraph [ref=f4e110]:
+          - text: 原文：
+          - link "https://mas.to/@grim_fandango/117736185114570222" [ref=f4e111] [cursor=pointer]:
+            - /url: https://mas.to/@grim_fandango/117736185114570222
+        - paragraph [ref=f4e112]: 推荐理由：画像相似度 0.85（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e113]:
+      - 'link "@ovoip@mi.shiromaru.work: fanbox支援ありがとうございます……！！！！励みになります……！！！！！！" [ref=f4e114] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e115] [cursor=pointer]
+      - generic [ref=f4e116]: Sat, 05 Dec 2026 · home · score 0.7877
+      - generic [ref=f4e117]:
+        - paragraph [ref=f4e118]: fanbox支援ありがとうございます……！！！！励みになります……！！！！！！
+        - paragraph [ref=f4e119]:
+          - text: 原文：
+          - link "https://mi.shiromaru.work/notes/auekz3j4fut009xw" [ref=f4e120] [cursor=pointer]:
+            - /url: https://mi.shiromaru.work/notes/auekz3j4fut009xw
+        - paragraph [ref=f4e121]: 推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e122]:
+      - 'link "@pythonhub@mastodon.social: Jakeschincariol / instagram-agent-skill Thirteen Claude ski" [ref=f4e123] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e124] [cursor=pointer]
+      - generic [ref=f4e125]: Sat, 05 Dec 2026 · home · score 0.7815
+      - generic [ref=f4e126]:
+        - paragraph [ref=f4e127]: "Jakeschincariol / instagram-agent-skill Thirteen Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, and a humanizer. Free, MIT. https://github.com/Jakeschincariol/instagram-agent-skill"
+        - paragraph [ref=f4e128]: "（译）克斯卡里奥尔 / 易斯加勒姆代理技能 克斯卡里奥尔的13个技能: 克斯卡里奥尔的26个分分分的公式,病毒研究技能,标题链接和人性化器."
+        - paragraph [ref=f4e129]:
+          - text: 原文：
+          - link "https://mastodon.social/@pythonhub/117735300527547834" [ref=f4e130] [cursor=pointer]:
+            - /url: https://mastodon.social/@pythonhub/117735300527547834
+        - paragraph [ref=f4e131]: 推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e132]:
+      - 'link "@Nullpo_fsp@misskey.io: 🤓＜ぶる～ご～すとの歌とグッズが出ました！！ :saikou::kawaisu_guilty::merry_c" [ref=f4e133] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e134] [cursor=pointer]
+      - generic [ref=f4e135]: Sat, 05 Dec 2026 · home · score 0.7286
+      - generic [ref=f4e136]:
+        - paragraph [ref=f4e137]: "🤓＜ぶる～ご～すとの歌とグッズが出ました！！ :saikou::kawaisu_guilty::merry_christmas__i::yoro_tikubi: グッズ！https://shop.reality-studios.inc/products/blueghost_christmas?variant=68443020001506 歌！https://youtu.be/ncTHJ6zNdzI"
+        - paragraph [ref=f4e138]
+        - paragraph [ref=f4e140]
+        - paragraph [ref=f4e142]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aue0fnq2fjkn20ky" [ref=f4e143] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aue0fnq2fjkn20ky
+        - paragraph [ref=f4e144]: 推荐理由：画像相似度 0.73（文本+图） · 来源 home · ♥0 ↻3
+    - listitem [ref=f4e145]:
+      - 'link "@osanai@misskey.io: 100日後に100日目を迎える男" [ref=f4e146] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e147] [cursor=pointer]
+      - generic [ref=f4e148]: Sat, 05 Dec 2026 · home · score 0.7163
+      - generic [ref=f4e149]:
+        - paragraph [ref=f4e150]: 100日後に100日目を迎える男
+        - paragraph [ref=f4e151]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueac49dty5030d2" [ref=f4e152] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueac49dty5030d2
+        - paragraph [ref=f4e153]: 推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e154]:
+      - 'link "@grim_fandango: A new service has been recovered by angrylion2008: ORF1 (FS1" [ref=f4e155] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e156] [cursor=pointer]
+      - generic [ref=f4e157]: Sat, 05 Dec 2026 · local · score 0.7107
+      - generic [ref=f4e158]:
+        - paragraph [ref=f4e159]: "A new service has been recovered by angrylion2008: ORF1 (FS1) from 20 December 2004 01:17 https://www.teletextarchive.com/Pages/List/5820"
+        - paragraph [ref=f4e160]: （译）已恢复了 angrylion2008的新服务:ORF1 (FS1) 从2004年12月20日01:17 https://www.teletextarchive.com/Pages/List/5820
+        - paragraph [ref=f4e161]
+        - paragraph [ref=f4e163]:
+          - text: 原文：
+          - link "https://mas.to/@grim_fandango/117736186451453271" [ref=f4e164] [cursor=pointer]:
+            - /url: https://mas.to/@grim_fandango/117736186451453271
+        - paragraph [ref=f4e165]: 推荐理由：画像相似度 0.71（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e166]:
+      - 'link "@Gee@m.otter.homes: 被网友笑死了“一边受不了土味审美一边喜欢cortis”" [ref=f4e167] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e168] [cursor=pointer]
+      - generic [ref=f4e169]: Sat, 05 Dec 2026 · home · score 0.6941
+      - generic [ref=f4e170]:
+        - paragraph [ref=f4e171]: 被网友笑死了“一边受不了土味审美一边喜欢cortis”
+        - paragraph [ref=f4e172]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735140945057583" [ref=f4e173] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735140945057583
+        - paragraph [ref=f4e174]: 推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e175]:
+      - 'link "@grim_fandango: A new service has been recovered by SebJec: Sat.1 Gold from" [ref=f4e176] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e177] [cursor=pointer]
+      - generic [ref=f4e178]: Sat, 05 Dec 2026 · local · score 0.3549
+      - generic [ref=f4e179]:
+        - paragraph [ref=f4e180]: "A new service has been recovered by SebJec: Sat.1 Gold from 30 November 2026 17:50 https://www.teletextarchive.com/Pages/List/5746"
+        - paragraph [ref=f4e181]: "（译）据悉,SebJec已恢复了新服务: Sat.1 Gold 2026年11月30日17:50."
+        - paragraph [ref=f4e182]
+        - paragraph [ref=f4e184]:
+          - text: 原文：
+          - link "https://mas.to/@grim_fandango/117736185990976853" [ref=f4e185] [cursor=pointer]:
+            - /url: https://mas.to/@grim_fandango/117736185990976853
+        - paragraph [ref=f4e186]: 推荐理由：画像相似度 0.35（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e187]:
+      - 'link "@ReaganRidley: I''m gonna ban groaning. No more group groaning. (The group g" [ref=f4e188] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e189] [cursor=pointer]
+      - generic [ref=f4e190]: Sat, 05 Dec 2026 · local · score 0.1687
+      - generic [ref=f4e191]:
+        - paragraph [ref=f4e192]: I'm gonna ban groaning. No more group groaning. (The group groans) Yup, that's right, get 'em all out while you can.
+        - paragraph [ref=f4e193]: （译）我会禁止吟,不再群体吟.
+        - paragraph [ref=f4e194]:
+          - text: 原文：
+          - link "https://mas.to/@ReaganRidley/117736194193434310" [ref=f4e195] [cursor=pointer]:
+            - /url: https://mas.to/@ReaganRidley/117736194193434310
+        - paragraph [ref=f4e196]: 推荐理由：画像相似度 0.44 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e197]:
+      - 'link "@veryhot: #veryhot" [ref=f4e198] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e199] [cursor=pointer]
+      - generic [ref=f4e200]: Sat, 05 Dec 2026 · local · score 0.1586
+      - generic [ref=f4e201]:
+        - paragraph [ref=f4e202]: "#veryhot"
+        - paragraph [ref=f4e203]: （译）非常热
+        - paragraph [ref=f4e204]
+        - paragraph [ref=f4e206]:
+          - text: 原文：
+          - link "https://mas.to/@veryhot/117736185895015508" [ref=f4e207] [cursor=pointer]:
+            - /url: https://mas.to/@veryhot/117736185895015508
+        - paragraph [ref=f4e208]: 推荐理由：画像相似度 0.16（文本+图） · 来源 local · ♥1 ↻1
+    - listitem [ref=f4e209]:
+      - 'link "@LeverageOoC: (图片)" [ref=f4e210] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e211] [cursor=pointer]
+      - generic [ref=f4e212]: Sat, 05 Dec 2026 · local · score 0.0843
+      - generic [ref=f4e213]:
+        - paragraph
+        - paragraph [ref=f4e214]
+        - paragraph [ref=f4e216]
+        - paragraph [ref=f4e218]
+        - paragraph [ref=f4e220]:
+          - text: 原文：
+          - link "https://mas.to/@LeverageOoC/117736184922903923" [ref=f4e221] [cursor=pointer]:
+            - /url: https://mas.to/@LeverageOoC/117736184922903923
+        - paragraph [ref=f4e222]: 推荐理由：画像相似度 0.08（图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e223]:
+      - 'link "@osanai@misskey.io: そのとき猫に閃光走る" [ref=f4e224] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e225] [cursor=pointer]
+      - generic [ref=f4e226]: Sat, 05 Dec 2026 · home · score 2.7707
+      - generic [ref=f4e227]:
+        - paragraph [ref=f4e228]: そのとき猫に閃光走る
+        - paragraph [ref=f4e229]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueadrypfjkn30wk" [ref=f4e230] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueadrypfjkn30wk
+        - paragraph [ref=f4e231]: 推荐理由：画像相似度 0.59 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e232]:
+      - 'link "@Gee@m.otter.homes: 讲道理你做自媒体 这个时候不赶紧教人怎么写邮件索求帮助不招致反感 也不赶紧教人怎么回邮件对你的职业生涯无碍 居然重点是痛" [ref=f4e233] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e234] [cursor=pointer]
+      - generic [ref=f4e235]: Sat, 05 Dec 2026 · home · score 2.0475
+      - generic [ref=f4e236]:
+        - paragraph [ref=f4e237]: 讲道理你做自媒体 这个时候不赶紧教人怎么写邮件索求帮助不招致反感 也不赶紧教人怎么回邮件对你的职业生涯无碍 居然重点是痛打落水狗或者指控男学生在这搞站队 到底何意味
+        - paragraph [ref=f4e238]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735232976473091" [ref=f4e239] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735232976473091
+        - paragraph [ref=f4e240]: 推荐理由：画像相似度 0.55 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e241]:
+      - 'link "@Gee@m.otter.homes: 另外一个 就是能不能别全网实名制上网啊 真挺无语的 顺着同名账号能找到小红书 顺着小红书能找到大号 然后大号小号又带脸又" [ref=f4e242] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e243] [cursor=pointer]
+      - generic [ref=f4e244]: Sat, 05 Dec 2026 · home · score 1.864
+      - generic [ref=f4e245]:
+        - paragraph [ref=f4e246]: 另外一个 就是能不能别全网实名制上网啊 真挺无语的 顺着同名账号能找到小红书 顺着小红书能找到大号 然后大号小号又带脸又带工作连自己家的样子都有 做自媒体的好像真的不知道安全一说
+        - paragraph [ref=f4e247]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735080924805659" [ref=f4e248] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735080924805659
+        - paragraph [ref=f4e249]: 推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e250]:
+      - 'link "@SportsSturm@sportsbots.xyz: RE: https://ext.sportsbots.xyz/users/865604756429000704/stat" [ref=f4e251] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e252] [cursor=pointer]
+      - generic [ref=f4e253]: Sat, 05 Dec 2026 · global · score 1.7992
+      - generic [ref=f4e254]:
+        - paragraph [ref=f4e255]: "RE: https://ext.sportsbots.xyz/users/865604756429000704/statuses/2129349059626291359 He appears to be processing even slower. Arch has to have quicker answers."
+        - paragraph [ref=f4e256]: （译）现在,我们需要一个更快的答案.
+        - paragraph [ref=f4e257]:
+          - text: 原文：
+          - link "https://twitter.com/SportsSturm/status/2129349902274789713" [ref=f4e258] [cursor=pointer]:
+            - /url: https://twitter.com/SportsSturm/status/2129349902274789713
+        - paragraph [ref=f4e259]: 推荐理由：画像相似度 0.54 · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e260]:
+      - 'link "@mauve@mastodon.mauve.moe: lol, lmao. https://bsky.app/profile/did:plc:di6k76nwomizzaq" [ref=f4e261] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e262] [cursor=pointer]
+      - generic [ref=f4e263]: Sat, 05 Dec 2026 · home · score 1.7641
+      - generic [ref=f4e264]:
+        - paragraph [ref=f4e265]: lol, lmao. https://bsky.app/profile/did:plc:di6k76nwomizzaqr7ygwinro/post/3n3xbtn6khz2s
+        - paragraph [ref=f4e266]: （译）,我很喜欢.
+        - paragraph [ref=f4e267]:
+          - text: 原文：
+          - link "https://mastodon.mauve.moe/@mauve/117736155529102588" [ref=f4e268] [cursor=pointer]:
+            - /url: https://mastodon.mauve.moe/@mauve/117736155529102588
+        - paragraph [ref=f4e269]: 推荐理由：画像相似度 0.53 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e270]:
+      - 'link "@shengqixiangyou@mastodon.social: 看了戛纳入围短片放映，动画好看很多，稍微有一点技术门槛，也能大大减少不小心就被迫钻进男文青精神被窝的概率。" [ref=f4e271] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e272] [cursor=pointer]
+      - generic [ref=f4e273]: Sat, 05 Dec 2026 · home · score 1.6895
+      - generic [ref=f4e274]:
+        - paragraph [ref=f4e275]: 看了戛纳入围短片放映，动画好看很多，稍微有一点技术门槛，也能大大减少不小心就被迫钻进男文青精神被窝的概率。
+        - paragraph [ref=f4e276]:
+          - text: 原文：
+          - link "https://mastodon.social/@shengqixiangyou/117735008364660640" [ref=f4e277] [cursor=pointer]:
+            - /url: https://mastodon.social/@shengqixiangyou/117735008364660640
+        - paragraph [ref=f4e278]: 推荐理由：画像相似度 0.53 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e279]:
+      - 'link "@Gee@m.otter.homes: 保持口感" [ref=f4e280] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e281] [cursor=pointer]
+      - generic [ref=f4e282]: Sat, 05 Dec 2026 · home · score 1.4263
+      - generic [ref=f4e283]:
+        - paragraph [ref=f4e284]: 保持口感
+        - paragraph [ref=f4e285]
+        - paragraph [ref=f4e287]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117736155196495536" [ref=f4e288] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117736155196495536
+        - paragraph [ref=f4e289]: 推荐理由：画像相似度 1.43（文本+图） · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e290]:
+      - 'link "@osanai@misskey.io: :freeze_shutdown::real_na_neko::freeze_shutdown:" [ref=f4e291] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e292] [cursor=pointer]
+      - generic [ref=f4e293]: Sat, 05 Dec 2026 · home · score 1.2835
+      - generic [ref=f4e294]:
+        - paragraph [ref=f4e295]: ":freeze_shutdown::real_na_neko::freeze_shutdown:"
+        - paragraph [ref=f4e296]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueadar5ty5030f4" [ref=f4e297] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueadar5ty5030f4
+        - paragraph [ref=f4e298]: 推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e299]:
+      - 'link "@Gee@m.otter.homes: 怎么上升到举报政治立场和突然开始因为是一男一女开始站边的 我靠" [ref=f4e300] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e301] [cursor=pointer]
+      - generic [ref=f4e302]: Sat, 05 Dec 2026 · home · score 1.0212
+      - generic [ref=f4e303]:
+        - paragraph [ref=f4e304]: 怎么上升到举报政治立场和突然开始因为是一男一女开始站边的 我靠
+        - paragraph [ref=f4e305]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117736169370166067" [ref=f4e306] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117736169370166067
+        - paragraph [ref=f4e307]: 推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e308]:
+      - 'link "@libreleah: I''ve included a longer video of her confession from her in t" [ref=f4e309] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e310] [cursor=pointer]
+      - generic [ref=f4e311]: Sat, 05 Dec 2026 · local · score 0.9326
+      - generic [ref=f4e312]:
+        - paragraph [ref=f4e313]: "I've included a longer video of her confession from her in this post. 5hr compressed to 23min. https://mastodon.minionflo.net/@bachimusprime - server admins are a bit sus too (read their profiles) https://estradiol.city/@bachimusprime Block this person. *This is a known pedophile* who I reported to police last year. She grooms teenagers for sex, from her parent's house in Texas. Here's her video confession last year (also look at the new video below): https://mas.to/@libreleah/114607733244403715 She targets teenage trans people with mental health problems being abused at home. The admin protects her: https://mastodon.minionflo.net/@Minionflo - she liked a post defending Melody: https://estradiol.city/@ity/117728193244016506 - whole server is pedos ( estradiol.city and minionflo are the same people, see https://estradiol.city/@ity/117728173563441028 ) - server admin blocked this person who reported Melody: https://mas.to/@byte@awawa.club/117728390006517291"
+        - paragraph [ref=f4e314]: （译）我在此文中包含了她自白的更长的视频. 5hr 压缩到23分钟. https://mastodon.minionflo.net/@bachimusprime - 服务器管理员也有一点 (阅读他们的个人资料) https://estradiol.city/@bachimusprime 封锁这个人. *This is a known pedophile* who I reported to police last year.
+        - paragraph [ref=f4e315]:
+          - img "melody goad's full confession video. in it, she describes the sexual crimes that she commits against children." [ref=f4e316]
+        - paragraph [ref=f4e317]: 🖼 melody goad's full confession video. in it, she describes the sexual crimes that she commits against children.
+        - paragraph [ref=f4e318]:
+          - text: 原文：
+          - link "https://mas.to/@libreleah/117736173870420606" [ref=f4e319] [cursor=pointer]:
+            - /url: https://mas.to/@libreleah/117736173870420606
+        - paragraph [ref=f4e320]: 推荐理由：画像相似度 0.93（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e321]:
+      - 'link "@Sixlfe@wxw.moe: 我他吗不中了有人在圣诞艺术集市上卖恋与深空周边" [ref=f4e322] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e323] [cursor=pointer]
+      - generic [ref=f4e324]: Sat, 05 Dec 2026 · home · score 0.8184
+      - generic [ref=f4e325]:
+        - paragraph [ref=f4e326]: 我他吗不中了有人在圣诞艺术集市上卖恋与深空周边
+        - paragraph [ref=f4e327]: （译）我没有在圣诞艺术集市里卖爱与深空周边的人吗?
+        - paragraph [ref=f4e328]:
+          - text: 原文：
+          - link "https://wxw.moe/@Sixlfe/117735557474713970" [ref=f4e329] [cursor=pointer]:
+            - /url: https://wxw.moe/@Sixlfe/117735557474713970
+        - paragraph [ref=f4e330]: 推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e331]:
+      - 'link "@tiefraum@wxw.moe: 不知道为啥版本更新之后玩zmd卡到爆炸" [ref=f4e332] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e333] [cursor=pointer]
+      - generic [ref=f4e334]: Sat, 05 Dec 2026 · home · score 0.7987
+      - generic [ref=f4e335]:
+        - paragraph [ref=f4e336]: 不知道为啥版本更新之后玩zmd卡到爆炸
+        - paragraph [ref=f4e337]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735325948810841" [ref=f4e338] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735325948810841
+        - paragraph [ref=f4e339]: 推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e340]:
+      - 'link "@Camille730N: #NowPlaying #DavidBowie #NationalBlueJeansDay 👖 https://op" [ref=f4e341] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e342] [cursor=pointer]
+      - generic [ref=f4e343]: Sat, 05 Dec 2026 · local · score 0.7744
+      - generic [ref=f4e344]:
+        - paragraph [ref=f4e345]: "#NowPlaying #DavidBowie #NationalBlueJeansDay 👖 https://open.spotify.com/track/5vrMM7hAZPQx9955euW6Jb?si=Za_khBksQ76cW7_KDpjIkg&utm_source=native-share-menu"
+        - paragraph [ref=f4e346]: "（译）现在正在玩#DavidBowie #NationalBlueJeansDay https://open.spotify.com/track/5vrMM7hAZPQx9955euW6Jb?si=Za_khBksQ76cW7_KDpjIkg&utm_source=native-share-menu"
+        - paragraph [ref=f4e347]:
+          - text: 原文：
+          - link "https://mas.to/@Camille730N/117736157375399053" [ref=f4e348] [cursor=pointer]:
+            - /url: https://mas.to/@Camille730N/117736157375399053
+        - paragraph [ref=f4e349]: 推荐理由：画像相似度 0.47 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e350]:
+      - 'link "@p_cmac: https://gtalisbon.vercel.app/" [ref=f4e351] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e352] [cursor=pointer]
+      - generic [ref=f4e353]: Sat, 05 Dec 2026 · local · score 0.4729
+      - generic [ref=f4e354]:
+        - paragraph [ref=f4e355]: https://gtalisbon.vercel.app/
+        - paragraph [ref=f4e356]: （译）其他国家和地区
+        - paragraph [ref=f4e357]:
+          - text: 原文：
+          - link "https://mas.to/@p_cmac/117736172201788900" [ref=f4e358] [cursor=pointer]:
+            - /url: https://mas.to/@p_cmac/117736172201788900
+        - paragraph [ref=f4e359]: 推荐理由：画像相似度 0.46 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e360]:
+      - 'link "@FAmmiranteTFJ@sportsbots.xyz: RE: https://ext.sportsbots.xyz/users/1705108944677425152/sta" [ref=f4e361] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e362] [cursor=pointer]
+      - generic [ref=f4e363]: Sat, 05 Dec 2026 · global · score 0.1174
+      - generic [ref=f4e364]:
+        - paragraph [ref=f4e365]: "RE: https://ext.sportsbots.xyz/users/1705108944677425152/statuses/2129341147462140084 THE RAINY DAY PARLAY BABYYY"
+        - paragraph [ref=f4e366]: "（译）其他国家: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国: 美国"
+        - paragraph [ref=f4e367]:
+          - text: 原文：
+          - link "https://twitter.com/FAmmiranteTFJ/status/2129349475739017490" [ref=f4e368] [cursor=pointer]:
+            - /url: https://twitter.com/FAmmiranteTFJ/status/2129349475739017490
+        - paragraph [ref=f4e369]: 推荐理由：画像相似度 0.43 · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e370]:
+      - 'link "@tzinacan: Uno, dos, tres, catorce!!" [ref=f4e371] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e372] [cursor=pointer]
+      - generic [ref=f4e373]: Sat, 05 Dec 2026 · local · score 0.0353
+      - generic [ref=f4e374]:
+        - paragraph [ref=f4e375]: Uno, dos, tres, catorce!!
+        - paragraph [ref=f4e376]: （译）一,两个,三个,十四!
+        - paragraph [ref=f4e377]:
+          - text: 原文：
+          - link "https://mas.to/@tzinacan/117736172924623813" [ref=f4e378] [cursor=pointer]:
+            - /url: https://mas.to/@tzinacan/117736172924623813
+        - paragraph [ref=f4e379]: 推荐理由：画像相似度 0.43 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e380]:
+      - 'link "@archenemy: me he hecho daño en un gemelo quitándome un calcetín. no seá" [ref=f4e381] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e382] [cursor=pointer]
+      - generic [ref=f4e383]: Sat, 05 Dec 2026 · local · score -0.0434
+      - generic [ref=f4e384]:
+        - paragraph [ref=f4e385]: me he hecho daño en un gemelo quitándome un calcetín. no seáis yo.
+        - paragraph [ref=f4e386]: （译）我在双胞胎上伤害自己,脱下一个子.
+        - paragraph [ref=f4e387]:
+          - text: 原文：
+          - link "https://mas.to/@archenemy/117736178163530574" [ref=f4e388] [cursor=pointer]:
+            - /url: https://mas.to/@archenemy/117736178163530574
+        - paragraph [ref=f4e389]: 推荐理由：画像相似度 0.43 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e390]:
+      - 'link "@nolabnoparty: [Blog Archive] VMware security advisory VMSA-2026-0006 Bro" [ref=f4e391] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e392] [cursor=pointer]
+      - generic [ref=f4e393]: Sat, 05 Dec 2026 · local · score -0.0453
+      - generic [ref=f4e394]:
+        - paragraph [ref=f4e395]: "[Blog Archive] VMware security advisory VMSA-2026-0006 Broadcom published VMware security advisory VMSA-2026-0006 addressing multiple vulnerabilities across several VMware products. The reported vulnerabilities impact the following platforms: VMware ESXi, #vCenter Server, Workstation, and Fusion VMware Cloud Foundation and vSphere Foundation Telco http://rviv.ly/Aobydv #esxi #securityadvisory #VMSA"
+        - paragraph [ref=f4e396]: "（译）广播公司发布了VMware安全咨询 VMSA-2026-0006 解决了多个VMware产品中的多个漏洞.报告的漏洞影响了以下平台:VMware ESXi, #vCenter Server,Workstation,以及Fusion VMware云基金会和vSphere基金会 Telco http://rviv.ly/Aobydv #esxi #securityadvisory #VMSA"
+        - paragraph [ref=f4e397]
+        - paragraph [ref=f4e399]:
+          - text: 原文：
+          - link "https://mas.to/@nolabnoparty/117736133956022107" [ref=f4e400] [cursor=pointer]:
+            - /url: https://mas.to/@nolabnoparty/117736133956022107
+        - paragraph [ref=f4e401]: 推荐理由：画像相似度 -0.05（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e402]:
+      - 'link "@baronvonj: Oh bollocks! The MNvSJ and HAMvMTL games are at the same tim" [ref=f4e403] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e404] [cursor=pointer]
+      - generic [ref=f4e405]: Sat, 05 Dec 2026 · local · score -0.1846
+      - generic [ref=f4e406]:
+        - paragraph [ref=f4e407]: "Oh bollocks! The MNvSJ and HAMvMTL games are at the same time tonight‽ #PWHL #HNOM"
+        - paragraph [ref=f4e408]: （译）,,今晚的MNvSJ和HAMvMTL比赛是同一时间
+        - paragraph [ref=f4e409]:
+          - text: 原文：
+          - link "https://mas.to/@baronvonj/117736105781103691" [ref=f4e410] [cursor=pointer]:
+            - /url: https://mas.to/@baronvonj/117736105781103691
+        - paragraph [ref=f4e411]: 推荐理由：画像相似度 0.42 · 来源 local · ♥1 ↻0
+    - listitem [ref=f4e412]:
+      - 'link "@tiefraum@wxw.moe: 到底哪里来的蚊子啊啊啊啊啊啊？？？" [ref=f4e413] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e414] [cursor=pointer]
+      - generic [ref=f4e415]: Sat, 05 Dec 2026 · home · score -0.2204
+      - generic [ref=f4e416]:
+        - paragraph [ref=f4e417]: 到底哪里来的蚊子啊啊啊啊啊啊？？？
+        - paragraph [ref=f4e418]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735913272560288" [ref=f4e419] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735913272560288
+        - paragraph [ref=f4e420]: 推荐理由：画像相似度 0.41 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e421]:
+      - 'link "@tiefraum@wxw.moe: 好饿 :blob_pensive:" [ref=f4e422] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e423] [cursor=pointer]
+      - generic [ref=f4e424]: Sat, 05 Dec 2026 · home · score 2.554
+      - generic [ref=f4e425]:
+        - paragraph [ref=f4e426]: "好饿 :blob_pensive:"
+        - paragraph [ref=f4e427]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735148161073246" [ref=f4e428] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735148161073246
+        - paragraph [ref=f4e429]: 推荐理由：画像相似度 0.58 · 来源 home · ♥3 ↻1
+    - listitem [ref=f4e430]:
+      - 'link "@lethalbit@chaos.social: mods, cat that girl" [ref=f4e431] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e432] [cursor=pointer]
+      - generic [ref=f4e433]: Sat, 05 Dec 2026 · home · score 2.0118
+      - generic [ref=f4e434]:
+        - paragraph [ref=f4e435]: mods, cat that girl
+        - paragraph [ref=f4e436]: （译）,把那个女孩了
+        - paragraph [ref=f4e437]:
+          - text: 原文：
+          - link "https://chaos.social/@lethalbit/117735317291785664" [ref=f4e438] [cursor=pointer]:
+            - /url: https://chaos.social/@lethalbit/117735317291785664
+        - paragraph [ref=f4e439]: 推荐理由：画像相似度 0.55 · 来源 home · ♥0 ↻2
+    - listitem [ref=f4e440]:
+      - 'link "@sarini@pari.cafe: 吃人" [ref=f4e441] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e442] [cursor=pointer]
+      - generic [ref=f4e443]: Sat, 05 Dec 2026 · home · score 1.9917
+      - generic [ref=f4e444]:
+        - paragraph [ref=f4e445]: 吃人
+        - paragraph [ref=f4e446]:
+          - text: 原文：
+          - link "https://pari.cafe/notes/auea6ogezj282dx8" [ref=f4e447] [cursor=pointer]:
+            - /url: https://pari.cafe/notes/auea6ogezj282dx8
+        - paragraph [ref=f4e448]: 推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e449]:
+      - 'link "@TinyPettingZoo: ╪═╪═╪═╪═╪═╪═╪═╪ 🐇 🐑 🐑 🐇 🐇 🐇 🐑" [ref=f4e450] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e451] [cursor=pointer]
+      - generic [ref=f4e452]: Sat, 05 Dec 2026 · local · score 1.7753
+      - generic [ref=f4e453]:
+        - paragraph [ref=f4e454]: ╪═╪═╪═╪═╪═╪═╪═╪ 🐇 🐑 🐑 🐇 🐇 🐇 🐑 ╪═╪═╪═╪═╪═╪═╪═╪
+        - paragraph [ref=f4e455]:
+          - text: 原文：
+          - link "https://mas.to/@TinyPettingZoo/117736149634278957" [ref=f4e456] [cursor=pointer]:
+            - /url: https://mas.to/@TinyPettingZoo/117736149634278957
+        - paragraph [ref=f4e457]: 推荐理由：画像相似度 0.53 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e458]:
+      - 'link "@trendsbot: GL.iNet admits using reverse shells on routers during breach" [ref=f4e459] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e460] [cursor=pointer]
+      - generic [ref=f4e461]: Sat, 05 Dec 2026 · local · score 1.6421
+      - generic [ref=f4e462]:
+        - paragraph [ref=f4e463]: "GL.iNet admits using reverse shells on routers during breach response https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/ GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious. --- 46 uses from 41 accounts #toplink"
+        - paragraph [ref=f4e464]: （译）GL.iNet承认在违规响应期间在路由器上使用反向子. GL.iNet确认在11月响应违规安全事件时,它启动了客户路由器的反向子连接,使用了IP地址安全研究人员此前标记为可疑的IP地址.
+        - paragraph [ref=f4e465]:
+          - text: 原文：
+          - link "https://mas.to/@trendsbot/117736131522066818" [ref=f4e466] [cursor=pointer]:
+            - /url: https://mas.to/@trendsbot/117736131522066818
+        - paragraph [ref=f4e467]: 推荐理由：画像相似度 0.52 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e468]:
+      - 'link "@osanai@misskey.io: #人生が嫌になったら猫を貼る" [ref=f4e469] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e470] [cursor=pointer]
+      - generic [ref=f4e471]: Sat, 05 Dec 2026 · home · score 1.5749
+      - generic [ref=f4e472]:
+        - paragraph [ref=f4e473]: "#人生が嫌になったら猫を貼る"
+        - paragraph [ref=f4e474]
+        - paragraph [ref=f4e476]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueaftunfjkn310a" [ref=f4e477] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueaftunfjkn310a
+        - paragraph [ref=f4e478]: 推荐理由：画像相似度 1.57（文本+图） · 来源 home · ♥0 ↻1
+    - listitem [ref=f4e479]:
+      - 'link "@Gee@m.otter.homes: 但看了两个视频之后我又理解了为啥别人反应那么大的原因了 确实观感不好 本来在网上说话就mean 然后长得不好看（介于谢娜" [ref=f4e480] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e481] [cursor=pointer]
+      - generic [ref=f4e482]: Sat, 05 Dec 2026 · home · score 1.4159
+      - generic [ref=f4e483]:
+        - paragraph [ref=f4e484]: 但看了两个视频之后我又理解了为啥别人反应那么大的原因了 确实观感不好 本来在网上说话就mean 然后长得不好看（介于谢娜和娜艺娜之间）又特别有攻击性 虽然这么说会显得有点离谱但是她但凡长得好看点柔和点说话的口音语气啥的没有这么难听而且也不要一直让人感觉在透过屏幕霸凌观众（参考赵露思 动不动瞪一下眼睛翻一下白眼做出讥笑的表情）之类的 观众反感未必有这么强 纯是让人们想到了自己遇到过的这种人然后一个劲儿在这个人身上表达对过往这类人的不满了…好吧
+        - paragraph [ref=f4e485]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735039361782549" [ref=f4e486] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735039361782549
+        - paragraph [ref=f4e487]: 推荐理由：画像相似度 0.51 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e488]:
+      - 'link "@stevemorton: Highlights for November 2026 https://philofaxy.blogspot.com/" [ref=f4e489] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e490] [cursor=pointer]
+      - generic [ref=f4e491]: Sat, 05 Dec 2026 · local · score 1.3139
+      - generic [ref=f4e492]:
+        - paragraph [ref=f4e493]: Highlights for November 2026 https://philofaxy.blogspot.com/2026/12/highlights-for-november-2026.html
+        - paragraph [ref=f4e494]: （译）关于"新年"的重要内容
+        - paragraph [ref=f4e495]:
+          - text: 原文：
+          - link "https://mas.to/@stevemorton/117736131881095552" [ref=f4e496] [cursor=pointer]:
+            - /url: https://mas.to/@stevemorton/117736131881095552
+        - paragraph [ref=f4e497]: 推荐理由：画像相似度 0.50 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e498]:
+      - 'link "@grim_fandango: A new service has been recovered by angrylion2008: ARD from" [ref=f4e499] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e500] [cursor=pointer]
+      - generic [ref=f4e501]: Sat, 05 Dec 2026 · local · score 1.0678
+      - generic [ref=f4e502]:
+        - paragraph [ref=f4e503]: "A new service has been recovered by angrylion2008: ARD from 15 August 1991 18:11 https://www.teletextarchive.com/Pages/List/5684"
+        - paragraph [ref=f4e504]: （译）果电脑系统已恢复了新的服务:ARD从1991年8月15日 18:11 https://www.teletextarchive.com/Pages/List/5684
+        - paragraph [ref=f4e505]
+        - paragraph [ref=f4e507]:
+          - text: 原文：
+          - link "https://mas.to/@grim_fandango/117736067615348105" [ref=f4e508] [cursor=pointer]:
+            - /url: https://mas.to/@grim_fandango/117736067615348105
+        - paragraph [ref=f4e509]: 推荐理由：画像相似度 1.07（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e510]:
+      - 'link "@Gee@m.otter.homes: 关于[具体领域]的请教｜来自[姓名]： [老师/前辈]您好： 冒昧给您写这封邮件，希望没有打扰到您。 这次联系您，" [ref=f4e511] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e512] [cursor=pointer]
+      - generic [ref=f4e513]: Sat, 05 Dec 2026 · home · score 0.8635
+      - generic [ref=f4e514]:
+        - paragraph [ref=f4e515]: 关于[具体领域]的请教｜来自[姓名]： [老师/前辈]您好： 冒昧给您写这封邮件，希望没有打扰到您。 这次联系您，其实也是因为过往从您的作品、分享以及相关经历中获得了不少启发。最初是在[具体时间/场合]接触到您参与的[作品/项目/研究]，当时其中关于[具体内容]的部分就给我留下了很深的印象。后来也陆续关注了您在[其他项目/领域]中的实践，尤其是您在[具体方面]所展现出的专业能力和思考方式，正是通过这些接触，我逐渐明确了自己希望继续学习和探索的方向。 您在分享专业经验时的方式，无论是对[具体问题]的分析，还是对一些行业经验和实际工作的介绍，也都让我觉得受益匪浅。相比通过网络搜索了解一个领域的基本情况，这些来自实际经验的思考也让我对其中的具体工作和发展方向有了更确切的理解。 目前我正在尝试朝着[具体方向]继续学习和发展，在这个过程中逐渐产生了一些自己的想法，同时也遇到了一些尚未理清的问题。想到此前许多人都从您的分享和实践中获得过很多启发，我也希望自己可以像大家一样有机会听听您对于这些问题的看法。 简单介绍一下我自己：我是[学校][专业]的[年级]学生[姓名]，目前对[具体领域/方向]比较感兴趣，也一直在尝试通过课程学习、个人项目等方式积累相关经验。目前我正在[介绍自己的学习或实践情况]，此前也参与过[相关项目/实习/活动]，主要负责[具体内容]，取得了[成果]。 最近我也在尝试[具体行动]，希望有机会进一步了解[具体领域]的实际工作方式，虽然目前积累的经验还比较有限，但我依然期待能在这个领域继续深入学习。 在这个过程中，我遇到了一个一直比较困惑的问题：[具体问题]。 此前我也尝试过[自己做过的努力]，并参考了[相关资料/案例/实践经验]，但对于[具体瓶颈]仍然没有形成特别清晰的思路。 了解到您在[具体方向]有丰富的实践经验，尤其是您此前在[具体项目/工作]中对[具体问题]的处理方式给我留下了很深的印象，因此特别希望能向您请教： 对于我目前遇到的这个问题，您会建议从哪些角度进一步思考？ 如果是您来处理，通常会优先考虑哪些因素？ 随信附上我的[个人简历/作品集/研究计划/相关材料]，烦请您不吝指点。 再次感谢您的时间与帮助！ 祝工作顺利，万事顺遂！ [姓名] [学校及专业] [联系方式] [作品集/个人主页]
+        - paragraph [ref=f4e516]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735441089859550" [ref=f4e517] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735441089859550
+        - paragraph [ref=f4e518]: 推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e519]:
+      - 'link "@tiefraum@wxw.moe: 《相见欢》里说，无悲则无喜，没有生命逝去时的悲哀，又何来生命降生时的喜悦？没有分别时的不舍，又何来相见时的欢欣？原来世上" [ref=f4e520] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e521] [cursor=pointer]
+      - generic [ref=f4e522]: Sat, 05 Dec 2026 · home · score 0.8412
+      - generic [ref=f4e523]:
+        - paragraph [ref=f4e524]: 《相见欢》里说，无悲则无喜，没有生命逝去时的悲哀，又何来生命降生时的喜悦？没有分别时的不舍，又何来相见时的欢欣？原来世上万般滋味，都是从这一味“缺憾”开始的。 但是我觉得，生活中的痛苦更像是我之前读过的一个寓言故事里的黄连口服片，无论和多么浓的糖水蜂蜜搅和到一起，入嘴的滋味依旧是苦到发指的，不会被中和的，甚至让蜂蜜的味道都不那么美妙的
+        - paragraph [ref=f4e525]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735272045699396" [ref=f4e526] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735272045699396
+        - paragraph [ref=f4e527]: 推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e528]:
+      - 'link "@Ljhdhduuuuu@wxw.moe: @tiefraum" [ref=f4e529] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e530] [cursor=pointer]
+      - generic [ref=f4e531]: Sat, 05 Dec 2026 · home · score 0.8146
+      - generic [ref=f4e532]:
+        - paragraph [ref=f4e533]: "@tiefraum"
+        - paragraph [ref=f4e534]
+        - paragraph [ref=f4e536]:
+          - text: 原文：
+          - link "https://wxw.moe/@Ljhdhduuuuu/117735100660839051" [ref=f4e537] [cursor=pointer]:
+            - /url: https://wxw.moe/@Ljhdhduuuuu/117735100660839051
+        - paragraph [ref=f4e538]: 推荐理由：画像相似度 0.81（文本+图） · 来源 home · ♥0 ↻2
+    - listitem [ref=f4e539]:
+      - 'link "@osanai@misskey.io: :blobcrab2_run::left_side_balloon_with_tail::h_sasete_i" [ref=f4e540] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e541] [cursor=pointer]
+      - generic [ref=f4e542]: Sat, 05 Dec 2026 · home · score 0.7423
+      - generic [ref=f4e543]:
+        - paragraph [ref=f4e544]: ":blobcrab2_run::left_side_balloon_with_tail::h_sasete_itadaku:"
+        - paragraph [ref=f4e545]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueahps5ty5030pj" [ref=f4e546] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueahps5ty5030pj
+        - paragraph [ref=f4e547]: 推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e548]:
+      - 'link "@hn250@social.lansky.name: Joint statement from Anthropic and OpenAI on recent advances" [ref=f4e549] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e550] [cursor=pointer]
+      - generic [ref=f4e551]: Sat, 05 Dec 2026 · home · score 0.6123
+      - generic [ref=f4e552]:
+        - paragraph [ref=f4e553]: "Joint statement from Anthropic and OpenAI on recent advances in cryptography Link: https://www.anthropic.com/news/joint-statement-cryptography Discussion: https://news.ycombinator.com/item?id=50775641"
+        - paragraph [ref=f4e554]: （译）关于加密技术近期进展的安特罗皮克和OpenAI联合声明 链接:https://www.anthropic.com/news/joint-statement-cryptography讨论:https://news.ycombinator.com/item?id=50775641
+        - paragraph [ref=f4e555]:
+          - text: 原文：
+          - link "https://social.lansky.name/@hn250/117735221327260967" [ref=f4e556] [cursor=pointer]:
+            - /url: https://social.lansky.name/@hn250/117735221327260967
+        - paragraph [ref=f4e557]: 推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e558]:
+      - 'link "@Aaron_David@universeodon.com: (图片)" [ref=f4e559] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e560] [cursor=pointer]
+      - generic [ref=f4e561]: Sat, 05 Dec 2026 · global · score 0.2649
+      - generic [ref=f4e562]:
+        - paragraph
+        - paragraph [ref=f4e563]
+        - paragraph [ref=f4e565]:
+          - text: 原文：
+          - link "https://universeodon.com/@Aaron_David/117736154253186590" [ref=f4e566] [cursor=pointer]:
+            - /url: https://universeodon.com/@Aaron_David/117736154253186590
+        - paragraph [ref=f4e567]: 推荐理由：画像相似度 0.26（图） · 来源 global · ♥0 ↻1
+    - listitem [ref=f4e568]:
+      - 'link "@shiroyama_ab@misskey.io: :_he2::roudou_wo_kaisi::_he2:" [ref=f4e569] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e570] [cursor=pointer]
+      - generic [ref=f4e571]: Sat, 05 Dec 2026 · home · score 0.2538
+      - generic [ref=f4e572]:
+        - paragraph [ref=f4e573]: ":_he2::roudou_wo_kaisi::_he2:"
+        - paragraph [ref=f4e574]:
+          - text: 原文：
+          - link "https://misskey.io/notes/auekn5dnfjkn3sg7" [ref=f4e575] [cursor=pointer]:
+            - /url: https://misskey.io/notes/auekn5dnfjkn3sg7
+        - paragraph [ref=f4e576]: 推荐理由：画像相似度 0.44 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e577]:
+      - 'link "@alojapan@channels.im: https://www.alojapan.com/1573690/traffic-restrictions-schedu" [ref=f4e578] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e579] [cursor=pointer]
+      - generic [ref=f4e580]: Sat, 05 Dec 2026 · global · score 0.2138
+      - generic [ref=f4e581]:
+        - paragraph [ref=f4e582]: "https://www.alojapan.com/1573690/traffic-restrictions-scheduled-for-dec-6-naha-marathon/ Traffic restrictions scheduled for Dec. 6 Naha Marathon #EventsInOkinawa #MarathonInOkinawa #NahaCity #NahaMarathon #NahaMilitaryPort #news #Okinawa #OkinawaMainIsland #OkinawaNews #OkinwaTraffic #OunoyamaAthleticField #RunningEvents #RunningEventsInOkinawa #TrafficRestrictions #沖縄 With the annual Naha Marathon taking place Sunday, Dec. 6, traffic restrictions will be in place on that day in the southern parts of Okinawa’s main island. Runne"
+        - paragraph [ref=f4e583]: "（译）交通限制计划于12月6日纳哈马拉松 #活动在纳哈马拉松 #活动在纳哈马拉松 #城市 #纳哈马拉松 #军事港口 #新闻 #纳哈马拉松 #大岛 #大岛新闻 #大岛交通 #大岛运行活动 #大岛运行活动 #大陆运行活动 #大陆运行活动 #大陆运行活动 #大陆运行限制 #大陆运行活动"
+        - paragraph [ref=f4e584]:
+          - img "Traffic restrictions scheduled for Dec. 6 Naha Marathon" [ref=f4e585]
+        - paragraph [ref=f4e586]: 🖼 Traffic restrictions scheduled for Dec. 6 Naha Marathon
+        - paragraph [ref=f4e587]:
+          - text: 原文：
+          - link "https://channels.im/@alojapan/117736154473125163" [ref=f4e588] [cursor=pointer]:
+            - /url: https://channels.im/@alojapan/117736154473125163
+        - paragraph [ref=f4e589]: 推荐理由：画像相似度 0.21（文本+图） · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e590]:
+      - 'link "@Aaron_David@universeodon.com: (图片)" [ref=f4e591] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e592] [cursor=pointer]
+      - generic [ref=f4e593]: Sat, 05 Dec 2026 · global · score 0.0502
+      - generic [ref=f4e594]:
+        - paragraph
+        - paragraph [ref=f4e595]
+        - paragraph [ref=f4e597]:
+          - text: 原文：
+          - link "https://universeodon.com/@Aaron_David/117736153831215022" [ref=f4e598] [cursor=pointer]:
+            - /url: https://universeodon.com/@Aaron_David/117736153831215022
+        - paragraph [ref=f4e599]: 推荐理由：画像相似度 0.05（图） · 来源 global · ♥0 ↻1
+    - listitem [ref=f4e600]:
+      - 'link "@palimpsestebot@mastodon.social: My sweetheart''s bright as the rising sun, And cold as the w" [ref=f4e601] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e602] [cursor=pointer]
+      - generic [ref=f4e603]: Sat, 05 Dec 2026 · home · score -0.0081
+      - generic [ref=f4e604]:
+        - paragraph [ref=f4e605]: "My sweetheart's bright as the rising sun, And cold as the waning moon; And hard as the stones in the water-course 'Neath the dust and glare of noon. Then a health to the glittering gold! A health to the wealth untold! A health, my lads, to the fairest of maids, A health to the glittering gold! — Edward Heath Crouch https://palimpseste.vercel.app/#text/8e53c749-5697-4a96-b755-bb3a32e7202f #nature #bookstodon #books #literature"
+        - paragraph [ref=f4e606]: （译）我的亲爱的光是如日出的太阳,和寒冷的月亮;和硬的石头在水道的尘埃和午夜的光.然后健康的闪的黄金!健康的财富!健康的,我的男孩,最美丽的女仆,健康的闪的黄金!
+        - paragraph [ref=f4e607]:
+          - text: 原文：
+          - link "https://mastodon.social/@palimpsestebot/117735371961344776" [ref=f4e608] [cursor=pointer]:
+            - /url: https://mastodon.social/@palimpsestebot/117735371961344776
+        - paragraph [ref=f4e609]: 推荐理由：画像相似度 0.42 · 来源 home · ♥0 ↻2
+    - listitem [ref=f4e610]:
+      - 'link "@lethalbit@chaos.social: semi-related" [ref=f4e611] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e612] [cursor=pointer]
+      - generic [ref=f4e613]: Sat, 05 Dec 2026 · home · score -0.0523
+      - generic [ref=f4e614]:
+        - paragraph [ref=f4e615]: semi-related
+        - paragraph [ref=f4e616]: （译）半相关性
+        - paragraph [ref=f4e617]:
+          - 'img "a screenshot of Konsole, showing a shell prompt of `(~) ozen λ ` with the command `cat girl`. After it, is a large ansi art image of the :aki_peek: sticker, which is a drawing of my vtuber model peeking out from behind something with little colored flowers floating around. The colors are very posterized and aliased" [ref=f4e618]'
+        - paragraph [ref=f4e619]: "🖼 a screenshot of Konsole, showing a shell prompt of `(~) ozen λ ` with the command `cat girl`. After it, is a large ansi art image of the :aki_peek: sticker, which is a drawing of my vtuber model peeking out from behind something with little colored flowers floating around. The colors are very posterized and aliased"
+        - paragraph [ref=f4e620]:
+          - text: 原文：
+          - link "https://chaos.social/@lethalbit/117735446022073430" [ref=f4e621] [cursor=pointer]:
+            - /url: https://chaos.social/@lethalbit/117735446022073430
+        - paragraph [ref=f4e622]: 推荐理由：画像相似度 -0.05（文本+图） · 来源 home · ♥0 ↻1
+    - listitem [ref=f4e623]:
+      - 'link "@EmojiAquarium: 🐠 🐟 🦐 🦐 🌿🌾 🌱🌱🌱" [ref=f4e624] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e625] [cursor=pointer]
+      - generic [ref=f4e626]: Sat, 05 Dec 2026 · local · score 2.8277
+      - generic [ref=f4e627]:
+        - paragraph [ref=f4e628]: 🐠 🐟 🦐 🦐 🌿🌾 🌱🌱🌱
+        - paragraph [ref=f4e629]:
+          - text: 原文：
+          - link "https://mas.to/@EmojiAquarium/117736080306296219" [ref=f4e630] [cursor=pointer]:
+            - /url: https://mas.to/@EmojiAquarium/117736080306296219
+        - paragraph [ref=f4e631]: 推荐理由：画像相似度 0.55 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e632]:
+      - 'link "@Colon_BR@misskey.io: おはいよ〜〜" [ref=f4e633] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e634] [cursor=pointer]
+      - generic [ref=f4e635]: Sat, 05 Dec 2026 · home · score 2.4932
+      - generic [ref=f4e636]:
+        - paragraph [ref=f4e637]: おはいよ〜〜
+        - paragraph [ref=f4e638]:
+          - text: 原文：
+          - link "https://misskey.io/notes/auekau2rty503qja" [ref=f4e639] [cursor=pointer]:
+            - /url: https://misskey.io/notes/auekau2rty503qja
+        - paragraph [ref=f4e640]: 推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e641]:
+      - 'link "@Language_Garage@mastodon.social: この季節を楽しんでください！ Kono kisetsu o tanoshinde kudasai. Enjoy this" [ref=f4e642] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e643] [cursor=pointer]
+      - generic [ref=f4e644]: Sat, 05 Dec 2026 · global · score 2.0538
+      - generic [ref=f4e645]:
+        - paragraph [ref=f4e646]: "この季節を楽しんでください！ Kono kisetsu o tanoshinde kudasai. Enjoy this time of year! #Christmas #holidays in #Japanese #LearnJapanese #languages. Visit us to learn more. https://thelanguagegarage.com/the-holiday-season-in-japanese/"
+        - paragraph [ref=f4e647]: "（译）喜欢这个季节! Kono kisetsu o tanoshinde kudasai. 享受这个年份! #圣诞节 #日本语假期 #日本语学习 #语言. 访问我们了解更多. https://thelanguagegarage.com/the-holiday-season-in-Japanese/"
+        - paragraph [ref=f4e648]:
+          - text: 原文：
+          - link "https://mastodon.social/@Language_Garage/117736124161022034" [ref=f4e649] [cursor=pointer]:
+            - /url: https://mastodon.social/@Language_Garage/117736124161022034
+        - paragraph [ref=f4e650]: 推荐理由：画像相似度 0.52 · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e651]:
+      - 'link "@ReaganRidley: Hah! Nice try! Unlike you, I wasn''t born yesterday. I''m keep" [ref=f4e652] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e653] [cursor=pointer]
+      - generic [ref=f4e654]: Sat, 05 Dec 2026 · local · score 1.6375
+      - generic [ref=f4e655]:
+        - paragraph [ref=f4e656]: Hah! Nice try! Unlike you, I wasn't born yesterday. I'm keeping you alive to study you, not start World War III
+        - paragraph [ref=f4e657]: （译）哈!好尝试!我不像你,我不是昨天出生.我留下你活着来研究你,而不是开始第三次世界大战.
+        - paragraph [ref=f4e658]:
+          - text: 原文：
+          - link "https://mas.to/@ReaganRidley/117736076714725038" [ref=f4e659] [cursor=pointer]:
+            - /url: https://mas.to/@ReaganRidley/117736076714725038
+        - paragraph [ref=f4e660]: 推荐理由：画像相似度 0.50 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e661]:
+      - 'link "@theidentgallery: 🔴 NEW — GOLD : Christmas 2010 to 2012 Trailer graphics https" [ref=f4e662] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e663] [cursor=pointer]
+      - generic [ref=f4e664]: Sat, 05 Dec 2026 · local · score 1.549
+      - generic [ref=f4e665]:
+        - paragraph [ref=f4e666]: "🔴 NEW — GOLD : Christmas 2010 to 2012 Trailer graphics https://theident.gallery/player.php/GOLD-VIDEO-2010-BB-TRAILER-1-041210 For more updates visit https://tvpres.com #TVPresentation #TVPres #TV #idents #GOLD #trailer"
+        - paragraph [ref=f4e667]: "（译）🔴 NEW GOLD:圣诞节2010年至2012年 预告片图片 https://theident.gallery/player.php/GOLD-VIDEO-2010-BB-TRAILER-1-041210 更多更新请访问 https://tvpres.com #TVPresentation #TVPres #TVincidents #GOLD #trailer"
+        - paragraph [ref=f4e668]:
+          - text: 原文：
+          - link "https://mas.to/@theidentgallery/117736070633924842" [ref=f4e669] [cursor=pointer]:
+            - /url: https://mas.to/@theidentgallery/117736070633924842
+        - paragraph [ref=f4e670]: 推荐理由：画像相似度 0.49 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e671]:
+      - 'link "@baronvonj: Got all my #YuleBock making supplies ready to go. Need to so" [ref=f4e672] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e673] [cursor=pointer]
+      - generic [ref=f4e674]: Sat, 05 Dec 2026 · local · score 1.5083
+      - generic [ref=f4e675]:
+        - paragraph [ref=f4e676]: "Got all my #YuleBock making supplies ready to go. Need to soak the wheat still but this might finally be the year I get this done on #KrampusNacht"
+        - paragraph [ref=f4e677]: "（译）我已经准备好了所有的 #YuleBock制作供应,我还需要小麦,但这可能是我在 #KrampusNacht完成这一年"
+        - paragraph [ref=f4e678]:
+          - img "A messy art supply table. On top of it all is a roll of red ribbon, some rafia ribbon, and a wheat bunch." [ref=f4e679]
+        - paragraph [ref=f4e680]: 🖼 A messy art supply table. On top of it all is a roll of red ribbon, some rafia ribbon, and a wheat bunch.
+        - paragraph [ref=f4e681]:
+          - text: 原文：
+          - link "https://mas.to/@baronvonj/117736079149967683" [ref=f4e682] [cursor=pointer]:
+            - /url: https://mas.to/@baronvonj/117736079149967683
+        - paragraph [ref=f4e683]: 推荐理由：画像相似度 1.51（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e684]:
+      - 'link "@grim_fandango: A new service has been recovered by angrylion2008: ORF2 (FS2" [ref=f4e685] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e686] [cursor=pointer]
+      - generic [ref=f4e687]: Sat, 05 Dec 2026 · local · score 1.0189
+      - generic [ref=f4e688]:
+        - paragraph [ref=f4e689]: "A new service has been recovered by angrylion2008: ORF2 (FS2) from 09 January 2003 14:35 https://www.teletextarchive.com/Pages/List/5817"
+        - paragraph [ref=f4e690]: （译）已恢复了一个新的服务:ORF2 (FS2) 从2003年1月09日 14:35 https://www.teletextarchive.com/Pages/List/5817
+        - paragraph [ref=f4e691]
+        - paragraph [ref=f4e693]:
+          - text: 原文：
+          - link "https://mas.to/@grim_fandango/117736071017586801" [ref=f4e694] [cursor=pointer]:
+            - /url: https://mas.to/@grim_fandango/117736071017586801
+        - paragraph [ref=f4e695]: 推荐理由：画像相似度 1.02（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e696]:
+      - 'link "@grim_fandango: A new service has been recovered by angrylion2008: ORF1 (FS1" [ref=f4e697] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e698] [cursor=pointer]
+      - generic [ref=f4e699]: Sat, 05 Dec 2026 · local · score 0.7477
+      - generic [ref=f4e700]:
+        - paragraph [ref=f4e701]: "A new service has been recovered by angrylion2008: ORF1 (FS1) from 06 May 2007 20:10 https://www.teletextarchive.com/Pages/List/5747"
+        - paragraph [ref=f4e702]: （译）已恢复了 angrylion2008的新服务:ORF1 (FS1) 从2007年5月6日20:10 https://www.teletextarchive.com/Pages/List/5747
+        - paragraph [ref=f4e703]
+        - paragraph [ref=f4e705]:
+          - text: 原文：
+          - link "https://mas.to/@grim_fandango/117736069094974884" [ref=f4e706] [cursor=pointer]:
+            - /url: https://mas.to/@grim_fandango/117736069094974884
+        - paragraph [ref=f4e707]: 推荐理由：画像相似度 0.75（文本+图） · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e708]:
+      - 'link "@damxspa: 209 Short Video Pokemon Pokopia DLC Cuenca Coralina Bubbly B" [ref=f4e709] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e710] [cursor=pointer]
+      - generic [ref=f4e711]: Sat, 05 Dec 2026 · local · score 0.6365
+      - generic [ref=f4e712]:
+        - paragraph [ref=f4e713]: 209 Short Video Pokemon Pokopia DLC Cuenca Coralina Bubbly Basin ぽこ あ ポケモン ブクブクうみぞこの街 Spanish Text https://www.youtube.com/watch?v=94InsXUYvuQ
+        - paragraph [ref=f4e714]: （译）209 短视频 波克蒙Pokopia DLC 珊瑚礁泡盆地 ぽこ あ ポケモン ブクブクうみぞこの街 西班牙文
+        - paragraph [ref=f4e715]:
+          - text: 原文：
+          - link "https://mas.to/@damxspa/117736083972355860" [ref=f4e716] [cursor=pointer]:
+            - /url: https://mas.to/@damxspa/117736083972355860
+        - paragraph [ref=f4e717]: 推荐理由：画像相似度 0.45 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e718]:
+      - 'link "@derkoerper: (图片)" [ref=f4e719] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e720] [cursor=pointer]
+      - generic [ref=f4e721]: Sat, 05 Dec 2026 · home · score 0.6183
+      - generic [ref=f4e722]:
+        - paragraph
+        - paragraph [ref=f4e723]:
+          - 'img "Webcam-Bild mit dem Untertitel: Der Körper bedeutet Nahrung für jeden in der Gruppe." [ref=f4e724]'
+        - paragraph [ref=f4e725]: "🖼 Webcam-Bild mit dem Untertitel: Der Körper bedeutet Nahrung für jeden in der Gruppe."
+        - paragraph [ref=f4e726]:
+          - text: 原文：
+          - link "https://mas.to/@derkoerper/117735477183727861" [ref=f4e727] [cursor=pointer]:
+            - /url: https://mas.to/@derkoerper/117735477183727861
+        - paragraph [ref=f4e728]: 推荐理由：画像相似度 0.62（图） · 来源 home · ♥4 ↻0
+    - listitem [ref=f4e729]:
+      - 'link "@jihyn@bark.lgbt: Did you know that I''m easily resizable and you can just take" [ref=f4e730] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e731] [cursor=pointer]
+      - generic [ref=f4e732]: Sat, 05 Dec 2026 · global · score 0.596
+      - generic [ref=f4e733]:
+        - paragraph [ref=f4e734]: Did you know that I'm easily resizable and you can just take me home and put me in a cage
+        - paragraph [ref=f4e735]: （译）你知道我很容易变大,你可以把我带回家,把我放进一个子里.
+        - paragraph [ref=f4e736]:
+          - text: 原文：
+          - link "https://bark.lgbt/@jihyn/117736124053401003" [ref=f4e737] [cursor=pointer]:
+            - /url: https://bark.lgbt/@jihyn/117736124053401003
+        - paragraph [ref=f4e738]: 推荐理由：画像相似度 0.45 · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e739]:
+      - 'link "@mauve@mastodon.mauve.moe: I''m the kind of person that looks both ways on a one way roa" [ref=f4e740] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e741] [cursor=pointer]
+      - generic [ref=f4e742]: Sat, 05 Dec 2026 · home · score 0.5045
+      - generic [ref=f4e743]:
+        - paragraph [ref=f4e744]: I'm the kind of person that looks both ways on a one way road.
+        - paragraph [ref=f4e745]: （译）我是看两方向的,一路上看两方向的人.
+        - paragraph [ref=f4e746]:
+          - text: 原文：
+          - link "https://mastodon.mauve.moe/@mauve/117736039505385730" [ref=f4e747] [cursor=pointer]:
+            - /url: https://mastodon.mauve.moe/@mauve/117736039505385730
+        - paragraph [ref=f4e748]: 推荐理由：画像相似度 0.44 · 来源 home · ♥0 ↻1
+    - listitem [ref=f4e749]:
+      - 'link "@janetlogan: The Terrible Very Bad Two Weeks The last two weeks have bee" [ref=f4e750] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e751] [cursor=pointer]
+      - generic [ref=f4e752]: Sat, 05 Dec 2026 · local · score 0.4986
+      - generic [ref=f4e753]:
+        - paragraph [ref=f4e754]: The Terrible Very Bad Two Weeks The last two weeks have been rough for Jenni and I. She's been quite ill, and is facing a significant recovery period. I'll let her tell you in her own words what's been going on. http://janetannelogan.com/2026/12/05/the-terrible-very-bad-two-weeks/
+        - paragraph [ref=f4e755]: （译）过去两周对詹妮和我来说是艰难的.她已经非常生病,并且正在面临着一个显著的恢复期.
+        - paragraph [ref=f4e756]:
+          - text: 原文：
+          - link "https://mas.to/@janetlogan/117736113768722359" [ref=f4e757] [cursor=pointer]:
+            - /url: https://mas.to/@janetlogan/117736113768722359
+        - paragraph [ref=f4e758]: 推荐理由：画像相似度 0.44 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e759]:
+      - 'link "@lethalbit@chaos.social: did you know: nya" [ref=f4e760] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e761] [cursor=pointer]
+      - generic [ref=f4e762]: Sat, 05 Dec 2026 · home · score 0.451
+      - generic [ref=f4e763]:
+        - paragraph [ref=f4e764]: "did you know: nya"
+        - paragraph [ref=f4e765]: （译）你知道吗?
+        - paragraph [ref=f4e766]:
+          - text: 原文：
+          - link "https://chaos.social/@lethalbit/117735191678865891" [ref=f4e767] [cursor=pointer]:
+            - /url: https://chaos.social/@lethalbit/117735191678865891
+        - paragraph [ref=f4e768]: 推荐理由：画像相似度 0.44 · 来源 home · ♥0 ↻1
+    - listitem [ref=f4e769]:
+      - 'link "@derkoerper: (图片)" [ref=f4e770] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e771] [cursor=pointer]
+      - generic [ref=f4e772]: Sat, 05 Dec 2026 · home · score 0.4376
+      - generic [ref=f4e773]:
+        - paragraph
+        - paragraph [ref=f4e774]:
+          - 'img "Webcam-Bild mit dem Untertitel: Der Körper produziert um die 20-25 Mikrogramm T3 täglich." [ref=f4e775]'
+        - paragraph [ref=f4e776]: "🖼 Webcam-Bild mit dem Untertitel: Der Körper produziert um die 20-25 Mikrogramm T3 täglich."
+        - paragraph [ref=f4e777]:
+          - text: 原文：
+          - link "https://mas.to/@derkoerper/117735005396921846" [ref=f4e778] [cursor=pointer]:
+            - /url: https://mas.to/@derkoerper/117735005396921846
+        - paragraph [ref=f4e779]: 推荐理由：画像相似度 0.44（图） · 来源 home · ♥1 ↻0
+    - listitem [ref=f4e780]:
+      - 'link "@rappet@social.rappet.xyz: OH: \"Paw Patrol ist da drüben\" #c4leaks" [ref=f4e781] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e782] [cursor=pointer]
+      - generic [ref=f4e783]: Sat, 05 Dec 2026 · home · score 0.2781
+      - generic [ref=f4e784]:
+        - paragraph [ref=f4e785]: "OH: \"Paw Patrol ist da drüben\" #c4leaks"
+        - paragraph [ref=f4e786]: （译）,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+        - paragraph [ref=f4e787]:
+          - text: 原文：
+          - link "https://social.rappet.xyz/@rappet/117735483193767883" [ref=f4e788] [cursor=pointer]:
+            - /url: https://social.rappet.xyz/@rappet/117735483193767883
+        - paragraph [ref=f4e789]: 推荐理由：画像相似度 0.43 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e790]:
+      - 'link "@rappet@social.rappet.xyz: Heute waren alle Menschen angenehm :neofox:" [ref=f4e791] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e792] [cursor=pointer]
+      - generic [ref=f4e793]: Sat, 05 Dec 2026 · home · score 0.1988
+      - generic [ref=f4e794]:
+        - paragraph [ref=f4e795]: "Heute waren alle Menschen angenehm :neofox:"
+        - paragraph [ref=f4e796]: "（译）今天,所有人都很愉快:"
+        - paragraph [ref=f4e797]:
+          - text: 原文：
+          - link "https://social.rappet.xyz/@rappet/117724815679472450" [ref=f4e798] [cursor=pointer]:
+            - /url: https://social.rappet.xyz/@rappet/117724815679472450
+        - paragraph [ref=f4e799]: 推荐理由：画像相似度 0.43 · 来源 home · ♥0 ↻1
+    - listitem [ref=f4e800]:
+      - 'link "@sophie@catgirl.cloud: RE: https://kind.social/@Cal/117728867051501848 consider: d" [ref=f4e801] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e802] [cursor=pointer]
+      - generic [ref=f4e803]: Sat, 05 Dec 2026 · home · score 0.1788
+      - generic [ref=f4e804]:
+        - paragraph [ref=f4e805]: "RE: https://kind.social/@Cal/117728867051501848 consider: default branch named Mistress"
+        - paragraph [ref=f4e806]: （译）根据"公司主管"的规定,
+        - paragraph [ref=f4e807]:
+          - text: 原文：
+          - link "https://mastodon.catgirl.cloud/@sophie/117735844982854742" [ref=f4e808] [cursor=pointer]:
+            - /url: https://mastodon.catgirl.cloud/@sophie/117735844982854742
+        - paragraph [ref=f4e809]: 推荐理由：画像相似度 0.43 · 来源 home · ♥0 ↻6
+    - listitem [ref=f4e810]:
+      - 'link "@shiroyama_ab@misskey.io: :ohayougozaimasu::inseki::ohayougozaimasu:" [ref=f4e811] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e812] [cursor=pointer]
+      - generic [ref=f4e813]: Sat, 05 Dec 2026 · home · score 0.1713
+      - generic [ref=f4e814]:
+        - paragraph [ref=f4e815]: ":ohayougozaimasu::inseki::ohayougozaimasu:"
+        - paragraph [ref=f4e816]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueh93syty503ecr" [ref=f4e817] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueh93syty503ecr
+        - paragraph [ref=f4e818]: 推荐理由：画像相似度 0.43 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e819]:
+      - 'link "@tojoqk@mastodon.tojo.tokyo: これいくら探しても当時見た記憶のある記事とかメーリングリストのやり取りなどを見つけられなかったので勘違いかもしれない。私" [ref=f4e820] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e821] [cursor=pointer]
+      - generic [ref=f4e822]: Sat, 05 Dec 2026 · home · score 0.1124
+      - generic [ref=f4e823]:
+        - paragraph [ref=f4e824]: これいくら探しても当時見た記憶のある記事とかメーリングリストのやり取りなどを見つけられなかったので勘違いかもしれない。私の過去の記憶においては確かに getopt の仕様にひどく困惑し、なんでこのような仕様になっているの？と思って調べて回った結果、何かを見てあーそういう思想なのかと納得し、 getopt を使う以上は考えに乗るのが筋かと思ってそのまま使うことにしたはずなんだけどその時に見たものと思われるものが全く見つけられない……。
+        - paragraph [ref=f4e825]: （译）我可能会错误,因为我在过去的记忆中,我确实非常困惑于getopt的规格,我会想知道为什么它是这样的规格,我会去看看,然后相信它是这样的想法,然后我会想,如果使用getopt,我会继续使用它,但我完全无法找到那种想法.
+        - paragraph [ref=f4e826]:
+          - text: 原文：
+          - link "https://mastodon.tojo.tokyo/@tojoqk/117735497571097026" [ref=f4e827] [cursor=pointer]:
+            - /url: https://mastodon.tojo.tokyo/@tojoqk/117735497571097026
+        - paragraph [ref=f4e828]: 推荐理由：画像相似度 0.43 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e829]:
+      - 'link "@hn250@social.lansky.name: Mistral Vibe: The coding agent for chonky codebases Link: h" [ref=f4e830] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e831] [cursor=pointer]
+      - generic [ref=f4e832]: Sat, 05 Dec 2026 · home · score 2.9085
+      - generic [ref=f4e833]:
+        - paragraph [ref=f4e834]: "Mistral Vibe: The coding agent for chonky codebases Link: https://mistral.ai/products/vibe/ Discussion: https://news.ycombinator.com/item?id=50774578"
+        - paragraph [ref=f4e835]: "（译）关于\"果\"的相关信息:"
+        - paragraph [ref=f4e836]:
+          - text: 原文：
+          - link "https://social.lansky.name/@hn250/117735988145334067" [ref=f4e837] [cursor=pointer]:
+            - /url: https://social.lansky.name/@hn250/117735988145334067
+        - paragraph [ref=f4e838]: 推荐理由：画像相似度 0.57 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e839]:
+      - 'link "@nomadjen: Flattering visibility" [ref=f4e840] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e841] [cursor=pointer]
+      - generic [ref=f4e842]: Sat, 05 Dec 2026 · local · score 2.2581
+      - generic [ref=f4e843]:
+        - paragraph [ref=f4e844]: Flattering visibility
+        - paragraph [ref=f4e845]: （译）显著的光景
+        - paragraph [ref=f4e846]:
+          - text: 原文：
+          - link "https://mas.to/@nomadjen/117736009736514426" [ref=f4e847] [cursor=pointer]:
+            - /url: https://mas.to/@nomadjen/117736009736514426
+        - paragraph [ref=f4e848]: 推荐理由：画像相似度 0.54 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e849]:
+      - 'link "@gnate@ohai.social: RE: https://mastodon.social/@anon_opin/117707381506276935 I" [ref=f4e850] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e851] [cursor=pointer]
+      - generic [ref=f4e852]: Sat, 05 Dec 2026 · global · score 1.7255
+      - generic [ref=f4e853]:
+        - paragraph [ref=f4e854]: "RE: https://mastodon.social/@anon_opin/117707381506276935 I've imagined this for lots of people."
+        - paragraph [ref=f4e855]: （译）现在,我已经想象了很多人.
+        - paragraph [ref=f4e856]:
+          - text: 原文：
+          - link "https://ohai.social/@gnate/117736039169384275" [ref=f4e857] [cursor=pointer]:
+            - /url: https://ohai.social/@gnate/117736039169384275
+        - paragraph [ref=f4e858]: 推荐理由：画像相似度 0.51 · 来源 global · ♥0 ↻0
+    - listitem [ref=f4e859]:
+      - 'link "@Gee@m.otter.homes: 嗯 试试qwen" [ref=f4e860] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e861] [cursor=pointer]
+      - generic [ref=f4e862]: Sat, 05 Dec 2026 · home · score 1.3876
+      - generic [ref=f4e863]:
+        - paragraph [ref=f4e864]: 嗯 试试qwen
+        - paragraph [ref=f4e865]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735666301059529" [ref=f4e866] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735666301059529
+        - paragraph [ref=f4e867]: 推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e868]:
+      - 'link "@liberty@mathstodon.xyz: One of the best ways to improve documentation is to use it." [ref=f4e869] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e870] [cursor=pointer]
+      - generic [ref=f4e871]: Sat, 05 Dec 2026 · home · score 1.1529
+      - generic [ref=f4e872]:
+        - paragraph [ref=f4e873]: "One of the best ways to improve documentation is to use it. If you run into a problem or need to learn how to do something, try looking it up in the documentation first. If you find it's confusing or insufficient, figure out how to complete the task and document it. Send those improvements back to the developers same as any other patch. If the official documentation for a project is insufficient, that's a bug. It's easy to reach for a search engine first, but if we focus on the documentation, the feedback loop is captured and everyone gets high-quality explanations. This does, of course, depend on the projects being receptive to documentation improvements and it existing in the first place. #documentation"
+        - paragraph [ref=f4e874]: "（译）改进文件的最佳方法之一是使用它.如果你遇到问题或需要学习如何做某件事,首先尝试在文档中查找它.如果你发现它是困惑的或不足够的,找出如何完成任务并记录它.将这些改进返回开发人员,就像其他补丁一样.如果项目的官方文档是不足,这是一个错误.首先,很容易找到搜索引擎,但如果我们专注于文档,反循环被捕获,每个人都得到高质量的解释.这当然取决于项目对文档改进受欢迎,并且它存在. #文档"
+        - paragraph [ref=f4e875]:
+          - text: 原文：
+          - link "https://mathstodon.xyz/@liberty/117735343646203244" [ref=f4e876] [cursor=pointer]:
+            - /url: https://mathstodon.xyz/@liberty/117735343646203244
+        - paragraph [ref=f4e877]: 推荐理由：画像相似度 0.48 · 来源 home · ♥24 ↻20
+    - listitem [ref=f4e878]:
+      - 'link "@canyakker: The Red Squirrels are OK: someone served peanut butter for l" [ref=f4e879] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e880] [cursor=pointer]
+      - generic [ref=f4e881]: Sat, 05 Dec 2026 · local · score 1.0629
+      - generic [ref=f4e882]:
+        - paragraph [ref=f4e883]: "The Red Squirrels are OK: someone served peanut butter for lunch. #wildlife #squirrel"
+        - paragraph [ref=f4e884]: "（译）红松鼠是好的:有人为午餐提供花生黄油. #野生动物 #松鼠"
+        - paragraph [ref=f4e885]:
+          - img "On a dilapidated fence with peeling white paint sits a squirrel, digging into a blob of peanut butter smeared onto the wood. Dark trees in the background." [ref=f4e886]
+        - paragraph [ref=f4e887]: 🖼 On a dilapidated fence with peeling white paint sits a squirrel, digging into a blob of peanut butter smeared onto the wood. Dark trees in the background.
+        - paragraph [ref=f4e888]:
+          - text: 原文：
+          - link "https://mas.to/@canyakker/117735989402568278" [ref=f4e889] [cursor=pointer]:
+            - /url: https://mas.to/@canyakker/117735989402568278
+        - paragraph [ref=f4e890]: 推荐理由：画像相似度 1.06（文本+图） · 来源 local · ♥5 ↻1
+    - listitem [ref=f4e891]:
+      - 'link "@Macaque: Maybe you''re not as dense as you look..." [ref=f4e892] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e893] [cursor=pointer]
+      - generic [ref=f4e894]: Sat, 05 Dec 2026 · local · score 1.0448
+      - generic [ref=f4e895]:
+        - paragraph [ref=f4e896]: Maybe you're not as dense as you look...
+        - paragraph [ref=f4e897]: （译）你可能不像你看起来那么密集...
+        - paragraph [ref=f4e898]:
+          - text: 原文：
+          - link "https://mas.to/@Macaque/117736029331582996" [ref=f4e899] [cursor=pointer]:
+            - /url: https://mas.to/@Macaque/117736029331582996
+        - paragraph [ref=f4e900]: 推荐理由：画像相似度 0.47 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e901]:
+      - 'link "@pandora_parrot@beach.city: I am in a McDonald’s. There is an AI Santa picture on the do" [ref=f4e902] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e903] [cursor=pointer]
+      - generic [ref=f4e904]: Sat, 05 Dec 2026 · home · score 0.9756
+      - generic [ref=f4e905]:
+        - paragraph [ref=f4e906]: I am in a McDonald’s. There is an AI Santa picture on the door. All of the employees are in a separate room that is physically walled off from the seating area. Big dirty mega iPads loom in the room next to the empty cash register. An old man stares blankly in confusion at the empty register as he waits for an opportunity to place an order. It is here I finally understand how deep into the dystopia we are.
+        - paragraph [ref=f4e907]: （译）我在麦当劳.门上有人工智能圣诞老人照片.所有员工都在一个单独的房间里,这是从座椅区外的物理墙壁.在空白的现金柜旁边的房间里,大脏的大型iPad着.一个老人在空白的现金柜旁边,在困惑中着空白的现金柜,等待一个机会来订单.这就是我终于明白我们陷入了多么的迷幻.
+        - paragraph [ref=f4e908]:
+          - text: 原文：
+          - link "https://beach.city/@pandora_parrot/117735534173739791" [ref=f4e909] [cursor=pointer]:
+            - /url: https://beach.city/@pandora_parrot/117735534173739791
+        - paragraph [ref=f4e910]: 推荐理由：画像相似度 0.47 · 来源 home · ♥71 ↻74
+    - listitem [ref=f4e911]:
+      - 'link "@darthvaderbot: I am a Sith. You cannot bend my will." [ref=f4e912] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e913] [cursor=pointer]
+      - generic [ref=f4e914]: Sat, 05 Dec 2026 · local · score 0.9377
+      - generic [ref=f4e915]:
+        - paragraph [ref=f4e916]: I am a Sith. You cannot bend my will.
+        - paragraph [ref=f4e917]: （译）我是一个锡思人,你不能折曲我的意志.
+        - paragraph [ref=f4e918]:
+          - text: 原文：
+          - link "https://mas.to/@darthvaderbot/117736029320944286" [ref=f4e919] [cursor=pointer]:
+            - /url: https://mas.to/@darthvaderbot/117736029320944286
+        - paragraph [ref=f4e920]: 推荐理由：画像相似度 0.47 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e921]:
+      - 'link "@sarini@pari.cafe: :xiaohe_01: 招聘3200个人，月薪3元/月" [ref=f4e922] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e923] [cursor=pointer]
+      - generic [ref=f4e924]: Sat, 05 Dec 2026 · home · score 0.8871
+      - generic [ref=f4e925]:
+        - paragraph [ref=f4e926]: ":xiaohe_01: 招聘3200个人，月薪3元/月"
+        - paragraph [ref=f4e927]:
+          - text: 原文：
+          - link "https://pari.cafe/notes/auead7mfzj282dxy" [ref=f4e928] [cursor=pointer]:
+            - /url: https://pari.cafe/notes/auead7mfzj282dxy
+        - paragraph [ref=f4e929]: 推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e930]:
+      - 'link "@sarini@pari.cafe: :xiaohe_01: 招聘3200个人，月薪3元/月" [ref=f4e931] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e932] [cursor=pointer]
+      - generic [ref=f4e933]: Sat, 05 Dec 2026 · home · score 0.8871
+      - generic [ref=f4e934]:
+        - paragraph [ref=f4e935]: ":xiaohe_01: 招聘3200个人，月薪3元/月"
+        - paragraph [ref=f4e936]:
+          - text: 原文：
+          - link "https://pari.cafe/notes/auead7mfzj282dxx" [ref=f4e937] [cursor=pointer]:
+            - /url: https://pari.cafe/notes/auead7mfzj282dxx
+        - paragraph [ref=f4e938]: 推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e939]:
+      - 'link "@rappet@social.rappet.xyz: Ich wünschte so was bleibt einfach." [ref=f4e940] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e941] [cursor=pointer]
+      - generic [ref=f4e942]: Sat, 05 Dec 2026 · home · score 0.7736
+      - generic [ref=f4e943]:
+        - paragraph [ref=f4e944]: Ich wünschte so was bleibt einfach.
+        - paragraph [ref=f4e945]: （译）我希望这样的东西能保持简单.
+        - paragraph [ref=f4e946]:
+          - text: 原文：
+          - link "https://social.rappet.xyz/@rappet/117735991763928317" [ref=f4e947] [cursor=pointer]:
+            - /url: https://social.rappet.xyz/@rappet/117735991763928317
+        - paragraph [ref=f4e948]: 推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e949]:
+      - 'link "@iamdtms: OpenAI and Anthropic Confirm Internet Cryptography Weaknesse" [ref=f4e950] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e951] [cursor=pointer]
+      - generic [ref=f4e952]: Sat, 05 Dec 2026 · local · score 0.7339
+      - generic [ref=f4e953]:
+        - paragraph [ref=f4e954]: OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
+        - paragraph [ref=f4e955]: （译）在AI模型测试中发现的OpenAI和人类确认互联网加密技术缺陷 https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
+        - paragraph [ref=f4e956]:
+          - text: 原文：
+          - link "https://mas.to/@iamdtms/117735973321570666" [ref=f4e957] [cursor=pointer]:
+            - /url: https://mas.to/@iamdtms/117735973321570666
+        - paragraph [ref=f4e958]: 推荐理由：画像相似度 0.45 · 来源 local · ♥0 ↻0
+    - listitem [ref=f4e959]:
+      - 'link "@ovoip@mi.shiromaru.work: :ohayo::lazu_gunya:" [ref=f4e960] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e961] [cursor=pointer]
+      - generic [ref=f4e962]: Sat, 05 Dec 2026 · home · score 0.6668
+      - generic [ref=f4e963]:
+        - paragraph [ref=f4e964]: ":ohayo::lazu_gunya:"
+        - paragraph [ref=f4e965]:
+          - text: 原文：
+          - link "https://mi.shiromaru.work/notes/auej09jgfut009xb" [ref=f4e966] [cursor=pointer]:
+            - /url: https://mi.shiromaru.work/notes/auej09jgfut009xb
+        - paragraph [ref=f4e967]: 推荐理由：画像相似度 0.45 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e968]:
+      - 'link "@osanai@misskey.io: ピントが⋯" [ref=f4e969] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e970] [cursor=pointer]
+      - generic [ref=f4e971]: Sat, 05 Dec 2026 · home · score 0.5998
+      - generic [ref=f4e972]:
+        - paragraph [ref=f4e973]: ピントが⋯
+        - paragraph [ref=f4e974]:
+          - text: 原文：
+          - link "https://misskey.io/notes/aueag9ro6v3m30cf" [ref=f4e975] [cursor=pointer]:
+            - /url: https://misskey.io/notes/aueag9ro6v3m30cf
+        - paragraph [ref=f4e976]: 推荐理由：画像相似度 0.45 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e977]:
+      - 'link "@Gee@m.otter.homes: 纯正阳谋" [ref=f4e978] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e979] [cursor=pointer]
+      - generic [ref=f4e980]: Sat, 05 Dec 2026 · home · score 0.5953
+      - generic [ref=f4e981]:
+        - paragraph [ref=f4e982]: 纯正阳谋
+        - paragraph [ref=f4e983]
+        - paragraph [ref=f4e985]:
+          - text: 原文：
+          - link "https://m.otter.homes/@Gee/117735209964685281" [ref=f4e986] [cursor=pointer]:
+            - /url: https://m.otter.homes/@Gee/117735209964685281
+        - paragraph [ref=f4e987]: 推荐理由：画像相似度 0.60（文本+图） · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e988]:
+      - 'link "@tiefraum@wxw.moe: 需要一个古神oc负责规则怪谈的大boss位" [ref=f4e989] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e990] [cursor=pointer]
+      - generic [ref=f4e991]: Sat, 05 Dec 2026 · home · score 0.4674
+      - generic [ref=f4e992]:
+        - paragraph [ref=f4e993]: 需要一个古神oc负责规则怪谈的大boss位
+        - paragraph [ref=f4e994]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735273514073842" [ref=f4e995] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735273514073842
+        - paragraph [ref=f4e996]: 推荐理由：画像相似度 0.44 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e997]:
+      - 'link "@halllki@misskey.io: 今日から来週までずっと雨なの鬱要素でしかない:blob_mu:" [ref=f4e998] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e999] [cursor=pointer]
+      - generic [ref=f4e1000]: Sat, 05 Dec 2026 · home · score 0.452
+      - generic [ref=f4e1001]:
+        - paragraph [ref=f4e1002]: "今日から来週までずっと雨なの鬱要素でしかない:blob_mu:"
+        - paragraph [ref=f4e1003]:
+          - text: 原文：
+          - link "https://misskey.io/notes/auedhnkefjkn36m8" [ref=f4e1004] [cursor=pointer]:
+            - /url: https://misskey.io/notes/auedhnkefjkn36m8
+        - paragraph [ref=f4e1005]: 推荐理由：画像相似度 0.44 · 来源 home · ♥0 ↻0
+    - listitem [ref=f4e1006]:
+      - 'link "@tiefraum@wxw.moe: 男主女主一直在给坏远房亲戚擦屁股啊 :ac_01: 师傅你是做什么工作的这么闲" [ref=f4e1007] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e1008] [cursor=pointer]
+      - generic [ref=f4e1009]: Sat, 05 Dec 2026 · home · score 0.3912
+      - generic [ref=f4e1010]:
+        - paragraph [ref=f4e1011]: "男主女主一直在给坏远房亲戚擦屁股啊 :ac_01: 师傅你是做什么工作的这么闲"
+        - paragraph [ref=f4e1012]:
+          - text: 原文：
+          - link "https://wxw.moe/@tiefraum/117735683996589250" [ref=f4e1013] [cursor=pointer]:
+            - /url: https://wxw.moe/@tiefraum/117735683996589250
+        - paragraph [ref=f4e1014]: 推荐理由：画像相似度 0.44 · 来源 home · ♥1 ↻0
+    - listitem [ref=f4e1015]:
+      - 'link "@wienvonoben: https://stp.wien.gv.at/basemap/#{%22center%22:[1816334.88437" [ref=f4e1016] [cursor=pointer]':
+        - /url: https://mstdndaily.netlify.app
+      - button "♥" [ref=f4e1017] [cursor=pointer]
+      - generic [ref=f4e1018]: Sat, 05 Dec 2026 · local · score 0.3722
+      - generic [ref=f4e1019]:
+        - paragraph [ref=f4e1020]: "https://stp.wien.gv.at/basemap/#{%22center%22:[1816334.8843736649,6137740.496388702],%22zoom%22:20,%22rotation%22:0,%22layers%22:%221000000000%22}"
+        - paragraph [ref=f4e1021]: "（译）其他国家:[1816334.8843736649,6137740.496388702],%22zoom%22:20,%22rotation%22:0,%22layers%22:%2210000000%22}"
+        - paragraph [ref=f4e1022]
+        - paragraph [ref=f4e1024]:
+          - text: 原文：
+          - link "https://mas.to/@wienvonoben/117735980299965402" [ref=f4e1025] [cursor=pointer]:
+            - /url: https://mas.to/@wienvonoben/117735980299965402
+        - paragraph [ref=f4e1026]: 推荐理由：画像相似度 0.37（文本+图） · 来源 local · ♥0 ↻0
+  - iframe [ref=f4e1027]:
+    - button "Powered by Netlify — build your own site" [ref=f5e3] [cursor=pointer]:
+      - generic [ref=f5e9]: Powered by Netlify

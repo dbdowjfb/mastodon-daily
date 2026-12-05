@@ -27,7 +27,9 @@ git -C "$ROOT" worktree add -q --detach "$TMP/feed" FETCH_HEAD
 
 echo "==> re-rendering index.html from the existing items.json (no ranking)"
 cp "$ROOT"/public/app.js "$ROOT"/public/local-refresh.js "$ROOT"/public/_headers "$TMP/feed/public/"
-(cd "$TMP/feed" && PYTHONPATH="$ROOT" python -m mastodon_daily.main --render-only)
+# -P keeps the worktree copy of mastodon_daily out of sys.path: we want the
+# working tree code, but the worktree's config/items/output directory.
+(cd "$TMP/feed" && PYTHONPATH="$ROOT" python -P -m mastodon_daily.main --render-only)
 
 echo "==> deploying to Netlify"
 netlify deploy --prod --site "$SITE" \
