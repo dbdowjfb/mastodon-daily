@@ -70,6 +70,8 @@ jobs:
           node --test tests/js/*.test.mjs
 
       - name: Build feed
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           mkdir -p public
           rm -f public/feed.xml public/index.html
@@ -82,9 +84,15 @@ jobs:
             rm -f public/items.json
           fi
           # Also keep the inputs for offline evaluation (`python -m mastodon_daily.eval`).
-          python -m mastodon_daily.main --dump "eval/snapshots/$(date -u +%F).json"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "dry run: ranking only, nothing will be published"
+            python -m mastodon_daily.main --dry-run --dump "eval/snapshots/$(date -u +%F).json"
+          else
+            python -m mastodon_daily.main --dump "eval/snapshots/$(date -u +%F).json"
+          fi
 
       - name: Publish to feed branch (Netlify Deploy Preview)
+        if: inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
