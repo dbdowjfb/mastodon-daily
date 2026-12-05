@@ -56,9 +56,16 @@ export default async (req) => {
     return json({ error: "verify_credentials failed", detail: String(e).slice(0, 120) }, 502)
   }
 
-  const owner = (process.env.OWNER_ACCT || "").trim().toLowerCase()
-  if (owner && acct.toLowerCase() !== owner) {
-    return json({ error: "this account is not allowed", acct }, 403)
+  // Mastodon returns the local account as just "dbdo" (no @domain), while
+  // OWNER_ACCT is usually written "dbdo@mas.to": normalise both to user@host.
+  const host = new URL(mastodonBase()).host
+  const norm = (a) => {
+    const v = String(a || "").trim().toLowerCase()
+    return v.includes("@") ? v : `${v}@${host}`
+  }
+  const owner = (process.env.OWNER_ACCT || "").trim()
+  if (owner && norm(acct) !== norm(owner)) {
+    return json({ error: "this account is not allowed", acct, owner }, 403)
   }
 
   const headers = new Headers({ location: "/", "cache-control": "no-store" })

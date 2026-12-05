@@ -102,6 +102,22 @@ test("callback exchanges the code and stores the encrypted token", async () => {
   assert.equal(form.get("client_secret"), "csecret")
 })
 
+test("callback accepts the bare local acct returned by the instance", async () => {
+  const start = await login(req("auth/login"))
+  const stateCookie = start.headers.get("set-cookie").split(";")[0]
+  const state = new URL(start.headers.get("location")).searchParams.get("state")
+
+  mockFetch(async (url) => {
+    if (url.endsWith("/oauth/token")) return new Response(JSON.stringify({ access_token: "t" }), { status: 200 })
+    // mas.to returns "dbdo", not "dbdo@mas.to"
+    return new Response(JSON.stringify({ acct: "dbdo" }), { status: 200 })
+  })
+
+  const res = await callback(req(`auth/callback?code=abc&state=${state}`, { cookie: stateCookie }))
+  assert.equal(res.status, 302)
+  assert.equal(res.headers.get("location"), "/")
+})
+
 test("callback refuses another account", async () => {
   const start = await login(req("auth/login"))
   const stateCookie = start.headers.get("set-cookie").split(";")[0]

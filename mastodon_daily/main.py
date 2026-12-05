@@ -176,9 +176,23 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="mastodon_daily.main", description="Build the daily Mastodon recommendation feed.")
     ap.add_argument("--dry-run", action="store_true", help="rank and print, but do not write feed/items.json")
     ap.add_argument("--dump", metavar="PATH", help="write an eval snapshot (signals + full candidate pool) to PATH")
+    ap.add_argument(
+        "--render-only",
+        action="store_true",
+        help="rewrite index.html/feed.xml from the existing items.json; no fetch, no models",
+    )
     args = ap.parse_args(argv)
 
     cfg = load_config(CONFIG_PATH)
+
+    if args.render_only:
+        items = feed.load_items(ITEMS_PATH)
+        if not items:
+            log(f"no items at {ITEMS_PATH}; nothing to render")
+            return 1
+        feed.write_outputs(cfg, items)
+        log(f"rendered {len(items)} items from {ITEMS_PATH} (no ranking)")
+        return 0
     m = Mastodon(cfg["mastodon"]["base_url"], cfg["mastodon"]["access_token"])
 
     old_items = feed.load_items(ITEMS_PATH)
