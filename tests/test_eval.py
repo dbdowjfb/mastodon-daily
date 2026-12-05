@@ -133,7 +133,7 @@ def test_report_renders(tmp_path):
         "metrics": {
             "sep_auc": 0.8, "sep_recall": 0.5, "sep_mrr": 0.4, "loo_hit": 0.3,
             "loo_mrr": 0.2, "overlap": 1.0, "text_coverage": 10, "image_coverage": 4,
-            "n_candidates": 12, "n_positives": 3,
+            "n_candidates": 12, "n_pool": 20, "n_positives": 3,
             "picked": [{"author": "a@b", "source": "home", "text": "<cat>",
                         "text_z": 1.0, "image_z": None, "combined": 1.0}],
         },

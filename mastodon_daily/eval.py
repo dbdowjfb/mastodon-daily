@@ -257,6 +257,7 @@ def evaluate(cfg: dict, snap: dict, np, text_vecs: dict, image_vecs: dict, seeds
         "text_coverage": int(hits_t.sum()),
         "image_coverage": int(hits_i.sum()),
         "n_candidates": len(cands),
+        "n_pool": len(pool),
         "n_positives": len(pos_items),
         "sep_auc": _r(sep_auc),
         "sep_recall": _r(sep_recall),
@@ -310,7 +311,10 @@ def write_report(path: str, rows) -> None:
             f"AUC <code>{m['sep_auc']}</code> · recall@{m['n_positives']} <code>{m['sep_recall']}</code> · "
             f"MRR <code>{m['sep_mrr']}</code> · LOO hit <code>{m['loo_hit']}</code> · "
             f"LOO MRR <code>{m['loo_mrr']}</code> · overlap <code>{m['overlap']}</code> · "
-            f"text {m['text_coverage']}/{m['n_candidates']} · image {m['image_coverage']}/{m['n_candidates']}</p>"
+            f"text {m['text_coverage']}/{m['n_candidates']} · image {m['image_coverage']}/{m['n_candidates']}"
+            f" · pool {m['n_pool']}"
+            + (" (pool &le; max_candidates: overlap is trivially 1.0)" if m["n_pool"] <= m["n_candidates"] else "")
+            + "</p>"
         )
         parts.append("<table><tr><th>#</th><th>author</th><th>src</th><th>text</th><th>text_z</th><th>img_z</th><th>combined</th></tr>")
         for i, p in enumerate(m["picked"], 1):
