@@ -28,9 +28,16 @@ export async function latestRun() {
 export default async (req) => {
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405)
 
+  const raw = req.headers.get("cookie") || ""
+  const hasCookie = /(?:^|;\s*)md_session=/.test(raw)
+  const s = session(req)
   const run = await latestRun().catch(() => null)
   return json({
-    authed: Boolean(session(req)),
+    authed: Boolean(s),
+    has_cookie: hasCookie,
+    cookie_ok: Boolean(s),
+    acct: s ? s.acct : null,
+    expires_in: s ? s.exp - Math.floor(Date.now() / 1000) : null,
     configured: Boolean(process.env.GITHUB_TOKEN),
     run,
   })

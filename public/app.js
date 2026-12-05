@@ -37,10 +37,16 @@
 
   async function poll() {
     try {
-      const state = await (await api("status")).json()
+      const res = await api("status")
+      const state = await res.json()
       render(state)
+      if (state.authed && state.has_cookie === false) {
+        setStatus("已登录但会话 cookie 丢失，请重新登录")
+        if (loginLink) loginLink.hidden = false
+      }
     } catch {
-      /* keep the page usable without the bar */
+      setStatus("状态查询失败（刷新页面重试）")
+      if (loginLink) loginLink.hidden = false
     }
   }
 

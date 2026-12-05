@@ -18,7 +18,17 @@ export default async (req) => {
   const state = url.searchParams.get("state")
   const payload = readState(req)
   if (!code || !state || !payload || payload.state !== state) {
-    return json({ error: "bad or expired state", hint: "start again at /api/auth/login" }, 400)
+    return json(
+      {
+        error: "bad or expired state",
+        hint: "start again at /api/auth/login",
+        saw_code: Boolean(code),
+        saw_state: Boolean(state),
+        has_state_cookie: Boolean(payload),
+        state_matches: Boolean(payload && payload.state === state),
+      },
+      400,
+    )
   }
 
   const base = mastodonBase()
