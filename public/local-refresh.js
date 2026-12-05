@@ -56,7 +56,7 @@ async function cacheSet(key, vec) {
 
 async function getExtractor() {
   if (extractor) return extractor
-  setStatus("加载本地模型（首次约 23MB，之后走缓存）…")
+  setStatus("首次加载本地模型（约 23MB，之后走浏览器缓存，不会重复下载）…")
   const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2")
   env.allowLocalModels = false
   env.useBrowserCache = true
@@ -157,7 +157,7 @@ async function refresh() {
       setStatus("没有新候选（可以先浏览一会儿再来）")
       return
     }
-    setStatus(`本地排序 ${data.candidates.length} 条（首次需要加载模型）…`)
+    setStatus(`浏览器内排序 ${data.candidates.length} 条…`)
     const picks = await rank(data.profile, data.candidates)
     render(picks)
     if (box) box.hidden = false

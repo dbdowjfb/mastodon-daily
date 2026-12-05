@@ -30,8 +30,8 @@
     }
     const when = new Date(run.created_at).toLocaleString()
     const label = ["in_progress", "queued"].includes(run.status)
-      ? "定时任务运行中…"
-      : `上次定时更新 ${when}`
+      ? "GitHub Actions 运行中…"
+      : `上次定时更新（GitHub Actions）${when}`
     setStatus(label)
   }
 

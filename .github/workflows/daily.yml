@@ -29,6 +29,11 @@ on:
 permissions:
   contents: write
 
+# never let two runs race on the feed branch
+concurrency:
+  group: feed-build
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest

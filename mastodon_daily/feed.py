@@ -132,28 +132,31 @@ def render_index_html(cfg: dict, items) -> str:
  .meta{{color:#888;font-size:.8rem;margin:.2rem 0}} .desc img{{max-width:100%;border-radius:6px;margin-top:.4rem}}
  .img-alt{{color:#888;font-size:.85rem;margin:-.2rem 0 .6rem}}
  .sub a{{font-size:.9rem}}
- #bar{{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #eee;margin-bottom:.6rem}}
- #bar button{{font:inherit;padding:.15rem .6rem;border:1px solid #ccc;border-radius:6px;background:#fafafa;cursor:pointer}}
+ #bar{{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #eee;margin-bottom:1.2rem}}
+ #bar button,.btn{{font:inherit;padding:.2rem .7rem;border:1px solid #ccc;border-radius:6px;background:#fafafa;cursor:pointer;color:#222;text-decoration:none}}
  #bar button:disabled{{opacity:.5;cursor:default}}
- #bar form{{display:flex;gap:.4rem;margin:0}} #bar input{{font:inherit;padding:.15rem .4rem;border:1px solid #ccc;border-radius:6px;width:9rem}}
  #status{{color:#888;font-size:.85rem}}
+ h2{{font-size:1rem;margin:1.6rem 0 .2rem}}
+ .tag{{font-weight:normal;font-size:.75rem;color:#fff;background:#666;border-radius:4px;padding:.05rem .4rem;vertical-align:middle}}
+ .tag.gh{{background:#1f6feb}} .tag.local{{background:#0a7d4f}}
  button.fav{{position:absolute;right:0;top:1rem;border:none;background:none;cursor:pointer;font-size:1.1rem;color:#ccc}}
  button.fav.on{{color:#e0245e}}
 </style></head><body>
 <h1>{html.escape(feed['title'])}</h1>
 <p class="sub">RSS: <a href="feed.xml">feed.xml</a> · {html.escape(feed['description'])}</p>
 <div id="bar">
+  <a id="login" class="btn" href="/api/auth/login">用 Mastodon 登录</a>
   <button id="refresh" hidden>本地刷新</button>
   <button id="logout" hidden>退出</button>
-  <a id="login" class="btn" href="/api/auth/login" hidden>用 Mastodon 登录</a>
   <span id="status"></span>
 </div>
 <section id="local" hidden>
-  <h2>本地刷新 · 仅本页</h2>
-  <p class="sub">在浏览器里用轻量模型重排，不发布到 RSS，也不触发 GitHub Actions。</p>
+  <h2>本地刷新 <span class="tag local">浏览器内 · 仅本页</span></h2>
+  <p class="sub">在浏览器里用轻量嵌入模型重排，不写回静态页面、不发布到 RSS、不触发 GitHub Actions；模型首次加载后会缓存。</p>
   <ul id="local-list"></ul>
 </section>
-<h2>定时推荐</h2>
+<h2>定时推荐 <span class="tag gh">GitHub Actions · 已发布到 RSS</span></h2>
+<p class="sub">每天由 GitHub Actions 用完整模型栈（文本 + 图像 + 翻译）生成，并发布到 <a href="feed.xml">feed.xml</a>。</p>
 <ul>
 {chr(10).join(lis)}
 </ul>
