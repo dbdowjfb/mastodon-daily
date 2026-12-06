@@ -45,7 +45,8 @@ function rememberShown(id) {
 }
 
 function setStatus(text) {
-  const el = document.getElementById("status")
+  // the local section has its own line: the top bar keeps the scheduled run time
+  const el = document.getElementById("local-status") || document.getElementById("status")
   if (el) el.textContent = text
 }
 

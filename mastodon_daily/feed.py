@@ -154,6 +154,7 @@ def render_index_html(cfg: dict, items) -> str:
 </div>
 <section id="local" hidden>
   <h2>本地</h2>
+  <p id="local-status" class="meta"></p>
   <ul id="local-list"></ul>
 </section>
 <h2>定时</h2>
