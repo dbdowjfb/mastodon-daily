@@ -23,6 +23,11 @@ on:
         type: boolean
         required: false
         default: false
+      deploy_only:
+        description: 'Site only: deploy the page + functions, skip the recommendation build/publish'
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 +08 (fallback if hw misses)
 
@@ -58,6 +63,7 @@ jobs:
           cache: pip
 
       - name: Cache HF models
+        if: ${{ inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -65,16 +71,24 @@ jobs:
           key: hf-${{ runner.os }}-jina-v5-text-nano-clip-vit-b32-nllb600-v1
 
       - name: Install deps
+        if: ${{ inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[embed,test]"
 
+      # deploy-only paths need PyYAML (config) but no torch/models
+      - name: Install deps (deploy only)
+        if: ${{ inputs.deploy_only == true || inputs.deploy_only == 'true' }}
+        run: pip install -e .
+
       - name: Run tests
+        if: ${{ inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         run: |
           python -m pytest -q
           node --test tests/js/*.test.mjs
 
       - name: Check Mastodon token scopes
+        if: ${{ inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         continue-on-error: true
         run: |
           python - <<'PY'
@@ -97,6 +111,7 @@ jobs:
         run: python scripts/vendor_model.py
 
       - name: Build feed
+        if: ${{ inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -121,7 +136,7 @@ jobs:
           fi
 
       - name: Publish to feed branch (Netlify Deploy Preview)
-        if: ${{ inputs.dry_run != true && inputs.dry_run != 'true' }}
+        if: ${{ inputs.dry_run != true && inputs.dry_run != 'true' && inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -138,7 +153,7 @@ jobs:
       # numbers and the side-by-side report land in the `eval-snapshot` artifact,
       # so grid runs (`--grid explore=0,0.2,0.5`) happen on real data, not guesses.
       - name: Deploy to Netlify
-        if: ${{ inputs.dry_run != true && inputs.dry_run != 'true' }}
+        if: ${{ inputs.dry_run != true && inputs.dry_run != 'true' && inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
@@ -155,8 +170,18 @@ jobs:
             --dir public --functions netlify/functions \
             --message "ci ${GITHUB_SHA::8}"
 
+      - name: Deploy site only
+        if: ${{ inputs.deploy_only == true || inputs.deploy_only == 'true' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          # page + functions only: public/ comes from the feed branch, index.html
+          # is re-rendered from the existing items.json, no ranking is run
+          bash scripts/deploy_site.sh "ci site ${GITHUB_SHA::8}"
+
       - name: Evaluate ranking
-        if: ${{ inputs.skip_eval != true && inputs.skip_eval != 'true' }}
+        if: ${{ inputs.deploy_only != true && inputs.deploy_only != 'true' && inputs.skip_eval != true && inputs.skip_eval != 'true' }}
         continue-on-error: true
         env:
           EVAL_GRID: ${{ inputs.eval_grid }}
@@ -171,7 +196,7 @@ jobs:
             $extra
 
       - name: Upload eval artifacts
-        if: always()
+        if: ${{ always() && inputs.deploy_only != true && inputs.deploy_only != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: eval-snapshot

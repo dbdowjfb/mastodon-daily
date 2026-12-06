@@ -39,7 +39,9 @@ cp -r "$ROOT"/public/vendor/. "$TMP/feed/public/vendor/"
 (cd "$TMP/feed" && PYTHONPATH="$ROOT" python -P -m mastodon_daily.main --render-only)
 
 echo "==> deploying to Netlify"
-netlify deploy --prod --site "$SITE" \
+CLI=(netlify)
+command -v netlify >/dev/null 2>&1 || CLI=(npx --yes netlify-cli@27)
+"${CLI[@]}" deploy --prod --site "$SITE" \
   --dir "$TMP/feed/public" \
   --functions "$ROOT/netlify/functions" \
   --message "$MSG"
