@@ -42,7 +42,8 @@ def test_index_renders_plain_text_and_strips_legacy_source_links():
 
     assert "原文：" not in page
     assert "https://original/post" not in page
-    #assert 'class="title"' in page
+    assert 'class="title"' not in page
+    assert '<span class="who">@a@b</span>' in page
     assert "https://mas.to/web/statuses/1" in page
 
 

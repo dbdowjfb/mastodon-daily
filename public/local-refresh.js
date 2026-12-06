@@ -172,8 +172,8 @@ function render() {
   if (!host) return
   host.replaceChildren()
   for (const { item } of batch) {
-    // text is plain text; the only link is the instance permalink
-    const head = el("div", { className: "title", textContent: `@${item.author}: ${(item.text || "(图)").slice(0, 120)}` })
+    // no title line: the text is shown as plain text, the only link is the permalink
+    const who = el("span", { className: "who", textContent: `@${String(item.author || "").replace(/^@/, "")}` })
     const fav = el("button", { className: "fav", textContent: "♥" })
     fav.dataset.id = item.id
     const inst = el("a", {
@@ -183,12 +183,12 @@ function render() {
       rel: "noopener",
       textContent: "在原实例打开",
     })
-    const meta = el("div", { className: "meta", textContent: `${item.created_at.slice(0, 16)} · ${item.source} · ` })
-    meta.append(inst)
+    const meta = el("div", { className: "meta" })
+    meta.append(who, document.createTextNode(" · "), document.createTextNode(`${item.created_at.slice(0, 16)} · ${item.source} · `), inst, document.createTextNode(" "), fav)
     const desc = el("div", { className: "desc" })
     if (item.text) desc.append(el("p", { textContent: item.text }))
     for (const u of item.media.slice(0, 2)) desc.append(el("img", { src: u, loading: "lazy" }))
-    host.append(el("li", { dataset: { guid: item.id } }, [head, fav, meta, desc]))
+    host.append(el("li", { dataset: { guid: item.id } }, [meta, desc]))
   }
 }
 
