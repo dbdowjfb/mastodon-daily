@@ -120,7 +120,7 @@ def render_index_html(cfg: dict, items) -> str:
         desc = _SRC_LINK.sub("", it.get("description") or "")
         lis.append(
             f'<li data-guid="{gid}">'
-            f'<div class="title">{html.escape(it["title"])}</div>'
+            #f'<div class="title">{html.escape(it["title"])}</div>'
             f'<button class="fav" data-id="{gid}" title="favourite">♥</button>'
             f'<div class="meta">{it["pubDate"][:16]} · {html.escape(it["source"])}'
             f' · <a class="inst" href="{base}/web/statuses/{gid}" target="_blank" rel="noopener">在原实例打开</a></div>'
