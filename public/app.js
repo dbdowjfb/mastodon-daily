@@ -30,6 +30,8 @@
     if (authed) {
       // the model is only warmed up once we know the session is valid
       window.mdPreloadModel?.()
+      // bring back the last local batch so a reload does not lose it
+      window.mdRestoreLocal?.()
     }
 
     const run = state.run
@@ -61,6 +63,7 @@
 
   logoutBtn?.addEventListener("click", async () => {
     await api("logout", { method: "POST", body: "{}" })
+    window.mdForgetLocal?.()
     location.reload()
   })
 

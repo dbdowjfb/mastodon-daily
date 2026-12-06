@@ -17,6 +17,32 @@ const STORE = "vec"
 let extractor = null
 const mem = new Map() // text key -> Float32Array
 const shownBefore = new Set() // ids already rendered by a local refresh
+const LAST_KEY = "md_local_last_v1" // the last local batch, survives a page reload
+const SHOWN_KEY = "md_local_shown_v1" // ids this browser already showed in a local batch
+
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? JSON.parse(raw) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+function writeJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    /* quota/private mode: local refresh still works, it just will not persist */
+  }
+}
+
+for (const id of readJSON(SHOWN_KEY, [])) shownBefore.add(id)
+
+function rememberShown(id) {
+  shownBefore.add(id)
+  writeJSON(SHOWN_KEY, [...shownBefore].slice(-300))
+}
 
 function setStatus(text) {
   const el = document.getElementById("status")
@@ -88,6 +114,29 @@ window.mdPreloadModel = () => {
   getExtractor().catch(() => {})
 }
 
+// re-render the last local batch after a reload (no fetch, no embeddings)
+window.mdRestoreLocal = () => {
+  const saved = readJSON(LAST_KEY, null)
+  if (!saved || !Array.isArray(saved.items) || !saved.items.length) return
+  render(saved.items.map((it) => ({ item: it, score: it.score ?? 0 })), saved.instance, {
+    remember: false,
+  })
+  const box = document.getElementById("local")
+  if (box) box.hidden = false
+  const when = new Date(saved.at).toLocaleTimeString()
+  setStatus(`${when} · ${saved.items.length} 条`)
+}
+
+window.mdForgetLocal = () => {
+  try {
+    localStorage.removeItem(LAST_KEY)
+    localStorage.removeItem(SHOWN_KEY)
+  } catch {
+    /* ignore */
+  }
+  shownBefore.clear()
+}
+
 function itemText(it) {
   return [it.text, (it.tags || []).join(" ")].filter(Boolean).join(" ").slice(0, 1000)
 }
@@ -141,7 +190,7 @@ function el(tag, props = {}, children = []) {
   return node
 }
 
-function render(picks, instance) {
+function render(picks, instance, { remember = true } = {}) {
   const host = document.getElementById("local-list")
   if (!host) return
   host.replaceChildren()
@@ -157,7 +206,14 @@ function render(picks, instance) {
     if (item.text) desc.append(el("p", { textContent: item.text }))
     for (const u of item.media.slice(0, 2)) desc.append(el("img", { src: u, loading: "lazy" }))
     host.append(el("li", { dataset: { guid: item.id } }, [title, fav, meta, desc]))
-    shownBefore.add(item.id)
+    if (remember) rememberShown(item.id)
+  }
+  if (remember) {
+    writeJSON(LAST_KEY, {
+      at: Date.now(),
+      instance,
+      items: picks.map(({ item, score }) => ({ ...item, score })),
+    })
   }
 }
 
