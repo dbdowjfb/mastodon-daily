@@ -22,11 +22,28 @@ def test_distinct_translation_is_kept():
     assert "（译）喜欢猫" in it["description"]
 
 
-def test_link_points_at_feed_and_source_moved_to_text():
+def test_link_points_at_feed_and_no_raw_url_is_printed():
     it = make_item(dict(BASE, text="hi"), "r", 1, feed_link="https://app.example")
     assert it["link"] == "https://app.example"
     assert it["source_url"] == "https://original/post"
-    assert 'href="https://original/post"' in it["description"]
+    # the text is plain text now; the only click target is the instance link
+    assert "原文" not in it["description"]
+    assert 'href="https://original/post"' not in it["description"]
+
+
+def test_index_renders_plain_text_and_strips_legacy_source_links():
+    from mastodon_daily.feed import render_index_html
+
+    cfg = {"feed": {"title": "t", "link": "https://x", "description": "d"},
+           "mastodon": {"base_url": "https://mas.to"}}
+    it = make_item(dict(BASE, text="hi"), "r", 1, feed_link="https://x")
+    it["description"] += '<p>原文：<a href="https://original/post">https://original/post</a></p>'
+    page = render_index_html(cfg, [it])
+
+    assert "原文：" not in page
+    assert "https://original/post" not in page
+    assert 'class="title"' in page
+    assert "https://mas.to/web/statuses/1" in page
 
 
 def test_link_defaults_to_source_without_feed_link():

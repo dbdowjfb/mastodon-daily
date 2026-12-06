@@ -28,9 +28,6 @@ def make_item(c: dict, reason: str, score, feed_link=None) -> dict:
             first_alt = alt
     if first_alt:
         desc += f'<p class="img-alt">🖼 {html.escape(first_alt)}</p>'
-    if c.get("url"):
-        src = html.escape(c["url"])
-        desc += f'<p>原文：<a href="{src}">{src}</a></p>'
     desc += (
         f"<p><small>推荐理由：{html.escape(reason or '')}"
         f" · 来源 {c['source']} · ♥{c['favourites']} ↻{c['reblogs']}</small></p>"
@@ -110,6 +107,9 @@ def render_feed_xml(cfg: dict, items) -> str:
 """
 
 
+_SRC_LINK = re.compile(r'<p>原文：<a href="[^"]*">[^<]*</a></p>')
+
+
 def render_index_html(cfg: dict, items) -> str:
     feed = cfg["feed"]
     ver = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
@@ -117,13 +117,14 @@ def render_index_html(cfg: dict, items) -> str:
     lis = []
     for it in items:
         gid = html.escape(it["guid"])
+        desc = _SRC_LINK.sub("", it.get("description") or "")
         lis.append(
             f'<li data-guid="{gid}">'
-            f'<a href="{html.escape(it["link"])}">{html.escape(it["title"])}</a>'
+            f'<div class="title">{html.escape(it["title"])}</div>'
             f'<button class="fav" data-id="{gid}" title="favourite">♥</button>'
             f'<div class="meta">{it["pubDate"][:16]} · {html.escape(it["source"])}'
-            f' · <a class="inst" href="{base}/web/statuses/{gid}" target="_blank" rel="noopener">在实例上打开</a></div>'
-            f'<div class="desc">{it["description"]}</div></li>'
+            f' · <a class="inst" href="{base}/web/statuses/{gid}" target="_blank" rel="noopener">在原实例打开</a></div>'
+            f'<div class="desc">{desc}</div></li>'
         )
     return f"""<!doctype html>
 <html lang="zh-cn"><head><meta charset="utf-8">
@@ -141,6 +142,7 @@ def render_index_html(cfg: dict, items) -> str:
  #bar button:disabled{{opacity:.5;cursor:default}}
  #status{{color:#888;font-size:.85rem}}
  h2{{font-size:1rem;margin:1.4rem 0 .2rem;color:#555}}
+ .title{{font-weight:600;padding-right:2rem}}
  button.fav{{position:absolute;right:0;top:1rem;border:none;background:none;cursor:pointer;font-size:1.1rem;color:#ccc}}
  button.fav.on{{color:#e0245e}}
 </style></head><body data-instance="{base}">
