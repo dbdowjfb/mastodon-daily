@@ -142,6 +142,11 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B feed
           git add -f public/
+          # The vendored in-browser model (public/vendor/, ~130MB ONNX) is built at
+          # deploy time and cached in CI; it exceeds GitHub's 100MB file limit, so
+          # keep it out of the feed branch. The Netlify CLI deploy below still ships
+          # it from the working directory.
+          git rm -r --cached --ignore-unmatch -q public/vendor 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes"
           else
