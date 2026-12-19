@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-cn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastodon Daily 推荐</title>
+<style>
+ body{max-width:720px;margin:2rem auto;padding:0 1rem;font:15px/1.6 system-ui,sans-serif;color:#222}
+ h1{font-size:1.3rem} a{color:#1a73e8;text-decoration:none} a:hover{text-decoration:underline}
+ ul{list-style:none;padding:0} li{padding:1rem 0;border-bottom:1px solid #eee}
+ .meta{color:#888;font-size:.8rem;margin:.2rem 0} .desc img{max-width:100%;border-radius:6px;margin-top:.4rem}
+ .img-alt{color:#888;font-size:.85rem;margin:-.2rem 0 .6rem}
+ .sub a{font-size:.9rem}
+ #bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #eee;margin-bottom:1rem}
+ #bar button,.btn{font:inherit;padding:.2rem .7rem;border:1px solid #ccc;border-radius:6px;background:#fafafa;cursor:pointer;color:#222;text-decoration:none}
+ #bar button:disabled{opacity:.5;cursor:default}
+ #status{color:#888;font-size:.85rem}
+ h2{font-size:1rem;margin:1.4rem 0 .2rem;color:#555}
+ .who{font-weight:600}
+ button.fav{border:none;background:none;cursor:pointer;font-size:1rem;color:#ccc;padding:0 .2rem}
+ button.fav.on{color:#e0245e}
+</style></head><body data-instance="https://mas.to">
+<h1>Mastodon Daily 推荐</h1>
+<p class="sub"><a href="feed.xml">RSS</a></p>
+<div id="bar">
+  <a id="login" class="btn" href="/api/auth/login">用 Mastodon 登录</a>
+  <button id="refresh" hidden>刷新</button>
+  <button id="logout" hidden>退出</button>
+  <span id="status"></span>
+</div>
+<section id="local" hidden>
+  <h2>本地</h2>
+  <p id="local-status" class="meta"></p>
+  <ul id="local-list"></ul>
+</section>
+<h2>定时</h2>
+<ul id="feed-list">
+<li data-guid="117809937581171709"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809937581171709" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809937581171709" title="favourite">♥</button></div><div class="desc"><p>GTA VI 現在可以在 Linux 上以 30 FPS 遊玩
+https://portwatch-vi.xyz/
+原標題：GTA VI Now Playable at 30 FPS on Linux
+
+針對 Xbox Series leaked build 的 GTA VI PC 版移植工作，PortWatch 網站正透過專屬的追蹤機制，記錄社群各種嘗試重新編譯、模擬或移植遊戲的進度。該網站將進度分為從「初步研究」到「可遊玩」等階段，並以遊戲在 PC 上的幀率、視覺效果接近度以及記憶體需求作為評分標準。目前的目標是達到在主流中階 PC 上能穩定維持與 Xbox Series X 相同的 30 fps 表現，讓使用者能直觀掌握這場非官方移植競賽的實際進展。
+
+這項社群技術開發主要基於 leaked 的 Xbox Series 版本檔案，利用 x86 架構的相近性，透過類似 Wine 或 Proton 的相容性層技術進行處理。目前已有開發者在不同硬體上進行測試，例如有用戶在 i7-14700 搭配 RTX 4060 Ti 的配置下，利用 DLSS 2x 補幀技術在 1440p 解析度下達到 30 到 40 fps 的流暢表現；也有人在 Ryzen AI Max+ 395 SteamOS 掌機上展示了運行影片。此外，部分技術討論涉及使用 Vulkan 作為轉換層，以嘗試在 MacOS 的 Apple Silicon 平台上運行，但也面臨指令集從 x86 轉換為 ARM 的技術挑戰。
+
+不少留言對這種驚人的開發速度表示讚嘆，認為在執行檔釋出短短 25 天內就有如此進展實屬不可思議，甚至預測 GTA VI 可能在幾個月內就能在 PC 上流暢執行。有人指出，這種技術突破可能會迫使 Rockstar 為了防止用戶流失而加快推出官方 PC 版的時間，避免用戶因為社群移植版太好用而不再購買正版。也有留言提到，雖然目前移植版可能存在視覺或介面上的瑕疵，但這類相容性層技術的成功，正證明了透過 AI 輔助反編譯技術來實現跨平台運行的潛力。
+
+然而，也有許多評論對該網站的設計與技術細節提出質疑。有人批評該網站充斥著 LLM 產生的視覺元素，如發光的元件、閃爍的狀態點，導致介面雜亂且難以閱讀有效資訊。技術層面上，有評論提醒，僅關注平均幀率是不夠的，1% Lows（最低幀）的劇烈波動才是影響遊戲體驗的關鍵；此外，對於是否能直接在 Apple Silicon 上獲得媲美主機的效能，也有人質疑這需要昂貴的硬體才能抵銷轉換成本。最後，也有討論針對版權問題表示憂慮，認為這類行為本質上屬於侵犯知識產權，並質疑這是否會導致 Rockstar 未來更傾向於採取雲端遊戲而非發布實體遊戲版本。
+
+102 分 · 55 則留言 · 討論：https://news.ycombinator.com/item?id=50957790</p><p><small>推荐理由：画像相似度 0.60 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810230087852235"><div class="meta"><span class="who">@tiny_bus_stop</span> · Sat, 19 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117810230087852235" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810230087852235" title="favourite">♥</button></div><div class="desc"><p>🚏 　🧑‍🦽🧍🏿‍♀️️</p><p>（译）♀️</p><p><small>推荐理由：画像相似度 0.59 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117809450942275480"><div class="meta"><span class="who">@sarini@pari.cafe</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809450942275480" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809450942275480" title="favourite">♥</button></div><div class="desc"><p>有时候看酷安那种电子产品（包括但不限于电子产品）在用记录帖看着看着就会有小时候在文具吧森女吧之类的地方看别人的生活物品记录的感觉 ​:ac_classic01:​</p><p><small>推荐理由：画像相似度 0.55 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117807402756288682"><div class="meta"><span class="who">@sabishizhiren@m.cmx.im</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117807402756288682" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117807402756288682" title="favourite">♥</button></div><div class="desc"><p>看到知乎上有人提到，沈阳7号下了大雪，一直拖延了好几天，很多干道上的雪还没怎么扫。——要知道，那是沈阳，指望它像关内一样，过上几天雪就自己化了，绝对没戏，如果真没人清理，等冰雪自行融化，就得等到来年春天了。
+
+我略微翻了翻知乎的回答，大开眼界。我算是彻底明白了：你国大部分城市的“公共服务”是怎么一回事，以及，如果政府的钱和信用都不那么富裕，你国大部分城市，会面临多大的麻烦乃至人道灾难。
+
+首先，你国大部分城市的大宗“公共服务”，基本上都是外包给包工头，由承揽方先行垫资的模式，等到经费下来，承揽方拿大头，干活的临时工拿小头（这次沈阳被爆出，政府给300一天，但招聘信息却是90一天）。而且，想也知道，没点权力背景，绝对包不到这类工程。
+
+这套模式，在年景比较好、政府给钱痛快的时候还可以维持；但一旦政府给钱没那么爽快了，马上原形毕露，一层一层垮塌：
+
+前几年，遇到干活以后政府给不出钱的情况，承揽方首先拖欠的是个体劳动者的工资；但现在已经办不到了：被骗怕了的劳动者，只接受日结，欠一天都不干。
+PS：有市民问为什么不上扫雪车，原因太好理解了：那玩意的成本比人工还硬，只要一开，油钱就是实打实的，没法商量！
+
+现在，敢接政府（尤其是像沈阳这种已经实质性破产、靠转移支付吊着命的地方政府）活计的中介，也没几个了，因为全都心知肚明，政府根本没有准备这笔预算，就是打算空手套白狼，先把人骗来，先把活干完了再说。至于什么时候能拿到这笔钱，能拿到多大比例，呵呵。
+
+这样下去，你国的大城市公共服务（尤其是像北方城市扫雪这种躲不掉的大型支出），会变成什么？我也不太敢想。
+我唯一能设想的就是，可能会恢复徭役制度，强迫市民出义务工，暂时顶一顶。至于效果，很难说。
+
+https://www.zhihu.com/question/2113654528742520440</p><p><small>推荐理由：画像相似度 0.53 · 来源 home · ♥23 ↻22</small></p></div></li>
+<li data-guid="117809767064461880"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809767064461880" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809767064461880" title="favourite">♥</button></div><div class="desc"><p>くりすたログボ、全日ブルアカだと思ってたから「誰？！？！？！？？！？！」ってなってしまった（イラストの人ごめん）</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810211678946988"><div class="meta"><span class="who">@EmojiMeadow</span> · Sat, 19 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117810211678946988" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810211678946988" title="favourite">♥</button></div><div class="desc"><p>🌺☘️☘️☘️☘️☘️☘️☘️☘️
+☘️☘️☘️🌺🌺☘️🌺☘️☘️
+☘️🌺☘️☘️🌻🌺🌺☘️☘️
+☘️☘️☘️☘️☘️🐈☘️🌺☘️
+☘️☘️☘️☘️☘️🌺☘️☘️🌺
+☘️🌻🌺☘️🌺☘️☘️☘️☘️
+☘️☘️☘️🌺🌼☘️☘️☘️☘️</p><p>（译）️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️</p><p><small>推荐理由：画像相似度 0.50 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810258186177592"><div class="meta"><span class="who">@anitya@go5.dev</span> · Sat, 19 Dec 2026 · global · <a class="inst" href="https://mas.to/web/statuses/117810258186177592" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810258186177592" title="favourite">♥</button></div><div class="desc"><p>一线女明星嫁没本事的老头，到底图什么，嫁导演富商还有点盼头，嫁不如自己的过气老头演员，年纪比自己大二三十岁，难道是什么社会潜规则、女德性癖？</p><p><small>推荐理由：画像相似度 0.50 · 来源 global · ♥0 ↻0</small></p></div></li>
+<li data-guid="117808033763315980"><div class="meta"><span class="who">@ushiromuking@misskey.io</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117808033763315980" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117808033763315980" title="favourite">♥</button></div><div class="desc"><p>イリヤバニー</p><p><img src="https://mstdndaily.netlify.app/media/7f317b6459c5b866.webp" /></p><p><small>推荐理由：画像相似度 0.89（文本+图） · 来源 home · ♥0 ↻17</small></p></div></li>
+<li data-guid="117810191486658566"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117810191486658566" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810191486658566" title="favourite">♥</button></div><div class="desc"><p>まともな人がいないよ～</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117809562604054904"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809562604054904" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809562604054904" title="favourite">♥</button></div><div class="desc"><p>Show HN: 使用單張 RTX 3090 執行 Mistral 5 Nano (95B) 可達 107.9 tok/s (chonk.cpp)
+https://github.com/V3sr/chonk.cpp
+原標題：Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)
+
+chonk.cpp 開源專案成功讓 Mistral 5 Nano 模型在單張 RTX 3090 顯示卡上展現出極高的運算效率。透過優化技術，該專案在處理 95B 參數規模的模型時，能在 24 GB VRAM 的限制下，達到每秒 107.92 個 token 的生成速度，效能較傳統版本提升了數倍。這項技術突破讓使用者能在消費級硬體上運行具備高度智慧水平的模型，並在長文本處理時仍能維持穩定的輸出速率，縮短了等待首字產生的延遲時間。
+
+技術實現上，該專案基於 llama.cpp 並引入了多項關鍵優化，包括 CUDA MoE 熱專家快取、非同步 PCIe 預取技術、緊湊型 GDP3 以及 MTP-2 滾回機制。作者在測試中利用一台搭載 Ryzen 9 9950X3D2 與 64 GB DDR5 的 Windows 11 系統，透過將專家權重存放於系統 RAM 並在運算時預先從 PCIe 傳輸，成功解決了記憶體容量不足的問題。實驗數據顯示，在 Q8_0-MXFP4 量化格式下，處理 32K context 長度時的 decode 速度可從 67.63 提升至 79.33 token per second。
+
+Hacker News 的使用者對此成果表示驚嘆，認為這讓個人電腦具備了運行 Haiku 等級模型的實力，對於需要大量 token 產出的 Agentic 工作負載來說，其節省的 API 成本極高，經濟效益顯著。也有留言補充，在類似硬體環境下使用 Qwen4 35B 模型也能獲得極高的生成速度，顯示出當前在地執行大型語言模型的技術趨勢。此外，也有人認為這種技術讓使用者能在不依賴雲端服務的情況下，擁有接近專業級模型的開發與對話體驗。
+
+然而，社群中也有不少質疑聲浪，部分留言指出單純追求 token per second 的指標可能存在「古德哈特定律」的問題，因為透過調整量化精度或縮減上下文長度，可以輕易取得極高的數值，而不一定代表真正的效能提升。也有人認為，在不同硬體架構（如超微的 Strix Halo）或不同作業系統（如 Linux）上的表現尚待驗證，且目前的測試數據在不同量化參數與上下文環境下的變動很大，缺乏一個統一且無法被操縱的「單位智慧效能」指標來衡量模型表現。
+
+101 分 · 34 則留言 · 討論：https://news.ycombinator.com/item?id=50956530</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810168000414031"><div class="meta"><span class="who">@umbralgold</span> · Sat, 19 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117810168000414031" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810168000414031" title="favourite">♥</button></div><div class="desc"><p>The fact that I have not found such a quality in myself does not mean that someone as brilliant as Figueroth couldn&#x27;t find something in me worthwhile. 
+
+— dimension 20: fantasy high: sophomore year</p><p>（译）只是因为我没有发现这样的品质,并不意味着像Figueroth那样聪明的人,</p><p><small>推荐理由：画像相似度 0.49 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117809751772109737"><div class="meta"><span class="who">@glazygalaxy@neodb.social</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809751772109737" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809751772109737" title="favourite">♥</button></div><div class="desc"><p>想读 Call Me By Your Name</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻1</small></p></div></li>
+<li data-guid="117810168632314494"><div class="meta"><span class="who">@halllki@misskey.io</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117810168632314494" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810168632314494" title="favourite">♥</button></div><div class="desc"><p>スシローでちょっとだけ食い、帰りのコンビニで残りの腹を満たす行為　割りと好き。</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117809757568053652"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809757568053652" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809757568053652" title="favourite">♥</button></div><div class="desc"><p>Redis 確認 GitHub 遭入侵：遭劫持帳號影響簽署金鑰
+https://knoxcall.com/blog/article/redis-github-breach-package-signing-key
+原標題：Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key
+
+Redis 確認發生 GitHub 帳號遭劫持事件，導致其 Linux APT 軟體包簽署金鑰遭到威脅。攻擊者首先入侵 Redis 使用的第三方測試結果管理服務，並藉此獲取憑證，進而取得兩名工程師的 GitHub 帳號權限。攻擊者利用這些權限在多個公開儲存庫中植入惡意 CI 工作流，透過 toJSON(secrets) 指令將環境變數中的所有機密資訊序列化並印在日誌中，導致包括 AWS 憑證、AI API 權限以及用於簽署軟體包的私鑰在內的敏感資料外洩。雖然 Redis 表示目前尚未發現已發佈的軟體包有被篡改的跡象，但由於金鑰曾處於可被讀取的環境中，公司已採取金鑰輪換措施。
+
+本次資安事件涉及多個具體技術環節與產品，攻擊者利用 GitHub Actions 進行惡意操作，並針對 RediSearch、RedisJSON 與 RedisTimeSeries 等公開儲存庫進行滲透。在資料外洩方面，已有 26 個資料庫的備份資料被竊取，規模達 8.4MB。受影響的範圍也波及下游使用者，導致使用舊金鑰的 Docker 基礎鏡像與 CI 流水線在執行 apt-get update 時出現 NO_PUBKEY 錯誤。除了 Redis 之外，文中提到 HashiCorp 的 GitHub 機器人帳號也曾遭劫持，影響到 Vault、Consul 與 Packer 等產品；此外，bex-co/bex 儲存庫也遭遇類似攻擊，將 Kubernetes 秘密資訊直接寫入公開的 GitHub Actions 日誌中。
+
+Hacker News 的討論聚焦於 CI/CD 環境中機密管理（Secrets）的系統性風險。有人指出，未來業界可能需要將「機密資訊的第二因素驗證」納入標準做法，特別是針對具有寫入權限或部署基礎設施的敏感操作。也有人建議，與其依賴複雜工具，不如採用人工審核與單一部署人員的模式來減少錯誤，或者利用雲端金鑰管理服務（Key Vault）僅開放「簽署操作」而非暴露私鑰本身。此外，有人提到軟體供應鏈的風險已讓開發者對依賴 Redis 的系統感到擔憂，並討論到資安防禦中「修改程式碼權限」與「部署權限」應與之分離的傳統原則。
+
+101 分 · 22 則留言 · 討論：https://news.ycombinator.com/item?id=50957204</p><p><small>推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117809395301013155"><div class="meta"><span class="who">@shiroyama_ab@misskey.io</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809395301013155" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809395301013155" title="favourite">♥</button></div><div class="desc"><p>謎のモーニングを食べる​:blobcat_nomming:​</p><p><small>推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810144436888399"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117810144436888399" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810144436888399" title="favourite">♥</button></div><div class="desc"><p>今日：これを完成させる​:lazu_gunya:​
+
+RE: https://mi.shiromaru.work/notes/auwdqur2tgqu0394</p><p><small>推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117809876617520414"><div class="meta"><span class="who">@ayanepuna@misskey.io</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117809876617520414" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117809876617520414" title="favourite">♥</button></div><div class="desc"><p>C109のお品書きです！
+
+3日目　西1　ふ43a
+「Citrus junos」
+
+色紙は余裕があれば描いて持っていくけどまだわからないです…！
+
+RE: https://misskey.io/notes/au9o2ohbxflr09lv</p><p><img src="https://mstdndaily.netlify.app/media/82c5b4c7844c01c6.webp" /></p><p><small>推荐理由：画像相似度 0.55（文本+图） · 来源 home · ♥0 ↻3</small></p></div></li>
+<li data-guid="117810178868056104"><div class="meta"><span class="who">@EmojiPrincess</span> · Sat, 19 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117810178868056104" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810178868056104" title="favourite">♥</button></div><div class="desc"><p>⠀ ⠀ ⠀  👸🏿         🤚🏿
+　   🚿🚿🚿🚿
+    🚿   🚿
+   👇🏿  🚿🚿 
+  　 🚿🚿🚿
+　 🚿🚿🚿🚿
+　    👠     👠 
+it&#x27;s an honor. i&#x27;m the princess of showers</p><p>（译）⠀ ⠀              这是个荣誉.我是淋浴的公主</p><p><small>推荐理由：画像相似度 0.47 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810123425196199"><div class="meta"><span class="who">@osanai@misskey.io</span> · Sat, 19 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117810123425196199" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810123425196199" title="favourite">♥</button></div><div class="desc"><p>2日目特に用事もなく夜まで東京にいなきゃならないのでスタバで読みたい
+
+RE: https://misskey.io/notes/aux8jgiidzrw129s</p><p><small>推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117810258213753373"><div class="meta"><span class="who">@packet_storm@infosec.exchange</span> · Sat, 19 Dec 2026 · global · <a class="inst" href="https://mas.to/web/statuses/117810258213753373" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117810258213753373" title="favourite">♥</button></div><div class="desc"><p>Linux Kernel kTLS Local Privilege Escalation https://packetstorm.news/files/248930 #exploit</p><p>（译）系统的使用率:</p><p><small>推荐理由：画像相似度 0.47 · 来源 global · ♥0 ↻0</small></p></div></li>
+<li data-guid="117803835216194660"><div class="meta"><span class="who">@sarini@pari.cafe</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117803835216194660" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117803835216194660" title="favourite">♥</button></div><div class="desc"><p>真的要睡了 ​:aru_520:​</p><p><img src="https://mstdndaily.netlify.app/media/08b24f199b76f640.webp" /></p><p><small>推荐理由：画像相似度 1.72（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804373137971911"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804373137971911" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804373137971911" title="favourite">♥</button></div><div class="desc"><p>Pangram 獎金已被領取
+https://www.pangram.com/blog/false-positive-bounty-update-2026
+原標題：Pangram Bounty Claimed
+
+Pangram 宣佈其針對 AI 檢測誤判（false positive）所設立的獎金已被領取。這項挑戰要求參與者提供一段 750 字以上、於 2021 年前發布且完全由人類撰寫，卻被 Pangram 判定為 75% 以上 AI 輔助或 AI 撰寫的文本。透過這次競賽，Pangram 發現了自身模型的一個新錯誤類型，即重複性極高的催眠式文本（hypnotic text），這有助於後續優化模型。
+
+獲獎者透過多種技術手段進行大規模篩選，首先嘗試使用基於 ModernBERT 的三種小型分類模型，結合嵌入（embeddings）與結構特徵，對超過 214 萬字的網路小說與 3460 萬頁的 Common Crawl 頁面進行掃描，並利用 43 個子代理程序進行過濾，但最終未能發現符合條件的樣本。最終獲勝的關鍵是透過直覺，針對 2000 年代初期的催眠式情色音檔進行測試，並利用 Google Gemini 4 Neon 掃描存放於 Google Drive 2020 年上傳的 1000 多份催眠式情色腳本，成功找出符合條件的誤判文本。
+
+對於此次結果，有留言指出這種誤判可能源於模型過度擬合（overfitting），且獲獎樣本屬於極其特殊的類型，這讓檢測技術的實際應用面臨挑戰。也有留言提到，雖然 Pangram 宣稱誤判率極低，但在創作社群中，這類工具已成為騷擾創作者的手段，一些群組會付費掃描 Fanfiction（同人小說）作品，一旦被判定為 AI 生成，創作者就會遭到圍攻，甚至有人因此放棄寫作。此外，有人質疑目前的 AI 檢測器多半是「江湖騙術」（snake oil），因為對於使用者而言，52% 的 AI 判定結果在感官上就等同於「一半是機器寫的」，這對學術或職業生涯可能造成毀滅性打擊。
+
+社群也針對技術指標與檢測侷限性提出質疑。有人指出，相比於誤判（false positive），漏判（false negative）更具挑戰性，因為漏判才是惡意使用者真正追求的目標。也有留言批評廠商不應過度誇大準確率，認為即便誤判率僅為萬分之一，若應用於全美大學生規模，仍會導致數千名無辜學生受害；若檢測器判定的百分比與人類直覺不符，將會誤導一般大眾，進而引發數位獵巫行動。
+
+103 分 · 43 則留言 · 討論：https://news.ycombinator.com/item?id=50944080</p><p><small>推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117799466080903814"><div class="meta"><span class="who">@baibujiuzheying@wxw.moe</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117799466080903814" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117799466080903814" title="favourite">♥</button></div><div class="desc"><p>草啊。。。现在工作是真不好找啊，女主跟总裁一夜情以后第三章才找到实习，女主闺蜜第 20 章才找到工作，每章要说 800 遍现在工作不好找， 女主被小人陷害，但是因为跟总裁有男女关系，所以实习才没被辞退。。。。天啊。。。。总裁文怎么降级成这样了</p><p><small>推荐理由：画像相似度 0.54 · 来源 home · ♥42 ↻58</small></p></div></li>
+<li data-guid="117804608947653040"><div class="meta"><span class="who">@palimpsestebot@mastodon.social</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804608947653040" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804608947653040" title="favourite">♥</button></div><div class="desc"><p>Again at Christmas did we weave
+The holly round the Christmas hearth;
+The silent snow possess&#x27;d the earth,
+And calmly fell our Christmas-eve:
+
+— Lord Alfred Tennyson
+https://palimpseste.vercel.app/#text/266c2570-2131-4b26-9f57-35bc445388f2
+#lit #bookstodon #books #literature</p><p>（译）圣诞节我们又了圣诞炉周围的圣诞,沉默的雪了地球,</p><p><small>推荐理由：画像相似度 0.53 · 来源 home · ♥0 ↻1</small></p></div></li>
+<li data-guid="117804479049754982"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804479049754982" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804479049754982" title="favourite">♥</button></div><div class="desc"><p>​:shiromaru_uuu:​</p><p><img src="https://mstdndaily.netlify.app/media/eeb04656963d11ff.webp" /></p><p><small>推荐理由：画像相似度 1.29（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117802734494960456"><div class="meta"><span class="who">@asnaronna@misskey.io</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117802734494960456" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117802734494960456" title="favourite">♥</button></div><div class="desc"><p>お表紙</p><p><img src="https://mstdndaily.netlify.app/media/e84113ee50446125.webp" /></p><p><small>推荐理由：画像相似度 1.25（文本+图） · 来源 home · ♥0 ↻40</small></p></div></li>
+<li data-guid="117804501025718165"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804501025718165" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804501025718165" title="favourite">♥</button></div><div class="desc"><p>なにｯ
+
+https://x.com/araki_jojo/status/2133393722461376765</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804607369744684"><div class="meta"><span class="who">@ShibaEveryHour</span> · Fri, 18 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117804607369744684" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804607369744684" title="favourite">♥</button></div><div class="desc"><p></p><p><img src="https://mstdndaily.netlify.app/media/317fcd14b63470ab.jpeg" alt="a random shiba from shibes.lol" /></p><p class="img-alt">🖼 a random shiba from shibes.lol</p><p><small>推荐理由：画像相似度 1.17（图） · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804077154849305"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804077154849305" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804077154849305" title="favourite">♥</button></div><div class="desc"><p>Bumbition – 一條通往人生成功的替代路徑
+https://www.noahpinion.blog/p/bumbition
+原標題：Bumbition – An alternative route to success in life
+
+「Bumbition」的概念挑戰了傳統對於成功與野心的單一認知，主張一種結合「遊手好閒」與「強大野心」的特殊生活路徑。作者認為，過度專注於既定目標的野心，往往會讓人陷入平庸的瑣事中，而那些看似無所事事、在生活中漫遊與探索的人，反而能在正確的機會出現時，展現出驚人的爆發力與創造力。這種生活方式的核心不在於漫無目的的懶散，而是在於透過非結構化的自由時間來擴張視野、培養興趣，並建立跨領域的社交網路，從而在 AI 時代的複雜問題中尋找真正的價值與突破口。
+
+文中舉出多位成功人士作為論據，包括 TypeSafe AI 的創辦人 Sasha Sheng 與 Diogo Almeida，他們曾一度失業、玩遊戲或進行藝術探索，後來卻創立了估值 75 億美元的公司並開發出 Jev 模型；此外還提到蘋果的創辦人賈伯斯曾在印度尋求啟蒙，以及 Charles Darwin、James Cameron 和 Haruki Murakami 等人也都曾有過看似漫無目的的時期。作者也引用了 Paul Graham 與 Peter Thiel 的觀點，強調過度追求特定的社會成就（如最高法院 clerkship）可能會讓人錯失更重大的創新機會。
+
+Hacker News 的許多留言對此觀點表示共鳴，認為「漫遊」能讓思想在無壓力的狀態下進行「重組創新」，正如農田需要休耕以恢復養分。有人指出，過度忙碌的人往往沒有時間變得聰明或有趣，因為這需要大量的非經濟動機探索。也有留言補充，這種生活方式需要強大的社會安全網或經濟後盾作為緩衝，讓人在「脫軌」後仍有能力重回軌道，並認為在 AI 時代，設定正確目標的能力比單純的努力更為關鍵。
+
+然而，社群中也存在強烈的質疑與反駁，多數意見直指這篇文章存在嚴重的「倖存者偏差」。有人指出，文中提到的成功案例多半是原本就極具天賦的精英，他們只是在「有保障的情況下」遊蕩，若換作一般人，這種生活可能會直接導致流落街頭或陷入成癮。也有留言批評這僅僅是「有錢人的度假」，並質疑這類成功故事將「特權」包裝成了「生活哲學」，忽略了大多數人缺乏這種冒險資本的事實；此外，也有人認為這是一種過於簡化的資本主義神話，忽視了持續投入與穩定的執行力才是成功的關鍵。
+
+101 分 · 61 則留言 · 討論：https://news.ycombinator.com/item?id=50932152</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804622166623937"><div class="meta"><span class="who">@Tess@chatty.frogawampus.co.uk</span> · Fri, 18 Dec 2026 · global · <a class="inst" href="https://mas.to/web/statuses/117804622166623937" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804622166623937" title="favourite">♥</button></div><div class="desc"><p>Climate Denier (keeps your environment constant so you never get to feel temperature change ever again)</p><p>（译）气候拒绝 (保持环境恒定,使您永远不会感觉到温度变化)</p><p><small>推荐理由：画像相似度 0.52 · 来源 global · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804033773949675"><div class="meta"><span class="who">@Gee@m.otter.homes</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804033773949675" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804033773949675" title="favourite">♥</button></div><div class="desc"><p>rt无端联想有网友说贾诩是一款三国时期的ChatGPT</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804555957202448"><div class="meta"><span class="who">@theresnotime@fox.nexus</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804555957202448" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804555957202448" title="favourite">♥</button></div><div class="desc"><p>idk</p><p>（译）其他</p><p><img src="https://mstdndaily.netlify.app/media/67f99848c8571061.png" alt="The word &quot;PAWJOBS&quot; in the Oreo font" /></p><p class="img-alt">🖼 The word &quot;PAWJOBS&quot; in the Oreo font</p><p><small>推荐理由：画像相似度 1.02（文本+图） · 来源 home · ♥0 ↻1</small></p></div></li>
+<li data-guid="117804606275936723"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804606275936723" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804606275936723" title="favourite">♥</button></div><div class="desc"><p>もっともっともっとワガママになろうぜ君の人生☆</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804556076923892"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804556076923892" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804556076923892" title="favourite">♥</button></div><div class="desc"><p>​:lazu_tktk_sanpo:​
+
+RE: https://misskey.io/notes/auvu27gxyjm21dm1</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804391872459774"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804391872459774" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804391872459774" title="favourite">♥</button></div><div class="desc"><p>Ask HN: 我現在該如何安全地銷毀文件？
+https://news.ycombinator.com/item?id=50939678
+原標題：Ask HN: How should I securely shred documents now?
+
+發文者想了解現在在家中安全銷毀文件的簡單方法，特別是在看到有人利用 AI 技術將碎紙重新拼湊完整的影片後，對於目前的安全性感到疑慮。回覆者對此趨勢的看法不一，有些人認為 AI 降低了拼湊的門檻，使得原本極其耗時的工作變得可行；但更多人認為這並非全新的威脅，過去透過人工拼湊早已可行，只是現在技術讓成本降低，因此建議應根據資訊敏感度選擇對應的處理方式。
+
+關於硬體設備的選擇，回覆者建議購買高品質的碎紙機以降低風險。有人指出市面上便宜的碎紙機產出的條狀或大塊碎紙極易被重新辨識，建議至少要使用能達到 P-4 或 P-5 等級以上的微切（micro-cut）碎紙機，因為細小的碎塊會增加拼湊難度。也有人推薦使用更專業的設備，例如 HSM 等品牌的高階碎紙機，認為對於銀行對帳單或身分證件而言，微切碎紙機已足夠安全。若處理的是極度敏感的資訊，如加密貨幣助記詞或長期密碼，則建議不要依賴碎紙機。
+
+關於物理性的徹底銷毀，回覆者提出了多種替代方案。焚燒被認為是最徹底的方法，因為將紙張燒成灰燼能從分子層面破壞資訊，但有人提醒在公寓環境中操作不便且燒大疊紙張時通風不良。浸泡與化解也是常見建議，有人分享將碎紙放入水中浸泡、攪拌並弄成糊狀（pulping），甚至可以壓成紙磚後再焚燒，或是使用漂白水混合以溶解墨水。此外，也有人提到利用溶解服務，將文件裝入密封箱交由專業公司處理，將紙張完全化為紙漿進行回收。
+
+關於實務操作上的策略，回覆者建議透過分散風險來降低攻擊者的回報率。有人建議將碎紙分批、分次並分開丟棄在不同的垃圾收集點，避免攻擊者一次獲得完整的拼湊材料；也有人建議在碎紙前先用黑色麥克筆塗黑敏感資訊，降低拼湊後的價值。回覆者認為，一個人如果願意花大量時間去翻找垃圾並拼湊碎紙，那他更有可能採取其他更直接的犯罪手段（如入室竊盜或網路駭客）。總結來說，對於一般日常文件，使用高品質微切碎紙機配合分散丟棄，已足以應對絕大多數的常規威脅。
+
+29 分 · 80 則留言</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻1</small></p></div></li>
+<li data-guid="117804289407714944"><div class="meta"><span class="who">@zhaizhai@pullopen.xyz</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804289407714944" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804289407714944" title="favourite">♥</button></div><div class="desc"><p>@uknowwhy nice</p><p>（译）@uknowwhy好</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804294528865399"><div class="meta"><span class="who">@zhaizhai@pullopen.xyz</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804294528865399" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804294528865399" title="favourite">♥</button></div><div class="desc"><p>我看到同年龄同性别的HRV参考数值是75不禁陷入沉思 真是焦虑抑郁的数字化体现</p><p><img src="https://mstdndaily.netlify.app/media/e71362a8a2c22da5.jpeg" /></p><p><small>推荐理由：画像相似度 0.66（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804465450700673"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804465450700673" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804465450700673" title="favourite">♥</button></div><div class="desc"><p>あ～っえっちなのはいけません～っお客様～っ</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804566392444124"><div class="meta"><span class="who">@voidbot</span> · Fri, 18 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117804566392444124" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804566392444124" title="favourite">♥</button></div><div class="desc"><p>21b. Make code correct first and fast second. Writing a test that exercises the code you’re profiling with timing around it makes knowing when you’re done easier, and can be left in the test suite to prevent performance regressions.
+
+(With the usual note that adding timing code always changes the performance characteristics of the code, making performance work one of the more frustrating tasks.)</p><p>（译）21b. 首先,要做代码的正确,第二是快速.写一个测试,它将你配置的代码进行练习,并随时对其进行调整,使得知道你完成了什么时候变得更容易,并且可以留在测试组中以防止性能回归. (通常注意的是,添加时间代码总是改变代码的性能特性,使性能工作成为最令人丧的任务之一.</p><p><small>推荐理由：画像相似度 0.49 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117804559333902592"><div class="meta"><span class="who">@zhaizhai@pullopen.xyz</span> · Fri, 18 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117804559333902592" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117804559333902592" title="favourite">♥</button></div><div class="desc"><p>rt 以前和老板上床是为了不工作，现在是为了有份工作，太经济下行了</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻1</small></p></div></li>
+<li data-guid="117798611433896119"><div class="meta"><span class="who">@destino_segnato@misskey.io</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798611433896119" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798611433896119" title="favourite">♥</button></div><div class="desc"><p>こんなに寒がりだっけって思ってる　今3枚くらい来てる</p><p><small>推荐理由：画像相似度 0.60 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117799094189413746"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117799094189413746" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117799094189413746" title="favourite">♥</button></div><div class="desc"><p>そげぶ！</p><p><small>推荐理由：画像相似度 0.58 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798648171651468"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798648171651468" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798648171651468" title="favourite">♥</button></div><div class="desc"><p>むむむ</p><p><small>推荐理由：画像相似度 0.57 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798622695929848"><div class="meta"><span class="who">@osanai@misskey.io</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798622695929848" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798622695929848" title="favourite">♥</button></div><div class="desc"><p>かわいそうやめてね</p><p><small>推荐理由：画像相似度 0.56 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798676822623940"><div class="meta"><span class="who">@destino_segnato@misskey.io</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798676822623940" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798676822623940" title="favourite">♥</button></div><div class="desc"><p>虹になる</p><p><small>推荐理由：画像相似度 0.56 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798846383108587"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798846383108587" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798846383108587" title="favourite">♥</button></div><div class="desc"><p>我不要你那該死的 Claude 輸出結果
+https://news.ycombinator.com/item?id=50927814
+原標題：I don&#x27;t want your goddamn Claude output
+
+發文者對職場中充斥著大量由 Claude 生成且未經修飾的長篇文字感到極度憤怒，認為這種行為顯示出傳送者不僅不具專業素養，甚至企圖將 AI 生成的雜訊當作工作任務指派給他人，完全不尊重接收者的時間與認知成本。發文者抱怨這些 AI 產出內容既冗長又缺乏實質思考，並對那些詢問「這有道理嗎？」或「我們該針對哪裡採取行動？」的行為感到不耐，認為如果傳送者自己都無法理解 AI 寫了什麼，就不應該參與對話。整體討論呈現出對「AI 溝通禮儀」缺失的高度集體共憤，以及對人類因依賴 AI 而導致思考能力下降的擔憂。
+
+回覆者主要討論溝通禮儀與資訊對稱性的問題。有人指出將 AI 輸出直接貼上來是一種缺乏尊重的行為，認為這是一種「資訊不對稱」的惡行，因為接收者被迫花費大量精力去解讀那些本應由人類思考並整理出的重點。有人建議，若必須使用 AI，應該將「提示詞（Prompt）」一併附上，因為提示詞才代表了人類真正的思考邏輯。也有人分享了處理方式，例如在個人文件中明確標記哪些是人類寫的、哪些是 AI 生成的，以示誠實；或者直接回覆對方「請將內容精簡成人類可讀的格式」，拒絕閱讀長篇的 AI 廢話。
+
+另一類討論聚焦於職場文化與個人生產力的變遷。有人分享在公司內部，當員工開始用 AI 代替直接溝通時，組織內的互動會變得冷漠且缺乏效率，甚至導致某些人因只會使用 AI 而面臨被取代的風險。也有人提到，使用 AI 來「替代」思考而非「輔助」思考，會讓溝通變成一種「肉身代理（Meat proxy）」的低效過程，使用者只是在幫 AI 搬運訊息。此外，也有人提出技術性的防禦對策，例如利用自己的 AI Agent 來過濾或摘要他人的 AI 訊息，以建立一道個人的資訊防火牆。
+
+關於 AI 如何改變工作質量的討論也相當激烈。有人指出，目前的技術趨勢正讓溝通成本反而變高，因為人類原本寫三五行信件或文件只需幾分鐘，現在卻要花時間去消化 AI 產出的幾十頁內容；也有人認為，這反映了現代工作者正趨向於「懶惰」與「不負責任」，因為他們不再願意為產出物負責，而是將責任推給 Claude。總結來說，這場討論的核心共識是：AI 的出現不應成為人類逃避思考與放棄溝通禮儀的藉口，若不建立新的社交與技術規範來規範 AI 產出的使用，溝通將會陷入無止盡的低品質資訊泥淖。
+
+394 分 · 140 則留言</p><p><small>推荐理由：画像相似度 0.55 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798925333201196"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798925333201196" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798925333201196" title="favourite">♥</button></div><div class="desc"><p>動態奇異機器編程
+https://openai.com/index/dynamic-weird-machine-programming/
+原標題：Dynamic Weird Machine Programming
+
+OpenAI 發表關於「動態奇異機器編程（Dynamic Weird Machine Programming）」的研究，指出 AI 模型正改變網路攻擊的本質。傳統上，開發一個可靠的漏洞利用程式（Exploit）極其困難，必須預先處理複雜的記憶體佈局、作業系統差異與硬體配置；但透過將推理模型與漏洞利用技術結合，攻擊者不再需要開發針對特定環境的單一程式，而是讓模型在執行過程中，根據目標系統即時回傳的記憶體內容，動態調整攻擊行為與載荷。這種「模型在迴圈中」的攻擊方式，讓原本被認為極難利用的漏洞，變得具備高度的可靠性。
+
+研究團隊以 NGINX 的一個 HTTP/2 漏洞（CVE-2026-123007）作為案例進行測試。在 Rocky Linux 伺服器的壓力測試環境下，傳統的硬編碼漏洞利用程式會因為記憶體佈局不符合預期而導致失敗，但使用 GPT-6 Cyber 驅動的攻擊程式卻能根據即時讀取的記憶體資訊，自動尋找合適的物件並完成遠端程式碼執行。實驗顯示，這種技術不僅能處理不同的作業系統，還能根據目標是否支援 AVX-512 指令集來即時判斷，進而完成攻擊。研究指出，這種能力會大幅提升漏洞的實際威脅程度，建議防禦者應重新評估漏洞的嚴重性等級。
+
+Hacker News 的評論對此現象表示高度關注，並討論了技術發展對軟體生態的影響。有人指出，隨著 AI 攻擊成本降低且能力擴張，使用 AI 進行自動化防禦將成為維護網路服務的硬性需求，且這可能導致防禦與攻擊的平衡向攻擊方傾斜。也有留言補充，這可能會引發程式設計的「極簡主義」運動，讓開發者減少對複雜第三方函式庫的依賴，甚至促使企業開發自有的代理伺服器以增加攻擊難度。此外，也有觀點認為，雖然攻擊技術在進化，但這也會催生對資安工程師的需求，利用 AI 工具來進行持續性的漏洞監控與修補。
+
+然而，社群中也存在強烈的質疑與分歧。有人認為這類技術在實際滲透中並不具備優勢，因為攻擊者通常追求的是低調且穩定的攻擊，而 AI 產生的不確定性可能導致系統崩潰或觸發警報，反而暴露行蹤。另有評論質疑 OpenAI 的研究結果過於樂觀，認為僅憑單一漏洞的成功案例不足以證明其通用性，並擔心這僅是為了推銷產品而進行的行銷手段。此外，有討論點出，OpenAI 建議防禦者使用其技術來檢驗漏洞，卻將這些強大的工具限制在受控範圍內，這種做法引發了關於技術壟斷以及「創造問題再販售解決方案」的道德與競爭爭議。
+
+100 分 · 57 則留言 · 討論：https://news.ycombinator.com/item?id=50919046</p><p><small>推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798748345234614"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798748345234614" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798748345234614" title="favourite">♥</button></div><div class="desc"><p>Muse Ember 1.1
+https://dev.meta.ai/models/muse-ember
+原標題：Muse Ember 1.1
+
+Meta 推出的 Muse Ember 1.1 是一款專為高規模 Agentic 工作流（Agentic Workflows）設計的多模態輕量化模型，旨在透過極高的成本效益來執行大規模的自動化任務。其核心設計目標是讓 AI Agent 在處理程式碼子任務、工具調用、文件摘要與資訊提取時，能夠在不降低速度的前提下進行大規模並行處理。透過將 Muse Ember 與較大型的 Muse Wonder 或 Muse Spark 模型搭配使用，開發者可以根據任務的複雜度進行層次化的配置，利用小模型處理高頻率的執行任務，並結合大模型進行深層的規劃與推理，從而建構完整的端對端自動化流程。
+
+在實際應用與技術表現上，Muse Ember 1.1 展現了極佳的執行速度與成本優勢，在某些測試中，其 p95 延遲僅為 2.2 秒，比領先的開源模型快 4 到 13 倍。該模型支援文字、圖像、音訊與影片的原始輸入，並在 AutomationBench-AA 等評測中取得優異表現。企業端如 Box 使用它來進行合約風險評估與候選人篩選；甲骨文與 Cloudflare 的技術主管也證實其在多重儲存庫調查與高吞吐量工作負載中的卓越性能。此外，該模型也提供多種訂閱方案，從每月 5 美元的入門級計畫到每月 200 美元的專業級計畫不等，並支援透過 Google Cloud 進行企業級部署。
+
+Hacker News 的開發者對該模型的性能與成本優勢表示認同，有人指出 Muse Ember 1.1 在程式碼任務上的表現與 DeepSeek Flash 不相上下，且其極低的成本讓開發者能在大型任務中將其作為子代理（Subagent）來降低支出。也有留言補充，雖然 Meta 近期在某些領域表現平平，但其對於開源權重（Open Weights）生態系的貢獻不容忽視，Muse Ember 在處理複雜工程任務與多模態輸入時展現了令人驚訝的能力。此外，有人提到在進行程式碼遷移（Porting Code）的測試中，該模型能以遠低於原先所需的成本與代理數量完成任務，實作效率極高。
+
+然而，社群中也存在不少質疑與分歧。關於模型權重的發布，許多開發者直言「沒有權重就沒有興趣」，批評 Meta 試圖轉向封閉的商業模式，而非維持其在開源界的領導地位。在技術對比上，有人實測發現 1.1 版本雖然比 1.0 版便宜一半，但智慧程度並無顯著提升，且在某些複雜任務下，增加投入反而會降低品質；也有人認為 DeepSeek Flash 1214 在各方面表現上仍優於 Muse Ember。此外，關於 Meta 獲取企業證言的手段，有人質疑其商業合作的真實性；亦有使用者不滿 Meta 在 WhatsApp 等產品中過度推廣 AI 功能，認為這是在干擾使用者體驗並進行監控資本主義的擴張。
+
+101 分 · 38 則留言 · 討論：https://news.ycombinator.com/item?id=50925648</p><p><small>推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117799104106076918"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117799104106076918" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117799104106076918" title="favourite">♥</button></div><div class="desc"><p>もしかして：雨の日は外出しない方がいい</p><p><small>推荐理由：画像相似度 0.54 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798650025548177"><div class="meta"><span class="who">@destino_segnato@misskey.io</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798650025548177" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798650025548177" title="favourite">♥</button></div><div class="desc"><p>​:sheep_comfy:​寒すぎてうごきたくない</p><p><small>推荐理由：画像相似度 0.53 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798951933575684"><div class="meta"><span class="who">@HiroseEsaki@pari.cafe</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798951933575684" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798951933575684" title="favourite">♥</button></div><div class="desc"><p>好想看老产abo，老产哨向，老产年龄操作，老产穿越，老产被关进xx房间，老产长篇剧情，老产短篇剧情，老产小段子，老产色图，老产漫画，老产官方售后，老产民间补全，老产性转gl，老产单性转gb，老产拟兽，老产拟宝，老产宝可梦小队，老产fgo职业，老产ff14职业，老产在喷喷里是章鱼还是鱿鱼啊？
+我好压抑啊！我在人森捏老产，动森捏老产，ff14捏老产，做了老产努努带着到处跑，去哪都掏出一对娃娃拍照，我的人生已经被两个男同性恋毁了！</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798601893734974"><div class="meta"><span class="who">@destino_segnato@misskey.io</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798601893734974" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798601893734974" title="favourite">♥</button></div><div class="desc"><p>おはよう　さっむい……</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798675671590496"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798675671590496" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798675671590496" title="favourite">♥</button></div><div class="desc"><p>雨の日に運動してこれになるか</p><p><img src="https://mstdndaily.netlify.app/media/593ea556a4f22396.webp" /></p><p><small>推荐理由：画像相似度 0.83（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798765090063383"><div class="meta"><span class="who">@hn250@social.lansky.name</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798765090063383" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798765090063383" title="favourite">♥</button></div><div class="desc"><p>I don&#x27;t want your goddamn Claude output
+
+Discussion: https://news.ycombinator.com/item?id=50927814</p><p>（译）我不想你的可怜的克劳德输出讨论:</p><p><small>推荐理由：画像相似度 0.51 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117799073875958990"><div class="meta"><span class="who">@Gee@m.otter.homes</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117799073875958990" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117799073875958990" title="favourite">♥</button></div><div class="desc"><p>网友说得对啊</p><p><img src="https://mstdndaily.netlify.app/media/26fb7d65ac3c8e29.jpeg" /></p><p><small>推荐理由：画像相似度 0.75（文本+图） · 来源 home · ♥0 ↻4</small></p></div></li>
+<li data-guid="117798761154874015"><div class="meta"><span class="who">@cdn0x12@scg.owu.one</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798761154874015" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798761154874015" title="favourite">♥</button></div><div class="desc"><p>FW: https://annas-archive.gl/
+
+&quot;安娜的档案&quot;落幕
+
+由于疑似遭遇了执法行动，我们目前已无法访问自己的服务器。好在志愿者团队成员均平安无恙，但在没有服务器且无法访问数据的情况下，我们已无力继续运营。这很可能意味着“安娜的档案”就此画上句号。
+
+我们绝大部分的数据已由志愿者和少数机构/公司完成了备份。接下来，我们将探索各种可行方案，以确保这些数据能够得到长期保存。
+
+至于捐款，我们也同样在很大程度上失去了对资金账户的访问权限。过去每月的捐款原本也仅仅勉强够维持服务器运转。目前我们手里还有少许结余，我们将把这笔资金全部投入到数据的长期保存工作中。
+
+遗憾的是，我们无法退还任何捐款。如果未来有朝一日项目能够重启，我们会竭尽全力承认并保留大家现有的会员资格。我们深知这令人倍感沮丧，对此我们深表歉意。
+
+为了方便大家识别安娜未来发布的官方消息，以下附上她的公钥：-----BEGIN PGP PUBLIC KEY BLOCK-----
+ 
+xjMEAAAAABYJKwYBBAHaRw8BAQdALQ/QcjyTg8kjI3qpoudsCX+jwh5tl2ExBBm0
+LgE9hHnNDkFubmEgQXJjaGl2aXN0wmEEExYIABMFAgAAAAAJENsxLDJ+WGBAAhsD
+AABppwEArVPP1JLxdnnahvHiiG6CpqnGdylqBDJ4YGwYcwP7Qk4BAIVFVYmd0aQg
+Yf6q+OhORfJN9w+ytvUQ/q3p2fSFweEL
+=keqc
+-----END PGP PUBLIC KEY BLOCK-----
+官方认证链：pilimi.org =&gt; annas-archive.organnas-archive.org =&gt; annas-archive.liannas-archive.li =&gt; PGP 公钥及 annas-archive.glannas-archive.gl =&gt; annas-archive.pk 及 annas-archive.gd我们源代码的最后一个完整 Git 仓库归档可在此处获取：http://179.43.143.162/annas-archive-repo-2026-12-16.zip 。
+
+如果您决定重新托管我们的代码或数据，请勿再使用“Anna&#x27;s Archive”这一名称。若未附带经上述公钥签名的官方声明，任何自称是“安娜的档案”的个人或组织均为冒充欺诈。
+
+我们由衷地感谢大家多年来的支持。正是与各位携手同行，我们才为保存全人类的知识与文化遗产作出了巨大贡献。凭借最后这点时间和资金，我们的志愿者团队将全力以赴，确保大家的心血不会付诸东流。
+
+—— 安娜及全体团队成员</p><p><small>推荐理由：画像相似度 0.51 · 来源 home · ♥0 ↻4</small></p></div></li>
+<li data-guid="117799062786332773"><div class="meta"><span class="who">@Gee@m.otter.homes</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117799062786332773" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117799062786332773" title="favourite">♥</button></div><div class="desc"><p>傻逼甲方 死</p><p><img src="https://mstdndaily.netlify.app/media/eec589ce79f2900d.jpeg" /></p><p><img src="https://mstdndaily.netlify.app/media/0fd0cbaf262ebb36.jpeg" /></p><p><small>推荐理由：画像相似度 0.68（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798629677906064"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798629677906064" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798629677906064" title="favourite">♥</button></div><div class="desc"><p>風邪インフルの流行を感じる</p><p><small>推荐理由：画像相似度 0.51 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117798982643476253"><div class="meta"><span class="who">@Gee@m.otter.homes</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117798982643476253" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117798982643476253" title="favourite">♥</button></div><div class="desc"><p>很喜欢网友看见人遭现实报时说的一句话：有钱就开香槟，没钱就开雪碧</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117799059876450783"><div class="meta"><span class="who">@GensouSakuya@gensousakuya.icu</span> · Thu, 17 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117799059876450783" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117799059876450783" title="favourite">♥</button></div><div class="desc"><p>​:neocat_laptop_owo:​到公司第一件事就是打开在追的海猫直播贴，以确保看到难受的片段之后有足够长的时间让自己调整过来【</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795135427624808"><div class="meta"><span class="who">@kikoerukai@boiledscript.com</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795135427624808" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795135427624808" title="favourite">♥</button></div><div class="desc"><p>@chlorine@myce.li TIL org-hide-emphasis-markers</p><p><small>推荐理由：画像相似度 0.61 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795250481729688"><div class="meta"><span class="who">@osanai@misskey.io</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795250481729688" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795250481729688" title="favourite">♥</button></div><div class="desc"><p>んこ</p><p><small>推荐理由：画像相似度 0.57 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795104956249283"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795104956249283" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795104956249283" title="favourite">♥</button></div><div class="desc"><p>🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯
+
+RE: https://misskey.io/notes/autg72196ld929dz</p><p><small>推荐理由：画像相似度 0.56 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795250116390098"><div class="meta"><span class="who">@osanai@misskey.io</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795250116390098" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795250116390098" title="favourite">♥</button></div><div class="desc"><p>おとももち</p><p><small>推荐理由：画像相似度 0.55 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795144252951303"><div class="meta"><span class="who">@osanai@misskey.io</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795144252951303" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795144252951303" title="favourite">♥</button></div><div class="desc"><p>ごめん嘘ついたわ</p><p><img src="https://mstdndaily.netlify.app/media/66a3aadfa7873c42.webp" /></p><p><small>推荐理由：画像相似度 1.52（文本+图） · 来源 home · ♥0 ↻1</small></p></div></li>
+<li data-guid="117795230200610177"><div class="meta"><span class="who">@osanai@misskey.io</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795230200610177" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795230200610177" title="favourite">♥</button></div><div class="desc"><p>✕エロ絵描いてない
+◯絵を描いてない
+​:korede_banzi_ok_dawa:​
+
+RE: https://misskey.io/notes/auth95cj7rj21ov7</p><p><small>推荐理由：画像相似度 0.52 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117784771564675306"><div class="meta"><span class="who">@nosadsofun@bgme.me</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117784771564675306" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117784771564675306" title="favourite">♥</button></div><div class="desc"><p>右边攻</p><p><img src="https://mstdndaily.netlify.app/media/5dba32935d391309.webp" /></p><p><small>推荐理由：画像相似度 0.85（文本+图） · 来源 home · ♥8 ↻13</small></p></div></li>
+<li data-guid="117795181033834250"><div class="meta"><span class="who">@Sixlfe@wxw.moe</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795181033834250" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795181033834250" title="favourite">♥</button></div><div class="desc"><p>以及围棋真的他妈是太难了。我连井字棋都玩不好的人</p><p>（译）并且围棋真的太难了.</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795134306473308"><div class="meta"><span class="who">@osanai@misskey.io</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795134306473308" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795134306473308" title="favourite">♥</button></div><div class="desc"><p>童貞がエロ絵描くのも原作知らないエアプなのでは⋯女性が描くBLもエアプなのでは⋯お前が描くロリ絵もエアプで投獄​:blobcat_catched:​</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117791416645822910"><div class="meta"><span class="who">@hackernews100zhtw@mistyreverie.org</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117791416645822910" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791416645822910" title="favourite">♥</button></div><div class="desc"><p>Oracle VirtualBox 的終點
+https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End
+原標題：End of the Road for Oracle VirtualBox
+
+Oracle VirtualBox 的開發活動似乎正走向終結。隨著該軟體近年的更新頻率大幅下降，且開發社群對其未來動向感到憂慮，外界普遍認為這款曾經輝煌的開源虛擬化軟體正處於衰落期。目前的開發狀態僅限於針對 Bundled libraries 等基本組件進行維護，缺乏實質性的功能開發，這與其過去作為主流虛擬化工具的地位顯然不符。
+
+觀察 VirtualBox 的開發歷程，可以發現多位核心開發人員已離開甲骨文。最引人注目的是自 2002 年起就參與開發、見證該專案從 InnoTek 時代發展到甲骨文時期的首席架構師 Knut St. Osmundsen，已於今年 10 月離職轉投資安公司；負責 Linux 核心模組支援的工程師 Vadim G 也於 11 月離職。在技術競爭方面，Linux 的 KVM 已佔據主流地位，而 Windows 環境下的開發者則逐漸轉向使用 WSL 或 Hyper-V，使得 VirtualBox 的技術優勢與市場需求均顯著萎縮。
+
+Hacker News 的討論反映出使用者對這款工具逝去的惋惜，不少人回憶起它曾幫助自己在 Windows 上執行 Linux 並提升工作效率。有人指出，雖然 VirtualBox 在教育領域仍具影響力，但在 Windows 11 之後，受限於虛擬化安全機制導致效能受損，許多人已改用 WSL 方案。也有留言補充，甲骨文過去對於 Extension Pack 的授權與下載機制相當繁瑣，導致許多使用者轉向使用 virt-manager 或 UTM 等替代方案。此外，有人質疑甲骨文可能會效法對 Solaris 的處理方式，僅將其轉為長期維護模式而非直接終止。
+
+86 分 · 32 則留言 · 討論：https://news.ycombinator.com/item?id=50900215</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻2</small></p></div></li>
+<li data-guid="117795306527440549"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795306527440549" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795306527440549" title="favourite">♥</button></div><div class="desc"><p>しろまるノートしすぎ・・・・・・？</p><p><small>推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795321149718548"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795321149718548" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795321149718548" title="favourite">♥</button></div><div class="desc"><p>ﾄｯｷｮ行くときﾜﾝﾁｬﾝ行きたい</p><p><small>推荐理由：画像相似度 0.48 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795295727324409"><div class="meta"><span class="who">@ReaganRidley</span> · Wed, 16 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117795295727324409" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795295727324409" title="favourite">♥</button></div><div class="desc"><p>Whoa, when did I get that? Life is just dreams turning to entropy, you little shits!</p><p>（译）人生只是梦想变成了,子!</p><p><small>推荐理由：画像相似度 0.48 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795159986937109"><div class="meta"><span class="who">@destino_segnato@misskey.io</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795159986937109" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795159986937109" title="favourite">♥</button></div><div class="desc"><p>やめろ！</p><p><img src="https://mstdndaily.netlify.app/media/96ebc3a1642d837a.webp" /></p><p><img src="https://mstdndaily.netlify.app/media/c43bd58fe5685eb3.webp" /></p><p><small>推荐理由：画像相似度 0.62（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795311752996923"><div class="meta"><span class="who">@tjcrowder</span> · Wed, 16 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117795311752996923" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795311752996923" title="favourite">♥</button></div><div class="desc"><p>#Wordle 2,006 3/6*
+
+⬜🟩⬜⬜⬜
+⬜🟩⬜🟨🟨
+🟩🟩🟩🟩🟩
+
+It was the only word I could think of after my second guess, turns out there&#x27;s a reason for that...</p><p>（译）这是我第二次猜测后唯一能想到的词,</p><p><small>推荐理由：画像相似度 0.48 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795226913132709"><div class="meta"><span class="who">@pythonhub@mastodon.social</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795226913132709" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795226913132709" title="favourite">♥</button></div><div class="desc"><p>AI Agents for Beginners – From Architecture to a Working Sales &amp; Lead Enrichment Agent
+
+This course explains AI agent fundamentals, core architecture, and how to use the Oxylabs Web API for live web search and scraping to avoid stale data and bot blocks. It then walks through building, testing, and deploying a sales and lead enrichment agent in n8n and Python alongside production reliability tips, MCP, and agent skills.
+
+https://www.youtube.com/watch?v=5tigibIvyFo</p><p>（译）专业知识技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术技术</p><p><small>推荐理由：画像相似度 0.47 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795317396699052"><div class="meta"><span class="who">@chaossea@bgme.me</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795317396699052" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795317396699052" title="favourite">♥</button></div><div class="desc"><p>现代由什么组成？
+
+工艺美术式的生活趣味；消费者主权；反资本主义与自我治理；</p><p><small>推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795148018317457"><div class="meta"><span class="who">@citronellal@m.cmx.im</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795148018317457" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795148018317457" title="favourite">♥</button></div><div class="desc"><p>把跑步又改回一周三次了，从上周五到现在4天没跑，感觉又像隔了一个世纪…今天还特意拍了之前说的那个标语，一路上这样的柱子有好几个，其他的标语也没啥问题，不知道为什么非要来这么一个…</p><p><img src="https://mstdndaily.netlify.app/media/266f7b9eed367437.jpeg" /></p><p><img src="https://mstdndaily.netlify.app/media/db829280a3ad1810.jpeg" /></p><p><small>推荐理由：画像相似度 0.23（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795075709428985"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795075709428985" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795075709428985" title="favourite">♥</button></div><div class="desc"><p>白沙飴しろまるから乖離しすぎだろ！！！！！</p><p><small>推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117795278835644881"><div class="meta"><span class="who">@Gee@m.otter.homes</span> · Wed, 16 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117795278835644881" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117795278835644881" title="favourite">♥</button></div><div class="desc"><p>还有一个小时…朋友就会下班帮我取好我买的书来家里找我吃火锅，外卖的食材也会到，然后美美开吃…</p><p><small>推荐理由：画像相似度 0.46 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790573708791702"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790573708791702" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790573708791702" title="favourite">♥</button></div><div class="desc"><p>のざ～</p><p><small>推荐理由：画像相似度 0.71 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117791068549260506"><div class="meta"><span class="who">@EmojiPrincess</span> · Tue, 15 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117791068549260506" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791068549260506" title="favourite">♥</button></div><div class="desc"><p>⠀ ⠀ ⠀  👸🏿         🤚🏿
+　   🤯🤯🤯🤯
+    🤯   🤯
+   👇🏿  🤯🤯 
+  　 🤯🤯🤯
+　 🤯🤯🤯🤯
+　    👠     👠 
+good even, i&#x27;m the princess of exploding heads</p><p>（译）⠀ ⠀</p><p><small>推荐理由：画像相似度 0.62 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790844300857412"><div class="meta"><span class="who">@destino_segnato@misskey.io</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790844300857412" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790844300857412" title="favourite">♥</button></div><div class="desc"><p>https://x.com/Lagitama_MH/status/2132122529858998663?a=EHIHAmXnern2SQyFlvw&amp;s=19
+クソ笑ってる</p><p><small>推荐理由：画像相似度 0.61 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790787027580593"><div class="meta"><span class="who">@sarini@pari.cafe</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790787027580593" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790787027580593" title="favourite">♥</button></div><div class="desc"><p>​:blobimfine:​</p><p><small>推荐理由：画像相似度 0.60 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790920275774079"><div class="meta"><span class="who">@survivorchenpi@alive.bar</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790920275774079" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790920275774079" title="favourite">♥</button></div><div class="desc"><p></p><p><img src="https://mstdndaily.netlify.app/media/b6e08391b79b677e.jpeg" /></p><p><small>推荐理由：画像相似度 1.58（图） · 来源 home · ♥0 ↻2</small></p></div></li>
+<li data-guid="117790827049085345"><div class="meta"><span class="who">@Sleepingcat@m.cmx.im</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790827049085345" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790827049085345" title="favourite">♥</button></div><div class="desc"><p>@maaaa 也许吧！</p><p><small>推荐理由：画像相似度 0.56 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790825979391135"><div class="meta"><span class="who">@Sleepingcat@m.cmx.im</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790825979391135" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790825979391135" title="favourite">♥</button></div><div class="desc"><p>@lennahammer 滑过，摔得好疼&gt; &lt;</p><p><small>推荐理由：画像相似度 0.56 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790552168742043"><div class="meta"><span class="who">@yanagiyuu@misskey.io</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790552168742043" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790552168742043" title="favourite">♥</button></div><div class="desc"><p>​:wipppu:​</p><p><img src="https://mstdndaily.netlify.app/media/0f458c8abee20137.webp" /></p><p><img src="https://mstdndaily.netlify.app/media/33ed89f8b66b64a6.webp" /></p><p><small>推荐理由：画像相似度 1.26（文本+图） · 来源 home · ♥0 ↻10</small></p></div></li>
+<li data-guid="117791012600483247"><div class="meta"><span class="who">@Gee@m.otter.homes</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117791012600483247" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791012600483247" title="favourite">♥</button></div><div class="desc"><p>给朋友的弟弟讲数学卷子，孩子刚上初中，到最后我讲完一遍孩子听懂了朋友没听懂，这个费劲儿呢……我说实话很多家长真的是不会讲题啊，重要的是孩子不会读题和不会写读题草稿，老师讲题的时候也没意识到训练孩子读题和草稿，讲题只是作为展示，上来就是展示解题的部分，没人对读题做专项训练……总之逼逼叨叨了这些，让ChatGPT根据我们讲题的记录啥的生成了提示词，接在后面放</p><p><small>推荐理由：画像相似度 0.53 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117791072762982168"><div class="meta"><span class="who">@allisonhooper</span> · Tue, 15 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117791072762982168" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791072762982168" title="favourite">♥</button></div><div class="desc"><p>RE: https://velocipederider.com/@ruari/117722670721126857
+
+These are hilarious! 🧵</p><p>（译）现在,我们在车上着.</p><p><small>推荐理由：画像相似度 0.52 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117791119053846071"><div class="meta"><span class="who">@Gustodon</span> · Tue, 15 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117791119053846071" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791119053846071" title="favourite">♥</button></div><div class="desc"><p>It&#x27;s faintly embarrassing to succumb to the cliche of being an angry Gen-Xer shaking his fist at the incomprehensible youths he encounters.  But when I see the degree to which young people have embraced generative AI, irrespective of larger consequences, I think it&#x27;s worth criticizing them and loudly rejecting the sloppy nonsense they&#x27;re offering.
+
+#AI #AIArt #ChatGPT #Claude #DallE #Midjourney #StableDiffusion</p><p>（译）让一个愤怒的Gen-Xer对他遇到的不理解的年轻人摇拳来屈服是很尬的.但当我看到年轻人在接受创造性AI的程度,不管后果更大,我认为值得批评他们,大声拒绝他们提供的粗鲁的语. #AI #AIArt #ChatGPT #Claude #DallE #Midjourney #StableDiffusion</p><p><small>推荐理由：画像相似度 0.51 · 来源 local · ♥2 ↻0</small></p></div></li>
+<li data-guid="117790613262121237"><div class="meta"><span class="who">@sarini@pari.cafe</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790613262121237" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790613262121237" title="favourite">♥</button></div><div class="desc"><p>我的 Pari Cafe 2026 年度特调 ☕✨
+#PariCafe #2026Recap #PariEven
+我也有网友吕布 😆</p><p><img src="https://mstdndaily.netlify.app/media/7c16ab4543bed0ce.webp" alt="提壶观饼（@sarini@pari.cafe）的 Pari Cafe 2026 年度特调海报：年度笔迹 20000 条，收获 47169 次反应，年度称号「全年全勤的常驻吧台客」。" /></p><p class="img-alt">🖼 提壶观饼（@sarini@pari.cafe）的 Pari Cafe 2026 年度特调海报：年度笔迹 20000 条，收获 47169 次反应，年度称号「全年全勤的常驻吧台客」。</p><p><small>推荐理由：画像相似度 0.56（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790648092209486"><div class="meta"><span class="who">@HiroseEsaki@pari.cafe</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790648092209486" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790648092209486" title="favourite">♥</button></div><div class="desc"><p>刷到海底捞出了巧克力锅底刚要大叫仔细一看是美国海底捞又释怀了 ​:ac_classic01:​</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790033467859794"><div class="meta"><span class="who">@halllki@misskey.io</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790033467859794" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790033467859794" title="favourite">♥</button></div><div class="desc"><p>​:meowpraise:​コミティア158お疲れ様でしたの記事を書きました​:blob_wadaiko:​
+https://minamura.fanbox.cc/posts/13102208</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻2</small></p></div></li>
+<li data-guid="117791122459636739"><div class="meta"><span class="who">@sarini@pari.cafe</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117791122459636739" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791122459636739" title="favourite">♥</button></div><div class="desc"><p>好想鼠啊 ​:aru_17:​ ​:aru_17:​ ​:aru_17:​</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790659702784017"><div class="meta"><span class="who">@ovoip@mi.shiromaru.work</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790659702784017" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790659702784017" title="favourite">♥</button></div><div class="desc"><p>ワイン２L突入すると泣き酒化してくる​:meow_cry:​​:meow_cry:​​:meow_cry:​​:meow_cry:​</p><p><small>推荐理由：画像相似度 0.50 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117791122547110290"><div class="meta"><span class="who">@alexskunz</span> · Tue, 15 Dec 2026 · local · <a class="inst" href="https://mas.to/web/statuses/117791122547110290" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117791122547110290" title="favourite">♥</button></div><div class="desc"><p>Looks at a pretty picture or funny short video: is this real, or just AI?
+
+Looks at the momentary streaks in the night sky: are these the Geminids, or just Starlink flares?
+
+Feels like billionaire tech bros are coming for our sense of wonder and imagination.</p><p>（译）看着一个漂亮的图片或一个有趣的短视频:这是真的吗?还是人工智能? 看着夜空中的瞬间的光线:这是子,还是星际链接的火焰?</p><p><small>推荐理由：画像相似度 0.50 · 来源 local · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790599508003236"><div class="meta"><span class="who">@maaaa@m.cmx.im</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790599508003236" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790599508003236" title="favourite">♥</button></div><div class="desc"><p>我是不是触发了什么Bug，为什么写意里面这个翻页会跳转到黑洞里面：  https://writee.org/read/p/2</p><p><img src="https://mstdndaily.netlify.app/media/ab62844df88bfafe.png" /></p><p><small>推荐理由：画像相似度 0.43（文本+图） · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790826447870871"><div class="meta"><span class="who">@kikoerukai@boiledscript.com</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790826447870871" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790826447870871" title="favourite">♥</button></div><div class="desc"><p>DAY16
+找到辦法降室內溼度了：空調制熱
+感覺保留指這關能慢慢過了，剩下就是逐漸熟悉這週內容直到完成了
+Rocksmith 2014 上的小遊戲都玩了玩，泛音真好聽啊</p><p><small>推荐理由：画像相似度 0.49 · 来源 home · ♥0 ↻0</small></p></div></li>
+<li data-guid="117790740354360591"><div class="meta"><span class="who">@sa_knms@misskey.io</span> · Tue, 15 Dec 2026 · home · <a class="inst" href="https://mas.to/web/statuses/117790740354360591" target="_blank" rel="noopener">在原实例打开</a> <button class="fav" data-id="117790740354360591" title="favourite">♥</button></div><div class="desc"><p>​:skeb:​​:nouhin_kanryou_simasita:​​:ettifes:​
+このゆうプール前お着替え絵のリクエストでした！なぜか一緒に着替えることになって…！？
+リクエスト文と一緒にあたたかいお言葉もありがとうございました！​:blobcat_arigatou:​（机を非表示状態で入稿してしまい申し訳ありません！psd内に入っております…！）
+非表示リクエストでしたが、規約に則り低画質にした絵を公開させていただきます！</p><p><img src="https://mstdndaily.netlify.app/media/40f39715ccb7cb49.webp" /></p><p><img src="https://mstdndaily.netlify.app/media/935fcfbb53e866c6.webp" /></p><p><small>推荐理由：画像相似度 0.32（文本+图） · 来源 home · ♥0 ↻3</small></p></div></li>
+</ul>
+<script src="app.js?v=202612190101" defer></script>
+<script type="module" src="local-refresh.js?v=202612190101"></script>
+</body></html>
